@@ -43,24 +43,24 @@
         </a>
 
         <nav class="hidden items-center gap-1 xl:flex">
-            <a href="{{ route('home') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('home') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Accueil</a>
+            <a href="{{ route('home') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('home') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Accueil</a>
 
-            <a href="{{ route('about.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
+            <a href="{{ route('about.index') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
 
-            <a href="{{ route('bibliography') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('bibliography') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Bibliographie</a>
+            <a href="{{ route('bibliography') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('bibliography') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Bibliographie</a>
 
-            <a href="{{ route('dictee') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('dictee') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Dictée P.G.L.</a>
+            <a href="{{ route('dictee') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('dictee') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Dictée P.G.L.</a>
 
-            <a href="{{ route('test.show') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('test.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Test TAUF</a>
+            <a href="{{ route('test.show') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('test.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Test TAUF</a>
 
-            <a href="{{ route('formations.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('formations.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Formations</a>
-            <a href="{{ route('posts.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ ($is('posts.*') || $is('projects.*')) ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités & réalisations</a>
-            <a href="{{ route('join') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('join') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Nous rejoindre</a>
-            <a href="{{ route('contact') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('contact') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Contact</a>
+            <a href="{{ route('formations.index') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('formations.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Formations</a>
+            <a href="{{ route('posts.index') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ ($is('posts.*') || $is('projects.*')) ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités & réalisations</a>
+            <a href="{{ route('join') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('join') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Nous rejoindre</a>
+            <a href="{{ route('contact') }}" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold {{ $is('contact') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Contact</a>
         </nav>
 
         <div class="hidden items-center gap-3 xl:flex">
-            <a href="{{ route('support') }}" class="btn-gold !px-5 !py-2.5 text-xs">
+            <a href="{{ route('support') }}" class="btn-gold whitespace-nowrap !px-5 !py-2.5 text-xs">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
                 Faire un don
             </a>
