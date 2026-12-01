@@ -16,7 +16,7 @@
         [
             'image' => 'images/dictee/dictee-pgl.jpg',
             'title' => 'La Dictée P.G.L.',
-            'body' => 'Un projet éducatif majeur mis en place en 1991, La Dictée P.G.L. s’adresse aux écoles primaires et secondaires et cherche à sensibiliser les jeunes de manière ludique aux enjeux du monde qui les entoure et à améliorer l’usage et la maitrise de la langue française.',
+            'body' => '<p>Un projet éducatif majeur mis en place en 1991, la Dictée P.G.L. s’adresse aux écoles primaires et secondaires. Elle cherche à sensibiliser les jeunes, de manière ludique, aux enjeux du monde qui les entoure et à améliorer l’usage et la maîtrise de la langue française.</p><p>Les enseignants y trouvent un support pédagogique motivant : la dictée favorise la concentration, l’écoute, le raisonnement et le goût de l’effort. Elle encourage aussi la lecture, l’écriture et le débat, et permet aux élèves de se mesurer à d’autres dans un esprit de fair-play et de convivialité.</p><p>Au Bénin, la Dictée PGL Bénin rassemble chaque année des milliers d’élèves et constitue un temps fort de la vie scolaire, autour de la passion des mots et de l’excellence linguistique.</p>',
             'links' => [
                 ['label' => 'Écoles primaires et secondaires', 'url' => 'https://fondationpgl.ca/dictee-pgl/'],
             ],
@@ -26,7 +26,7 @@
         [
             'image' => 'images/dictee/municipalites.jpeg',
             'title' => 'La Dictée P.G.L. des municipalités',
-            'body' => 'Une initiative porteuse destinée aux personnes adultes nouvelles arrivantes de différentes municipalités québécoises, visant à contribuer à la valorisation de la langue française et au vivre-ensemble.',
+            'body' => '<p>Une initiative porteuse destinée aux personnes adultes nouvellement arrivées dans différentes municipalités québécoises, visant à contribuer à la valorisation de la langue française et au vivre-ensemble.</p><p>La Dictée P.G.L. des municipalités propose des textes adaptés au public adulte, dans un esprit d’accueil et d’inclusion. Elle permet aux nouveaux arrivants de progresser en français, de mieux connaître la société d’accueil et de tisser des liens avec la communauté, tout en célébrant la richesse de la francophonie.</p>',
             'links' => [
                 ['label' => 'Montréal', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-p-g-l-des-municipalites/'],
                 ['label' => 'Longueuil', 'url' => 'https://fondationpgl.ca/la-dictee-p-g-l-des-municipalites-longueuil/'],
