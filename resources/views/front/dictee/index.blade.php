@@ -43,14 +43,10 @@
 @section('meta_description', 'La Dictée P.G.L. de la Francophonie, la Dictée P.G.L. dans les écoles et la Dictée P.G.L. des municipalités.')
 
 @section('content')
-    <div class="bg-tauf-cream pb-4 pt-10 sm:pt-14">
-        <div class="container-tauf">
-            <p class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Un projet de la francophonie<span class="h-px w-8 bg-tauf-gold"></span></p>
-            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-tauf-gray sm:text-base">
-                Trois déclinaisons d’un même élan : sensibiliser, rassembler et célébrer la langue française.
-            </p>
-        </div>
-    </div>
+    <x-front.banner
+        title="La Dictée P.G.L."
+        subtitle="La Dictée P.G.L. de la Francophonie, la Dictée P.G.L. dans les écoles et la Dictée P.G.L. des municipalités."
+        :crumbs="['Programmes' => route('programs.index'), 'La Dictée P.G.L.' => null]" />
 
     @foreach ($panels as $panel)
         @php
@@ -79,11 +75,7 @@
                         {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad((string) $loop->count, 2, '0', STR_PAD_LEFT) }}
                     </p>
 
-                    @if ($loop->first)
-                        <h1 class="mt-4 font-serif text-3xl font-bold leading-tight {{ $titleColor }} sm:text-4xl">{{ $panel['title'] }}</h1>
-                    @else
-                        <h2 class="mt-4 font-serif text-3xl font-bold leading-tight {{ $titleColor }} sm:text-4xl">{{ $panel['title'] }}</h2>
-                    @endif
+                    <h2 class="mt-4 font-serif text-3xl font-bold leading-tight {{ $titleColor }} sm:text-4xl">{{ $panel['title'] }}</h2>
 
                     <p class="mt-5 max-w-xl text-sm leading-relaxed {{ $bodyColor }} sm:text-base">{{ $panel['body'] }}</p>
 
