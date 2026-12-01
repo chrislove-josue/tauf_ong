@@ -46,12 +46,12 @@ class DatabaseSeeder extends Seeder
     {
         $settings = [
             'site_name' => 'ONG TAUF',
-            'site_tagline' => "Ensemble pour l'éducation et la francophonie au Bénin",
-            'site_description' => "L'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l'éducation, de la langue française et de la culture, notamment à travers la Dictée PGL Bénin.",
-            'about_mission' => "L'ONG TAUF œuvre pour l'épanouissement des jeunes et le rayonnement de la francophonie au Bénin à travers des programmes éducatifs, culturels et sociaux.",
-            'about_vision' => 'Un Bénin où chaque jeune a accès à une éducation de qualité et rayonne par sa maîtrise de la langue française et de la culture.',
-            'about_values' => "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité\nEngagement",
-            'footer_text' => "ONG TAUF — Dictée PGL Bénin. Ensemble pour l'éducation et la francophonie.",
+            'site_tagline' => "Ensemble pour les sciences, les mathématiques et l'éducation au Bénin",
+            'site_description' => "L'ONG TAUF est une organisation non gouvernementale béninoise dédiée à la promotion des sciences et des mathématiques et à l'éducation des jeunes, notamment à travers la Dictée PGL Bénin, le Test TAUF et des formations à forte valeur ajoutée.",
+            'about_mission' => "L'ONG TAUF œuvre pour la promotion des sciences et des mathématiques et pour l'épanouissement des jeunes au Bénin, à travers des programmes éducatifs, culturels et sociaux : Dictée PGL Bénin, Test TAUF, formations et accompagnement des écoles.",
+            'about_vision' => 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s\'exprime avec aisance et dispose des compétences pour bâtir son avenir.',
+            'about_values' => "Éducation\nSciences\nMathématiques\nExcellence\nFrancophonie\nIntégrité\nEngagement\nSolidarité",
+            'footer_text' => "ONG TAUF — Sciences, mathématiques et éducation. Dictée PGL Bénin, Test TAUF et formations.",
             'registration_number' => 'ONG-365786',
             'ifu_number' => '6202323950382',
             'intervention_domains' => 'Recherche en environnement/Reboisement ; Éducation (Dictée PGL Bénin et Test TAUF)',
@@ -68,11 +68,11 @@ class DatabaseSeeder extends Seeder
             'youtube_url' => 'https://youtube.com/',
             'twitter_url' => '',
             'tiktok_url' => '',
-            'donation_info' => 'Vos dons financent nos programmes éducatifs et culturels : organisation de la Dictée PGL Bénin, dotation en fournitures scolaires, accompagnement des écoles et des jeunes.',
+            'donation_info' => 'Vos dons financent nos programmes éducatifs et scientifiques : promotion des sciences et des mathématiques, Dictée PGL Bénin, Test TAUF, dotation en fournitures scolaires, accompagnement des écoles et des jeunes.',
             'donation_url' => '',
             'join_info' => "Rejoignez l'ONG TAUF en tant que bénévole, adhérent, stagiaire ou collaborateur. Votre énergie et vos compétences sont précieuses pour faire vivre nos programmes.",
             'join_email' => 'recrutement@ongtauf.org',
-            'seo_keywords' => 'ONG TAUF, Dictée PGL Bénin, éducation, francophonie, Bénin, ONG béninoise',
+            'seo_keywords' => 'ONG TAUF, sciences, mathématiques, éducation, Dictée PGL Bénin, Test TAUF, Bénin, ONG béninoise',
             'google_analytics' => '',
             'cookie_notice' => 'Ce site utilise des cookies pour améliorer votre expérience de navigation. En continuant, vous acceptez notre politique de confidentialité.',
         ];
@@ -138,7 +138,7 @@ class DatabaseSeeder extends Seeder
     protected function pages(): void
     {
         $pages = [
-            ['title' => 'À propos', 'slug' => 'a-propos', 'subtitle' => "Découvrez l'ONG TAUF", 'body' => '<p>L\'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l\'éducation, de la langue française et de la culture.</p><p>À travers ses actions de terrain, ses partenariats et ses réalisations, l\'ONG TAUF œuvre pour l\'épanouissement des jeunes et le rayonnement de la francophonie au Bénin.</p>'],
+            ['title' => 'À propos', 'slug' => 'a-propos', 'subtitle' => "Découvrez l'ONG TAUF", 'body' => '<p>L\'ONG TAUF est une organisation non gouvernementale béninoise dédiée à la promotion des sciences et des mathématiques et à l\'éducation des jeunes. Au cœur de son action : donner aux jeunes Béninois les outils pour comprendre, raisonner, créer et réussir.</p><p>À travers ses programmes éducatifs, culturels et sociaux — la Dictée PGL Bénin, le Test TAUF, les formations et l\'accompagnement des écoles — l\'ONG TAUF œuvre pour l\'épanouissement des jeunes, la maîtrise du français et le rayonnement de la francophonie au Bénin.</p><p>Ses actions de terrain, ses partenariats et ses réalisations visent à faire des sciences et des mathématiques une force accessible à tous, au service du développement individuel et collectif.</p>'],
             ['title' => 'Notre histoire', 'slug' => 'notre-histoire', 'subtitle' => 'Qui sommes-nous ?', 'body' => "<p>Fondée au Bénin, l'ONG TAUF est née de la volonté d'accompagner les jeunes dans leur parcours éducatif et de promouvoir la langue française.</p><p>Au fil des années, l'organisation a fédéré des milliers de participants autour de la passion des mots.</p><h2>Nos grandes étapes</h2><ul><li>Création de l'ONG TAUF.</li><li>Lancement de la Dictée PGL Bénin.</li><li>Déploiement de nouveaux programmes.</li><li>Développement de partenariats.</li></ul>"],
             ['title' => 'Mission, vision et valeurs', 'slug' => 'mission-vision-valeurs', 'subtitle' => 'Ce qui nous guide', 'body' => ''],
             ['title' => 'Nous soutenir', 'slug' => 'nous-soutenir', 'subtitle' => 'Faire un don', 'body' => "<p>Chaque contribution, quelle qu'elle soit, contribue à changer la vie de nombreux jeunes.</p><p>Vous pouvez soutenir l'ONG TAUF par un don financier, un don en nature, ou un partenariat.</p>"],
@@ -297,13 +297,13 @@ class DatabaseSeeder extends Seeder
     protected function slides(): void
     {
         $slides = [
-            ['title' => "Ensemble pour l'éducation et la francophonie au Bénin", 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers des programmes éducatifs, culturels et sociaux.", 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
+            ['title' => "Ensemble pour les sciences et les mathématiques au Bénin", 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.", 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
         ];
 
         foreach ($slides as $i => $slide) {
             Slide::updateOrCreate(
-                ['title' => $slide['title']],
-                ['subtitle' => $slide['subtitle'], 'text' => $slide['text'], 'button_text' => $slide['button_text'], 'button_url' => $slide['button_url'], 'is_active' => true, 'order' => $i],
+                ['order' => $i],
+                ['title' => $slide['title'], 'subtitle' => $slide['subtitle'], 'text' => $slide['text'], 'button_text' => $slide['button_text'], 'button_url' => $slide['button_url'], 'is_active' => true],
             );
         }
     }
