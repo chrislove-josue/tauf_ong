@@ -24,7 +24,11 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->get(route('bibliography'))
             ->assertOk()
-            ->assertSee('Bibliographie du président');
+            ->assertSee('Bibliographie du président')
+            ->assertSee('Mot d’encouragement');
+
+        $this->get('/bibliographie-du-president')
+            ->assertRedirect('/bibliographie');
     }
 
     public function test_test_tauf_page_is_registration_only(): void

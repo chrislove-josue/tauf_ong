@@ -40,7 +40,8 @@ Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'd
 
 Route::get('/nous-soutenir', [Front\SupportController::class, 'index'])->name('support');
 Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
-Route::get('/bibliographie-du-president', [Front\PageController::class, 'bibliography'])->name('bibliography');
+Route::get('/bibliographie', [Front\PageController::class, 'bibliography'])->name('bibliography');
+Route::redirect('/bibliographie-du-president', '/bibliographie', 301);
 Route::get('/test', [Front\TestController::class, 'show'])->name('test.show');
 Route::post('/test', [Front\TestController::class, 'store'])->name('test.store')->middleware('throttle:10,1');
 

@@ -18,9 +18,6 @@
                 </div>
                 <p class="mt-5 font-display text-xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                 <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
-                <div class="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
-                    <a href="{{ route('about.index') }}#mot-du-president" class="text-sm font-semibold text-tauf-green hover:text-tauf-green-dark">Mot d’encouragement →</a>
-                </div>
             </div>
 
             <div>
@@ -31,6 +28,19 @@
                         <p>{{ $paragraph }}</p>
                     @endforeach
                 </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Mot d’encouragement --}}
+    <section id="mot-dencouragement" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <div class="mx-auto max-w-4xl">
+            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>
+            <h2 class="section-title">Un mot du président</h2>
+            <div class="prose-tauf mt-6 max-w-3xl">
+                @foreach (array_filter(explode("\n\n", tauf_setting('president_message', ''))) as $paragraph)
+                    <p>{{ $paragraph }}</p>
+                @endforeach
             </div>
         </div>
     </section>
