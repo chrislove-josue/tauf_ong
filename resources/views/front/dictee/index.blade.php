@@ -5,7 +5,7 @@
         [
             'image' => 'images/dictee/francophonie.jpg',
             'title' => 'La Dictée P.G.L. de la Francophonie',
-            'body' => 'Un projet rassembleur qui s’adresse aux entreprises et institutions soucieuses et engagées dans la valorisation de la langue française. Le grand public est également invité à tester ses connaissances tout en soutenant la cause.',
+            'body' => '<p>Un projet rassembleur qui s’adresse aux entreprises et aux institutions soucieuses et engagées dans la valorisation de la langue française. Il invite également le grand public à tester ses connaissances tout en soutenant la cause de la francophonie.</p><p>À travers cet événement fédérateur, les partenaires affirment leur attachement à la langue française et à la diversité culturelle. Les fonds et l’engagement mobilisés contribuent à soutenir les programmes éducatifs et les actions de terrain menées par la Fondation P.G.L. et ses relais, dont l’ONG TAUF au Bénin.</p>',
             'links' => [
                 ['label' => 'Entreprises', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-pgl-de-la-francophonie/'],
                 ['label' => 'Grand public', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-pgl-de-la-francophonie-grand-public/'],
@@ -47,6 +47,26 @@
         title="La Dictée P.G.L."
         subtitle="La Dictée P.G.L. de la Francophonie, la Dictée P.G.L. dans les écoles et la Dictée P.G.L. des municipalités."
         :crumbs="['Programmes' => route('programs.index'), 'La Dictée P.G.L.' => null]" />
+
+    <section class="container-tauf py-14">
+        <div class="mx-auto max-w-3xl">
+            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Programme phare</span>
+            <h2 class="section-title">La Dictée P.G.L. au Bénin</h2>
+            <p class="mt-5 text-tauf-gray">
+                Née en 1991 sous l’impulsion de la Fondation P.G.L., la Dictée P.G.L. est un projet éducatif majeur qui mobilise les jeunes, les écoles et les institutions autour de la langue française. L’ONG TAUF en est le relais au Bénin et organise la « Dictée PGL Bénin », un rendez-vous attendu de la communauté éducative.
+            </p>
+            <p class="mt-4 text-tauf-gray">
+                L’objectif est double : améliorer la maîtrise de la langue française (orthographe, grammaire, vocabulaire, expression) et donner le goût de la lecture et de l’écriture, dans une ambiance ludique et conviviale. La dictée est aussi un outil pédagogique pour les enseignants, qui l’utilisent comme support de travail en classe.
+            </p>
+            <p class="mt-4 text-tauf-gray">
+                Les participants progressent par niveaux, des premiers tours scolaires jusqu’à la grande finale. Chaque édition récompense les meilleurs avec des prix et des bourses scolaires, mais au-delà des récompenses, c’est la confiance en soi, l’effort et la persévérance qui sont valorisés.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ route('contact') }}" class="btn-primary">Participer avec mon école</a>
+                <a href="{{ route('programs.index') }}" class="btn-outline-dark">Voir nos programmes</a>
+            </div>
+        </div>
+    </section>
 
     @foreach ($panels as $panel)
         @php
