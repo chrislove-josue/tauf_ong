@@ -18,7 +18,7 @@
                     <x-admin.input name="alt" label="Texte alternatif (accessibilité)" :value="$medium->alt" />
                     <x-admin.select name="album_id" label="Album" :value="$medium->album_id" :options="$albums->pluck('name', 'id')->toArray()" placeholder="— Aucun —" />
                     <x-admin.select name="type" label="Type" :value="$medium->type" :options="['image' => 'Image', 'video' => 'Vidéo', 'document' => 'Document']" required />
-                    <x-admin.input name="url" label="URL externe (vidéo)" :value="$medium->url" help="Pour une vidéo hébergée (YouTube, etc.)." />
+                    <x-admin.input name="url" label="URL externe (vidéo ou document)" :value="$medium->url" help="Lien externe (YouTube, document hébergé ailleurs). Le bouton « Télécharger » ouvre ce lien." />
                     <x-admin.input name="order" label="Ordre" type="number" :value="$medium->order ?? 0" />
                 </div>
                 <div class="mt-6 flex gap-3">
@@ -33,7 +33,7 @@
                     <div>
                         <label class="mb-1.5 block text-sm font-semibold text-tauf-ink">Fichiers <span class="text-tauf-red">*</span></label>
                         <input type="file" name="files[]" multiple required class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-tauf-green-light file:px-4 file:py-1.5 file:text-tauf-green">
-                        <p class="mt-1 text-xs text-tauf-gray">Sélectionnez un ou plusieurs fichiers (images, vidéos, PDF).</p>
+                        <p class="mt-1 text-xs text-tauf-gray">Sélectionnez un ou plusieurs fichiers (images, vidéos, PDF). Les documents apparaissent sur la page « Réalisations & galerie » avec un bouton de téléchargement.</p>
                     </div>
                     <x-admin.select name="album_id" label="Album" :options="$albums->pluck('name', 'id')->toArray()" placeholder="— Aucun —" />
                     <x-admin.select name="type" label="Type" :value="'image'" :options="['image' => 'Image', 'video' => 'Vidéo', 'document' => 'Document']" required />

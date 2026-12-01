@@ -35,12 +35,29 @@ class ProjectController extends Controller
             return redirect()->away($source);
         }
 
-        abort_unless(Storage::disk('public')->exists($source), 404);
+        $source = ltrim($source, '/');
 
         $extension = pathinfo($source, PATHINFO_EXTENSION);
+        if (! $extension) {
+            $extension = [
+                'application/pdf' => 'pdf',
+                'application/msword' => 'doc',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+                'text/plain' => 'txt',
+            ][$media->mime] ?? null;
+        }
+
         $filename = Str::slug($media->title).($extension ? '.'.$extension : '');
 
-        return Storage::disk('public')->download($source, $filename);
+        if (Storage::disk('public')->exists($source)) {
+            return Storage::disk('public')->download($source, $filename);
+        }
+
+        if (is_file(public_path($source))) {
+            return response()->download(public_path($source), $filename);
+        }
+
+        abort(404);
     }
 
     public function show(Project $project)
