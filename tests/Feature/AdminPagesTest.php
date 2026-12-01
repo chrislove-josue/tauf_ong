@@ -86,6 +86,21 @@ class AdminPagesTest extends TestCase
         $this->actingAs($editor)->get(route('admin.users.index'))->assertForbidden();
     }
 
+    public function test_contributor_cannot_access_admin(): void
+    {
+        $contributor = User::factory()->create([
+            'role' => 'contributeur',
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($contributor)
+            ->get(route('admin.dashboard'))
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
     public function test_admin_can_visit_dashboard(): void
     {
         $this->actingAs($this->admin)->get(route('admin.dashboard'))->assertOk();

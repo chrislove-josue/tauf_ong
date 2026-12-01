@@ -23,6 +23,14 @@ class EnsureUserIsAdmin
             ]);
         }
 
+        if (! Auth::user()->canManageContent()) {
+            Auth::logout();
+
+            return redirect()->route('admin.login')->withErrors([
+                'email' => "Votre rôle ne vous permet pas d'accéder à l'administration.",
+            ]);
+        }
+
         return $next($request);
     }
 }
