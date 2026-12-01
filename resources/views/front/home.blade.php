@@ -127,7 +127,7 @@
             </div>
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($programs as $program)
-                    <a href="{{ route('programs.show', $program) }}" class="card reveal group overflow-hidden">
+                    <a href="{{ program_url($program) }}" class="card reveal group overflow-hidden">
                         <div class="card-media bg-tauf-green-light">
                             <img src="{{ upload_url($program->cover) }}" alt="{{ $program->title }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         </div>

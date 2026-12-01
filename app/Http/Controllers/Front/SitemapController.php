@@ -27,9 +27,13 @@ class SitemapController extends Controller
             'loc' => route('posts.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.7',
         ]));
 
-        Program::published()->get()->each(fn ($p) => $urls->push([
-            'loc' => route('programs.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.7',
-        ]));
+        Program::published()->get()->each(function ($p) use ($urls) {
+            $urls->push([
+                'loc' => $p->slug === 'dictee-pgl-benin' ? route('dictee') : route('programs.show', $p),
+                'lastmod' => $p->updated_at->toAtomString(),
+                'priority' => '0.7',
+            ]);
+        });
 
         Project::published()->get()->each(fn ($p) => $urls->push([
             'loc' => route('projects.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.6',

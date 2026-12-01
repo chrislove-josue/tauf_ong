@@ -18,6 +18,7 @@ Route::get('/a-propos/organisation', [Front\AboutController::class, 'organisatio
 
 Route::get('/programmes', [Front\ProgramController::class, 'index'])->name('programs.index');
 Route::redirect('/programmes/concours-deloquence', '/programmes/concours-idees-entrepreneuriales', 301);
+Route::redirect('/programmes/dictee-pgl-benin', '/dictee-pgl', 301);
 Route::get('/programmes/{program}', [Front\ProgramController::class, 'show'])->name('programs.show');
 Route::get('/dictee-pgl', [Front\ProgramController::class, 'dictee'])->name('dictee');
 

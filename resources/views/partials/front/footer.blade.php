@@ -50,7 +50,7 @@
             <h3 class="font-display text-base font-bold text-white">Nos programmes</h3>
             <ul class="mt-5 space-y-2.5 text-sm">
                 @forelse (($footerPrograms ?? collect()) as $fp)
-                    <li><a href="{{ route('programs.show', $fp) }}" class="transition hover:text-tauf-gold">{{ $fp->title }}</a></li>
+                    <li><a href="{{ program_url($fp) }}" class="transition hover:text-tauf-gold">{{ $fp->title }}</a></li>
                 @empty
                     <li><a href="{{ route('programs.index') }}" class="transition hover:text-tauf-gold">Tous nos programmes</a></li>
                 @endforelse

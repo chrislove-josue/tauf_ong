@@ -36,7 +36,7 @@ class FrontPagesTest extends TestCase
     public function test_detail_pages_render(): void
     {
         $routes = [
-            [route('programs.show', Program::first()), ],
+            [route('programs.show', Program::where('slug', '!=', 'dictee-pgl-benin')->firstOrFail())],
             [route('projects.show', Project::first())],
             [route('posts.show', Post::first())],
             [route('events.show', Event::first())],
@@ -74,7 +74,7 @@ class FrontPagesTest extends TestCase
     public function test_viewing_content_increments_views(): void
     {
         $cases = [
-            ['programs.show', Program::first()],
+            ['programs.show', Program::where('slug', '!=', 'dictee-pgl-benin')->firstOrFail()],
             ['projects.show', Project::first()],
             ['posts.show', Post::first()],
             ['events.show', Event::first()],

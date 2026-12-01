@@ -40,7 +40,7 @@
                             <td class="px-4 py-3 text-tauf-gray">{{ number_format($program->views, 0, ',', ' ') }}</td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-2">
-                                    <a href="{{ route('programs.show', $program) }}" target="_blank" class="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold hover:border-tauf-green hover:text-tauf-green">Voir</a>
+                                    <a href="{{ program_url($program) }}" target="_blank" class="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold hover:border-tauf-green hover:text-tauf-green">Voir</a>
                                     <a href="{{ route('admin.programs.edit', $program) }}" class="rounded-lg bg-tauf-green-light px-3 py-1.5 text-xs font-semibold text-tauf-green">Modifier</a>
                                     <form action="{{ route('admin.programs.destroy', $program) }}" method="POST" data-confirm="Supprimer ce programme ?">
                                         @csrf @method('DELETE')

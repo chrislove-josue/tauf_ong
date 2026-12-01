@@ -41,7 +41,7 @@
                         <ul class="mt-4 space-y-3">
                             @foreach ($others as $other)
                                 <li>
-                                    <a href="{{ route('programs.show', $other) }}" class="flex items-center gap-3 text-sm text-tauf-gray hover:text-tauf-green">
+                                    <a href="{{ program_url($other) }}" class="flex items-center gap-3 text-sm text-tauf-gray hover:text-tauf-green">
                                         <img src="{{ upload_url($other->cover) }}" alt="" class="h-12 w-12 rounded-lg object-cover">
                                         <span class="font-medium">{{ $other->title }}</span>
                                     </a>

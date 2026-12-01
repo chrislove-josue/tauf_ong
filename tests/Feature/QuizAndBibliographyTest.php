@@ -89,6 +89,20 @@ class QuizAndBibliographyTest extends TestCase
             ->assertSee('Jean Test');
     }
 
+    public function test_dictee_program_uses_dedicated_page(): void
+    {
+        $this->get('/programmes/dictee-pgl-benin')
+            ->assertRedirect(route('dictee'));
+
+        $this->get(route('programs.index'))
+            ->assertOk()
+            ->assertSee('href="'.route('dictee').'"', false);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('dictee').'"', false);
+    }
+
     public function test_eloquence_program_was_replaced(): void
     {
         $this->assertDatabaseMissing('programs', ['slug' => 'concours-deloquence']);

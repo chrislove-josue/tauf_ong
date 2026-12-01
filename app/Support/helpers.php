@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Setting;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -37,9 +38,9 @@ if (! function_exists('french_date')) {
             return '';
         }
 
-        $date = $date instanceof \DateTimeInterface
-            ? \Illuminate\Support\Carbon::instance($date)
-            : \Illuminate\Support\Carbon::parse($date);
+        $date = $date instanceof DateTimeInterface
+            ? Carbon::instance($date)
+            : Carbon::parse($date);
 
         return $date->locale('fr')->translatedFormat($format);
     }
@@ -48,7 +49,9 @@ if (! function_exists('french_date')) {
 if (! function_exists('program_url')) {
     function program_url(mixed $program): string
     {
-        if (($program->slug ?? null) === 'dictee-pgl-benin') {
+        $slug = is_object($program) ? ($program->slug ?? null) : null;
+
+        if ($slug === 'dictee-pgl-benin') {
             return route('dictee');
         }
 

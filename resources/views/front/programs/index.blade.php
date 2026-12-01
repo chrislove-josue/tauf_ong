@@ -53,7 +53,7 @@
                     <p class="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
                         {{ $program->excerpt ?: Str::limit(strip_tags($program->body), 180) }}
                     </p>
-                    <a href="{{ route('programs.show', $program) }}" class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-tauf-gold hover:bg-tauf-gold hover:text-tauf-ink">
+                    <a href="{{ program_url($program) }}" class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-tauf-gold hover:bg-tauf-gold hover:text-tauf-ink">
                         Découvrir
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
                     </a>
