@@ -4,13 +4,13 @@
     $fallbackCovers = [
         'dictee-pgl-benin' => 'images/programs/dictee.svg',
         'eveil-a-la-lecture' => 'images/programs/lecture.svg',
-        'concours-deloquence' => 'images/programs/eloquence.svg',
+        'concours-idees-entrepreneuriales' => 'images/programs/entrepreneuriat.svg',
         'bibliotheques-solidaires' => 'images/programs/bibliotheques.svg',
     ];
 @endphp
 
 @section('title', 'Projets de la Dictée P.G.L.')
-@section('meta_description', 'Découvrez les programmes de l’ONG TAUF au Bénin : Dictée PGL, éveil à la lecture, concours d’éloquence et bibliothèques solidaires.')
+@section('meta_description', 'Découvrez les programmes de l’ONG TAUF au Bénin : Dictée PGL, éveil à la lecture, concours d’idées entrepreneuriales et bibliothèques solidaires.')
 
 @section('content')
     {{-- Bandeau d'introduction --}}
