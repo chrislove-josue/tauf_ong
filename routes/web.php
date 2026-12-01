@@ -16,6 +16,9 @@ Route::get('/a-propos/notre-histoire', [Front\AboutController::class, 'history']
 Route::get('/a-propos/mission-vision-valeurs', [Front\AboutController::class, 'mission'])->name('about.mission');
 Route::get('/a-propos/organisation', [Front\AboutController::class, 'organisation'])->name('about.organisation');
 
+Route::get('/formations', [Front\FormationController::class, 'index'])->name('formations.index');
+Route::get('/formations/{formation}', [Front\FormationController::class, 'show'])->name('formations.show');
+
 Route::get('/programmes', [Front\ProgramController::class, 'index'])->name('programs.index');
 Route::redirect('/programmes/concours-deloquence', '/programmes/concours-idees-entrepreneuriales', 301);
 Route::redirect('/programmes/dictee-pgl-benin', '/dictee-pgl', 301);
@@ -70,6 +73,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('posts', Admin\PostController::class)->except('show');
         Route::resource('categories', Admin\CategoryController::class)->except('show');
         Route::resource('programs', Admin\ProgramController::class)->except('show');
+        Route::resource('formations', Admin\FormationController::class)->except('show');
         Route::resource('projects', Admin\ProjectController::class)->except('show');
         Route::resource('events', Admin\EventController::class)->except('show');
         Route::resource('albums', Admin\AlbumController::class)->except('show');
