@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Résultats du test')
-@section('heading', 'Résultats du test de connaissances')
-@section('subheading', 'Consultez les scores et les réponses envoyées via le quiz du site')
+@section('title', 'Résultats du Test TAUF')
+@section('heading', 'Résultats du Test TAUF')
+@section('subheading', 'Consultez les scores et les réponses envoyées via le Test TAUF')
 
 @section('content')
     <div class="rounded-2xl border border-gray-100 bg-white shadow-sm">

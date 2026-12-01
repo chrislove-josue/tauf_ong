@@ -1,13 +1,13 @@
 @extends('layouts.front')
 
-@section('title', 'Test de connaissances · ONG TAUF')
+@section('title', 'Test TAUF · ONG TAUF')
 @section('meta_description', 'Testez vos connaissances sur l’ONG TAUF, ses programmes et ses actions au Bénin.')
 
 @section('content')
     <x-front.banner
-        title="Test de connaissances"
+        title="Test TAUF"
         subtitle="Vous pensez connaître l’ONG TAUF ? Répondez à quelques questions et découvrez votre résultat."
-        :crumbs="['Test de connaissances' => null]" />
+        :crumbs="['Test TAUF' => null]" />
 
     <section class="container-tauf py-16">
         @if ($result)

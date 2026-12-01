@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Résultat du test')
+@section('title', 'Résultat du Test TAUF')
 @section('heading', 'Résultat de '.$result->name)
 
 @section('content')

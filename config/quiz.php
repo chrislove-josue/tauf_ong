@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Test de connaissances ONG TAUF',
+    'title' => 'Test TAUF',
     'intro' => 'Vous pensez connaître l’ONG TAUF et ses programmes ? Répondez à ces quelques questions et découvrez votre résultat. Vos réponses sont enregistrées pour nous aider à mieux faire connaître nos actions.',
     'questions' => [
         [
