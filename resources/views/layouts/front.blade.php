@@ -32,7 +32,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="flex min-h-screen flex-col">
+<body class="flex min-h-screen flex-col overflow-x-hidden">
     @include('partials.front.icons')
 
     <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tauf-green focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
