@@ -14,6 +14,7 @@
             <a href="#presentation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Présentation</a>
             <a href="#histoire" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Notre histoire</a>
             <a href="#mot-du-president" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mot du président</a>
+            <a href="#bibliographie" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bibliographie du président</a>
             <a href="#conseil-administration" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Conseil d’administration</a>
             <a href="#benevoles" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bénévoles</a>
         </div>
@@ -78,11 +79,6 @@
                             </li>
                         @endforeach
                     </ul>
-                </div>
-                <div class="rounded-2xl bg-tauf-cream p-6">
-                    <h3 class="font-display text-lg font-bold text-tauf-ink">Bibliographie</h3>
-                    <p class="mt-2 text-sm text-tauf-gray">Découvrez les publications et contributions du président de l’ONG TAUF.</p>
-                    <a href="{{ route('bibliography') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-tauf-green hover:text-tauf-green-dark">Voir la bibliographie <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="rounded-2xl bg-tauf-green p-6 text-white">
                     <h3 class="font-display text-lg font-bold">Nous rejoindre</h3>
