@@ -14,6 +14,10 @@
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
                 Des projets rassembleurs et inclusifs au Bénin, qui sensibilisent les jeunes à la valorisation de la langue française, à la solidarité et au partage.
             </p>
+            <a href="{{ route('dictee') }}" class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-tauf-gold hover:bg-tauf-gold hover:text-tauf-ink">
+                Page dédiée à la Dictée P.G.L.
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </a>
         </div>
     </section>
 

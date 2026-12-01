@@ -14,6 +14,11 @@ class ProgramController extends Controller
         ]);
     }
 
+    public function dictee()
+    {
+        return view('front.dictee.index');
+    }
+
     public function show(Program $program)
     {
         abort_unless($program->status === 'publie', 404);

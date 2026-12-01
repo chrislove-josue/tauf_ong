@@ -18,6 +18,7 @@ Route::get('/a-propos/organisation', [Front\AboutController::class, 'organisatio
 
 Route::get('/programmes', [Front\ProgramController::class, 'index'])->name('programs.index');
 Route::get('/programmes/{program}', [Front\ProgramController::class, 'show'])->name('programs.show');
+Route::get('/dictee-pgl', [Front\ProgramController::class, 'dictee'])->name('dictee');
 
 Route::get('/realisations', [Front\ProjectController::class, 'index'])->name('projects.index');
 Route::get('/realisations/{project}', [Front\ProjectController::class, 'show'])->name('projects.show');
