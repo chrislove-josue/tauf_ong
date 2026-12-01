@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
 use App\Models\Project;
