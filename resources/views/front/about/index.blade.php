@@ -104,7 +104,7 @@
         <div class="grid gap-12 lg:grid-cols-[14rem_1fr]">
             <div class="flex flex-col items-center text-center lg:items-start">
                 <div class="overflow-hidden rounded-3xl bg-tauf-green-light shadow-sm">
-                    <img src="{{ asset('images/placeholder.svg') }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-56 w-56 object-cover">
+                    <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-56 w-56 object-cover">
                 </div>
                 <p class="mt-4 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                 <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
