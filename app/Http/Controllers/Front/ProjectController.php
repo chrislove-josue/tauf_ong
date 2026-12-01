@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Album;
 use App\Models\Media;
 use App\Models\Project;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
@@ -17,6 +19,28 @@ class ProjectController extends Controller
             'documents' => Media::where('type', 'document')->orderBy('order')->get(),
             'videos' => Media::where('type', 'video')->orderBy('order')->get(),
         ]);
+    }
+
+    public function download(Media $media)
+    {
+        abort_unless($media->type === 'document', 404);
+
+        $source = filled($media->url) ? $media->url : $media->file_path;
+
+        if (blank($source)) {
+            abort(404);
+        }
+
+        if (str_starts_with($source, 'http://') || str_starts_with($source, 'https://')) {
+            return redirect()->away($source);
+        }
+
+        abort_unless(Storage::disk('public')->exists($source), 404);
+
+        $extension = pathinfo($source, PATHINFO_EXTENSION);
+        $filename = Str::slug($media->title).($extension ? '.'.$extension : '');
+
+        return Storage::disk('public')->download($source, $filename);
     }
 
     public function show(Project $project)

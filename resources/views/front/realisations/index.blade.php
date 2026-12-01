@@ -75,13 +75,23 @@
                 <h2 class="section-title mb-8 mt-16">Documents à télécharger</h2>
                 <div class="space-y-3">
                     @foreach ($documents as $doc)
-                        <a href="{{ upload_url($doc->file_path) }}" target="_blank" class="card flex items-center gap-4 p-4">
+                        @php $docUrl = filled($doc->url) ? $doc->url : upload_url($doc->file_path); @endphp
+                        <div class="card flex flex-wrap items-center gap-4 p-4">
                             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-tauf-red/10 text-tauf-red">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
                             </span>
-                            <span class="flex-1 font-medium text-tauf-ink">{{ $doc->title }}</span>
-                            <span class="text-sm font-semibold text-tauf-green">Télécharger</span>
-                        </a>
+                            <span class="min-w-0 flex-1">
+                                <span class="block font-medium text-tauf-ink">{{ $doc->title }}</span>
+                                @if ($doc->mime)
+                                    <span class="text-xs text-tauf-gray">{{ strtoupper(class_basename(str_replace('/', '-', $doc->mime))) }}</span>
+                                @endif
+                            </span>
+                            <a href="{{ $docUrl }}" target="_blank" rel="noopener" class="text-sm font-semibold text-tauf-gray transition hover:text-tauf-green">Ouvrir</a>
+                            <a href="{{ route('media.download', $doc) }}" class="inline-flex items-center gap-2 rounded-full bg-tauf-green px-4 py-2 text-xs font-bold text-white transition hover:bg-tauf-green-dark">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5M4 19h16"/></svg>
+                                Télécharger
+                            </a>
+                        </div>
                     @endforeach
                 </div>
             @endif

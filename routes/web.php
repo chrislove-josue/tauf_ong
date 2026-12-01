@@ -31,6 +31,7 @@ Route::get('/evenements/{event}', [Front\EventController::class, 'show'])->name(
 
 Route::get('/mediatheque', [Front\MediaController::class, 'index'])->name('media.index');
 Route::get('/mediatheque/albums/{album}', [Front\MediaController::class, 'album'])->name('media.album');
+Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'download'])->name('media.download');
 
 Route::get('/nous-soutenir', [Front\SupportController::class, 'index'])->name('support');
 Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
