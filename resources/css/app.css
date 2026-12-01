@@ -88,6 +88,30 @@
     .card-media {
         @apply aspect-[16/10] w-full overflow-hidden rounded-t-2xl;
     }
+
+    /* Défilement infini des partenaires : deux groupes identiques, le second
+       est masqué aux lecteurs d'écran et exclu de la navigation au clavier. */
+    .partner-track {
+        animation: partner-marquee var(--marquee-duration, 30s) linear infinite;
+    }
+
+    .partner-marquee:hover .partner-track,
+    .partner-marquee:focus-within .partner-track {
+        animation-play-state: paused;
+    }
+
+    .partner-marquee {
+        mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    @keyframes partner-marquee {
+        to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .partner-track { animation: none; }
+        .partner-marquee { mask-image: none; }
+    }
 }
 
 /* Hide scrollbars on horizontal carousels */

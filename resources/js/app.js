@@ -184,15 +184,19 @@ function initAccordions() {
 function initCookies() {
     const banner = document.querySelector('[data-cookie-banner]');
     if (!banner) return;
-    if (localStorage.getItem('tauf_cookie_ok')) {
+    if (localStorage.getItem('tauf_cookie_consent')) {
         banner.remove();
         return;
     }
     banner.classList.remove('hidden');
-    banner.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
-        localStorage.setItem('tauf_cookie_ok', '1');
+
+    const saveConsent = (value) => {
+        localStorage.setItem('tauf_cookie_consent', value);
         banner.remove();
-    });
+    };
+
+    banner.querySelector('[data-cookie-accept]')?.addEventListener('click', () => saveConsent('accepted'));
+    banner.querySelector('[data-cookie-refuse]')?.addEventListener('click', () => saveConsent('refused'));
 }
 
 function initBackToTop() {

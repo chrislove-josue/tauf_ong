@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
             'site_tagline' => "Ensemble pour l'éducation et la francophonie au Bénin",
             'site_description' => "L'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l'éducation, de la langue française et de la culture, notamment à travers la Dictée PGL Bénin.",
             'about_mission' => "L'ONG TAUF œuvre pour l'épanouissement des jeunes et le rayonnement de la francophonie au Bénin à travers des programmes éducatifs, culturels et sociaux.",
-            'about_vision' => "Un Bénin où chaque jeune a accès à une éducation de qualité et rayonne par sa maîtrise de la langue française et de la culture.",
+            'about_vision' => 'Un Bénin où chaque jeune a accès à une éducation de qualité et rayonne par sa maîtrise de la langue française et de la culture.',
             'about_values' => "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité\nEngagement",
             'footer_text' => "ONG TAUF — Dictée PGL Bénin. Ensemble pour l'éducation et la francophonie.",
             'contact_email' => 'contact@ongtauf.org',
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'youtube_url' => 'https://youtube.com/',
             'twitter_url' => '',
             'tiktok_url' => '',
-            'donation_info' => "Vos dons financent nos programmes éducatifs et culturels : organisation de la Dictée PGL Bénin, dotation en fournitures scolaires, accompagnement des écoles et des jeunes.",
+            'donation_info' => 'Vos dons financent nos programmes éducatifs et culturels : organisation de la Dictée PGL Bénin, dotation en fournitures scolaires, accompagnement des écoles et des jeunes.',
             'donation_url' => '',
             'join_info' => "Rejoignez l'ONG TAUF en tant que bénévole, adhérent, stagiaire ou collaborateur. Votre énergie et vos compétences sont précieuses pour faire vivre nos programmes.",
             'join_email' => 'recrutement@ongtauf.org',
@@ -150,10 +150,10 @@ class DatabaseSeeder extends Seeder
     protected function programs(): void
     {
         $programs = [
-            ['title' => 'Dictée PGL Bénin', 'subtitle' => 'Programme phare', 'excerpt' => "La grande dictée qui rassemble les élèves du Bénin autour de la langue française.", 'body' => "<p>La Dictée PGL Bénin est le programme phare de l'ONG TAUF. Elle rassemble chaque année des milliers d'élèves autour de la passion des mots et de la maîtrise de la langue française.</p><p>Ce programme a pour ambition de promouvoir l'excellence linguistique, de développer le goût de la lecture et de valoriser le français chez les jeunes Béninois, du primaire au secondaire. Il s'agit d'un véritable outil pédagogique et d'un moment de convivialité qui fédère toute la communauté éducative.</p><h2>Le règlement</h2><p>Les participants sont répartis par niveau. La dictée est organisée en plusieurs tours, jusqu'à la grande finale nationale. Chaque tour permet de sélectionner les meilleurs candidats qui accèdent au niveau suivant.</p><h2>Le palmarès</h2><p>Chaque édition récompense les meilleurs élèves avec des prix et des bourses scolaires. Au-delà des récompenses, ce sont la confiance en soi, l'effort et la persévérance qui sont valorisés.</p><h2>Notre impact</h2><p>Depuis sa création, ce programme a touché des milliers d'élèves et a contribué à améliorer significativement leurs compétences orthographiques et rédactionnelles.</p>", 'featured' => true, 'order' => 1],
-            ['title' => 'Éveil à la lecture', 'subtitle' => 'Éducation', 'excerpt' => "Des ateliers pour donner le goût de la lecture aux plus jeunes.", 'body' => "<p>Ce programme propose des ateliers de lecture animés dans les écoles et les bibliothèques pour éveiller les enfants au plaisir de lire.</p>", 'featured' => true, 'order' => 2],
+            ['title' => 'Dictée PGL Bénin', 'subtitle' => 'Programme phare', 'excerpt' => 'La grande dictée qui rassemble les élèves du Bénin autour de la langue française.', 'body' => "<p>La Dictée PGL Bénin est le programme phare de l'ONG TAUF. Elle rassemble chaque année des milliers d'élèves autour de la passion des mots et de la maîtrise de la langue française.</p><p>Ce programme a pour ambition de promouvoir l'excellence linguistique, de développer le goût de la lecture et de valoriser le français chez les jeunes Béninois, du primaire au secondaire. Il s'agit d'un véritable outil pédagogique et d'un moment de convivialité qui fédère toute la communauté éducative.</p><h2>Le règlement</h2><p>Les participants sont répartis par niveau. La dictée est organisée en plusieurs tours, jusqu'à la grande finale nationale. Chaque tour permet de sélectionner les meilleurs candidats qui accèdent au niveau suivant.</p><h2>Le palmarès</h2><p>Chaque édition récompense les meilleurs élèves avec des prix et des bourses scolaires. Au-delà des récompenses, ce sont la confiance en soi, l'effort et la persévérance qui sont valorisés.</p><h2>Notre impact</h2><p>Depuis sa création, ce programme a touché des milliers d'élèves et a contribué à améliorer significativement leurs compétences orthographiques et rédactionnelles.</p>", 'featured' => true, 'order' => 1],
+            ['title' => 'Éveil à la lecture', 'subtitle' => 'Éducation', 'excerpt' => 'Des ateliers pour donner le goût de la lecture aux plus jeunes.', 'body' => '<p>Ce programme propose des ateliers de lecture animés dans les écoles et les bibliothèques pour éveiller les enfants au plaisir de lire.</p>', 'featured' => true, 'order' => 2],
             ['title' => 'Concours d\'éloquence', 'subtitle' => 'Culture', 'excerpt' => "Un concours qui valorise l'art oratoire et la confiance en soi des jeunes.", 'body' => "<p>Le concours d'éloquence permet aux jeunes de développer leur expression orale, leur argumentation et leur confiance en public.</p>", 'featured' => true, 'order' => 3],
-            ['title' => 'Bibliothèques solidaires', 'subtitle' => 'Social', 'excerpt' => "Dotation en livres et création d'espaces de lecture dans les écoles.", 'body' => "<p>Nous collectons et distribuons des livres pour créer des espaces de lecture accessibles aux élèves des zones rurales.</p>", 'featured' => false, 'order' => 4],
+            ['title' => 'Bibliothèques solidaires', 'subtitle' => 'Social', 'excerpt' => "Dotation en livres et création d'espaces de lecture dans les écoles.", 'body' => '<p>Nous collectons et distribuons des livres pour créer des espaces de lecture accessibles aux élèves des zones rurales.</p>', 'featured' => false, 'order' => 4],
         ];
 
         foreach ($programs as $program) {
@@ -164,9 +164,9 @@ class DatabaseSeeder extends Seeder
     protected function projects(): void
     {
         $projects = [
-              ['title' => 'Édition 2025 de la Dictée PGL Bénin', 'excerpt' => "Plus de 5 000 élèves mobilisés à travers tout le Bénin.", 'location' => 'Cotonou, Bénin', 'context' => "<p>L'édition 2025 de la Dictée PGL Bénin a rassemblé des élèves de toutes les régions du pays autour d'une même passion : celle de la langue française.</p><p>Cette édition s'est déroulée dans une ambiance conviviale et compétitive, favorisant l'échange, l'émulation et le partage entre élèves, enseignants et partenaires.</p>", 'objectives' => '<p>Promouvoir la langue française, encourager la lecture, développer l\'orthographe et récompenser les meilleurs élèves en valorisant l\'effort et la persévérance.</p>', 'results' => '<p>Plus de 5 000 participants, 200 écoles mobilisées et 30 lauréats récompensés. Cette édition a permis d\'accroître considérablement la motivation des élèves pour l\'apprentissage du français et a renforcé le lien entre les écoles et nos partenaires.</p>', 'indicators' => [['label' => 'Élèves participants', 'value' => '5 000'], ['label' => 'Écoles', 'value' => '200'], ['label' => 'Lauréats', 'value' => '30']], 'started_at' => '2025-02-01', 'ended_at' => '2025-05-30', 'order' => 1],
-              ['title' => 'Dotation en fournitures scolaires', 'excerpt' => "Distribution de kits scolaires aux élèves défavorisés.", 'location' => 'Zou, Bénin', 'context' => '<p>Dans de nombreuses écoles rurales de la région du Zou, les élèves sont confrontés à des difficultés matérielles qui compromettent leur scolarité. Le manque de cahiers, de stylos, de crayons et d\'autres fournitures constitue un frein à leur réussite.</p>', 'objectives' => '<p>Fournir des kits scolaires complets aux élèves défavorisés, contribuer à la lutte contre la déscolarisation et favoriser l\'égalité des chances face à l\'éducation.</p>', 'results' => '<p>1 200 kits distribués dans 15 écoles. Cette action a permis de réduire l\'absentéisme, de renforcer la motivation des élèves et d\'alléger le fardeau financier des familles les plus vulnérables.</p>', 'indicators' => [['label' => 'Kits distribués', 'value' => '1 200'], ['label' => 'Écoles', 'value' => '15']], 'started_at' => '2024-09-01', 'ended_at' => '2024-11-30', 'order' => 2],
-              ['title' => 'Ateliers de lecture dans les écoles', 'excerpt' => "Séances d'animation autour du livre pour les plus jeunes.", 'location' => 'Atlantique, Bénin', 'context' => '<p>Le goût de la lecture se développe dès le plus jeune âge. Cependant, dans plusieurs écoles, les espaces de lecture sont inexistants et l\'accès aux livres est limité, ce qui freine le développement du plaisir de lire.</p>', 'objectives' => '<p>Encourager la lecture chez les élèves du primaire, développer leur imagination, enrichir leur vocabulaire et leur donner le goût des livres à travers des animations ludiques.</p>', 'results' => '<p>50 ateliers organisés, 2 000 enfants sensibilisés. Grâce à ces ateliers interactifs, de nombreux élèves ont découvert le plaisir de lire et ont développé une attitude positive vis-à-vis des livres.</p>', 'indicators' => [['label' => 'Ateliers', 'value' => '50'], ['label' => 'Enfants', 'value' => '2 000']], 'started_at' => '2025-01-15', 'ended_at' => '2025-04-15', 'order' => 3],
+            ['title' => 'Édition 2025 de la Dictée PGL Bénin', 'excerpt' => 'Plus de 5 000 élèves mobilisés à travers tout le Bénin.', 'location' => 'Cotonou, Bénin', 'context' => "<p>L'édition 2025 de la Dictée PGL Bénin a rassemblé des élèves de toutes les régions du pays autour d'une même passion : celle de la langue française.</p><p>Cette édition s'est déroulée dans une ambiance conviviale et compétitive, favorisant l'échange, l'émulation et le partage entre élèves, enseignants et partenaires.</p>", 'objectives' => '<p>Promouvoir la langue française, encourager la lecture, développer l\'orthographe et récompenser les meilleurs élèves en valorisant l\'effort et la persévérance.</p>', 'results' => '<p>Plus de 5 000 participants, 200 écoles mobilisées et 30 lauréats récompensés. Cette édition a permis d\'accroître considérablement la motivation des élèves pour l\'apprentissage du français et a renforcé le lien entre les écoles et nos partenaires.</p>', 'indicators' => [['label' => 'Élèves participants', 'value' => '5 000'], ['label' => 'Écoles', 'value' => '200'], ['label' => 'Lauréats', 'value' => '30']], 'started_at' => '2025-02-01', 'ended_at' => '2025-05-30', 'order' => 1],
+            ['title' => 'Dotation en fournitures scolaires', 'excerpt' => 'Distribution de kits scolaires aux élèves défavorisés.', 'location' => 'Zou, Bénin', 'context' => '<p>Dans de nombreuses écoles rurales de la région du Zou, les élèves sont confrontés à des difficultés matérielles qui compromettent leur scolarité. Le manque de cahiers, de stylos, de crayons et d\'autres fournitures constitue un frein à leur réussite.</p>', 'objectives' => '<p>Fournir des kits scolaires complets aux élèves défavorisés, contribuer à la lutte contre la déscolarisation et favoriser l\'égalité des chances face à l\'éducation.</p>', 'results' => '<p>1 200 kits distribués dans 15 écoles. Cette action a permis de réduire l\'absentéisme, de renforcer la motivation des élèves et d\'alléger le fardeau financier des familles les plus vulnérables.</p>', 'indicators' => [['label' => 'Kits distribués', 'value' => '1 200'], ['label' => 'Écoles', 'value' => '15']], 'started_at' => '2024-09-01', 'ended_at' => '2024-11-30', 'order' => 2],
+            ['title' => 'Ateliers de lecture dans les écoles', 'excerpt' => "Séances d'animation autour du livre pour les plus jeunes.", 'location' => 'Atlantique, Bénin', 'context' => '<p>Le goût de la lecture se développe dès le plus jeune âge. Cependant, dans plusieurs écoles, les espaces de lecture sont inexistants et l\'accès aux livres est limité, ce qui freine le développement du plaisir de lire.</p>', 'objectives' => '<p>Encourager la lecture chez les élèves du primaire, développer leur imagination, enrichir leur vocabulaire et leur donner le goût des livres à travers des animations ludiques.</p>', 'results' => '<p>50 ateliers organisés, 2 000 enfants sensibilisés. Grâce à ces ateliers interactifs, de nombreux élèves ont découvert le plaisir de lire et ont développé une attitude positive vis-à-vis des livres.</p>', 'indicators' => [['label' => 'Ateliers', 'value' => '50'], ['label' => 'Enfants', 'value' => '2 000']], 'started_at' => '2025-01-15', 'ended_at' => '2025-04-15', 'order' => 3],
         ];
 
         foreach ($projects as $project) {
@@ -183,7 +183,7 @@ class DatabaseSeeder extends Seeder
             ['title' => 'Lancement officiel de la Dictée PGL Bénin 2026', 'category' => 'Dictée PGL Bénin', 'excerpt' => "L'ONG TAUF annonce le lancement de la nouvelle édition de la Dictée PGL Bénin, avec des inscriptions ouvertes dans toutes les écoles partenaires.", 'body' => "<p>C'est officiel : la nouvelle édition de la Dictée PGL Bénin est lancée ! Les inscriptions sont ouvertes dans les écoles partenaires à travers tout le pays. Cette édition marque une étape importante pour l'ONG TAUF qui, depuis plusieurs années, s'attache à faire rayonner la langue française auprès des jeunes Béninois.</p><p>Cette année encore, des milliers d'élèves sont attendus pour célébrer la langue française et la culture. La Dictée PGL Bénin s'inscrit dans une dynamique de valorisation du français, d'encouragement à la lecture et de stimulation de l'esprit critique des élèves du primaire et du secondaire.</p><p>L'objectif est de faire de cet événement un véritable rendez-vous éducatif et culturel qui mobilise enseignants, parents, élèves et partenaires autour d'une même passion : celle des mots. Les modalités d'inscription sont disponibles auprès des chefs d'établissement des écoles partenaires.</p>"],
             ['title' => "Nos actions de terrain pendant l'année scolaire", 'category' => 'Actualités', 'excerpt' => "Retour sur les activités menées par l'ONG TAUF auprès des écoles.", 'body' => "<p>Toute l'année, l'ONG TAUF mène des actions concrètes auprès des élèves et des enseignants : ateliers de lecture, distributions de fournitures scolaires, accompagnement pédagogique et valorisation de la lecture. Ces actions visent à améliorer la qualité de l'apprentissage et à favoriser l'accès à une éducation inclusive et équitable.</p><p>Grâce à la mobilisation de nos bénévoles, de nos enseignants et de nos partenaires, nous avons pu toucher un grand nombre d'écoles, notamment dans les zones rurales et périurbaines. Chaque intervention est l'occasion de créer un climat de motivation chez les élèves et de les encourager à donner le meilleur d'eux-mêmes.</p><p>Merci à tous nos bénévoles et partenaires pour leur engagement ! Ensemble, nous contribuons à bâtir un avenir meilleur pour les jeunes Béninois.</p>"],
             ['title' => 'Communiqué : résultats de la grande finale', 'category' => 'Communiqués', 'excerpt' => 'Découvrez le palmarès de la grande finale nationale.', 'body' => "<p>La grande finale nationale de la Dictée PGL Bénin a livré son verdict. Félicitations à tous les lauréats et à leurs encadreurs pour leur engagement, leur rigueur et leur passion pour la langue française.</p><p>Cette édition a été marquée par un niveau exceptionnel et une ambiance chaleureuse qui a réuni élèves, enseignants, parents et partenaires. Nous tenons à exprimer notre gratitude à l'ensemble des acteurs qui ont contribué au succès de cette manifestation.</p><p>Le palmarès complet sera publié sur notre site dans les prochains jours. Nous invitons tous les participants à garder le cap et à se préparer pour la prochaine édition !</p>"],
-            ['title' => "Devenir bénévole pour l'ONG TAUF", 'category' => 'Actualités', 'excerpt' => "Rejoignez notre équipe de bénévoles et participez à nos programmes.", 'body' => "<p>Vous souhaitez vous engager pour l'éducation ? L'ONG TAUF recrute des bénévoles passionnés pour accompagner ses événements et ses programmes d'alphabétisation, de lecture et de promotion du français.</p><p>Que vous soyez étudiant, enseignant, professionnel ou tout simplement passionné d'éducation, votre contribution compte. Nous recherchons des bénévoles pour l'animation des ateliers, l'organisation des événements, la communication, l'accueil des participants et bien d'autres missions.</p><p>Contactez-nous dès aujourd'hui ! Votre engagement peut changer la vie d'un jeune.</p>"],
+            ['title' => "Devenir bénévole pour l'ONG TAUF", 'category' => 'Actualités', 'excerpt' => 'Rejoignez notre équipe de bénévoles et participez à nos programmes.', 'body' => "<p>Vous souhaitez vous engager pour l'éducation ? L'ONG TAUF recrute des bénévoles passionnés pour accompagner ses événements et ses programmes d'alphabétisation, de lecture et de promotion du français.</p><p>Que vous soyez étudiant, enseignant, professionnel ou tout simplement passionné d'éducation, votre contribution compte. Nous recherchons des bénévoles pour l'animation des ateliers, l'organisation des événements, la communication, l'accueil des participants et bien d'autres missions.</p><p>Contactez-nous dès aujourd'hui ! Votre engagement peut changer la vie d'un jeune.</p>"],
         ];
 
         foreach ($posts as $i => $data) {
@@ -205,9 +205,9 @@ class DatabaseSeeder extends Seeder
     protected function events(): void
     {
         $events = [
-            ['title' => 'Grande finale de la Dictée PGL Bénin 2026', 'excerpt' => "La finale nationale de la Dictée PGL Bénin réunit les meilleurs finalistes venus de toutes les régions.", 'location' => 'Palais des Congrès, Cotonou', 'starts_at' => now()->addDays(20)->setTime(9, 0), 'ends_at' => now()->addDays(20)->setTime(14, 0), 'body' => "<p>Après plusieurs tours préliminaires organisés dans les régions et les départements, les meilleurs candidats s'affrontent lors de la grande finale nationale de la Dictée PGL Bénin.</p><p>Cette journée est placée sous le signe de la célébration du français, de l'excellence et de la jeunesse. Elle sera marquée par des prestations, la remise des prix et la reconnaissance des efforts fournis par les élèves, leurs enseignants et leurs parents.</p><p>Nous invitons tous les amoureux de la langue française à assister à cet événement qui constitue un véritable rendez-vous culturel au Bénin.</p>"],
+            ['title' => 'Grande finale de la Dictée PGL Bénin 2026', 'excerpt' => 'La finale nationale de la Dictée PGL Bénin réunit les meilleurs finalistes venus de toutes les régions.', 'location' => 'Palais des Congrès, Cotonou', 'starts_at' => now()->addDays(20)->setTime(9, 0), 'ends_at' => now()->addDays(20)->setTime(14, 0), 'body' => "<p>Après plusieurs tours préliminaires organisés dans les régions et les départements, les meilleurs candidats s'affrontent lors de la grande finale nationale de la Dictée PGL Bénin.</p><p>Cette journée est placée sous le signe de la célébration du français, de l'excellence et de la jeunesse. Elle sera marquée par des prestations, la remise des prix et la reconnaissance des efforts fournis par les élèves, leurs enseignants et leurs parents.</p><p>Nous invitons tous les amoureux de la langue française à assister à cet événement qui constitue un véritable rendez-vous culturel au Bénin.</p>"],
             ['title' => 'Atelier de formation des enseignants', 'excerpt' => 'Renforcement des capacités des encadreurs.', 'location' => 'Cotonou', 'starts_at' => now()->addDays(35)->setTime(8, 30), 'ends_at' => now()->addDays(35)->setTime(16, 0)],
-            ['title' => 'Journée de lecture dans les écoles', 'excerpt' => "Une journée dédiée au livre et à la lecture.", 'location' => 'Écoles partenaires', 'starts_at' => now()->subDays(15)->setTime(9, 0), 'ends_at' => now()->subDays(15)->setTime(15, 0)],
+            ['title' => 'Journée de lecture dans les écoles', 'excerpt' => 'Une journée dédiée au livre et à la lecture.', 'location' => 'Écoles partenaires', 'starts_at' => now()->subDays(15)->setTime(9, 0), 'ends_at' => now()->subDays(15)->setTime(15, 0)],
         ];
 
         foreach ($events as $event) {
@@ -237,21 +237,10 @@ class DatabaseSeeder extends Seeder
 
     protected function partners(): void
     {
-        $partners = [
-            ['name' => 'Ministère de l\'Éducation', 'category' => 'Institutions'],
-            ['name' => 'Ambassade de France', 'category' => 'Partenaires institutionnels'],
-            ['name' => 'Francophonie', 'category' => 'Partenaires institutionnels'],
-            ['name' => 'Fondation partenaire', 'category' => 'Partenaires financiers'],
-            ['name' => 'Entreprise mécène', 'category' => 'Partenaires financiers'],
-            ['name' => 'Université partenaire', 'category' => 'Académique'],
-        ];
-
-        foreach ($partners as $i => $partner) {
-            Partner::updateOrCreate(
-                ['name' => $partner['name']],
-                ['logo' => 'images/placeholder.svg', 'category' => $partner['category'], 'is_active' => true, 'order' => $i],
-            );
-        }
+        Partner::updateOrCreate(
+            ['name' => 'Partenaire à confirmer'],
+            ['logo' => 'images/placeholder.svg', 'category' => 'Institutionnel', 'is_active' => true, 'order' => 0],
+        );
     }
 
     protected function testimonials(): void
@@ -286,19 +275,10 @@ class DatabaseSeeder extends Seeder
 
     protected function team(): void
     {
-        $members = [
-            ['name' => 'Prénom Nom', 'role' => 'Président(e)', 'group' => 'bureau'],
-            ['name' => 'Prénom Nom', 'role' => 'Secrétaire Général(e)', 'group' => 'bureau'],
-            ['name' => 'Prénom Nom', 'role' => 'Trésorier(ère)', 'group' => 'bureau'],
-            ['name' => 'Prénom Nom', 'role' => 'Coordonnateur(trice)', 'group' => 'equipe'],
-        ];
-
-        foreach ($members as $i => $member) {
-            TeamMember::updateOrCreate(
-                ['name' => $member['name'], 'role' => $member['role']],
-                ['group' => $member['group'], 'photo' => 'images/placeholder.svg', 'is_active' => true, 'order' => $i],
-            );
-        }
+        TeamMember::updateOrCreate(
+            ['name' => 'Prénom Nom', 'role' => 'Président(e)'],
+            ['group' => 'bureau', 'photo' => 'images/placeholder.svg', 'is_active' => true, 'order' => 0],
+        );
     }
 
     protected function stats(): void

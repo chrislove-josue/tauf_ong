@@ -14,7 +14,10 @@ class AboutController extends Controller
             'page' => Page::published()->where('slug', 'a-propos')->first(),
             'history' => Page::published()->where('slug', 'notre-histoire')->first(),
             'mission' => Page::published()->where('slug', 'mission-vision-valeurs')->first(),
-            'members' => TeamMember::active()->get()->groupBy('group'),
+            'members' => TeamMember::active()
+                ->get()
+                ->reject(fn (TeamMember $member) => blank($member->name) || str_contains(mb_strtolower($member->name), 'prénom nom'))
+                ->groupBy('group'),
         ]);
     }
 

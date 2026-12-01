@@ -24,7 +24,9 @@ class HomeController extends Controller
             'posts' => Post::published()->with('category')->latest('published_at')->take(4)->get(),
             'events' => Event::published()->upcoming()->take(3)->get(),
             'testimonials' => Testimonial::active()->get(),
-            'partners' => Partner::active()->get(),
+            'partners' => Partner::active()
+                ->get()
+                ->reject(fn (Partner $partner) => blank($partner->logo) || str_starts_with($partner->logo, 'images/placeholder')),
         ]);
     }
 }

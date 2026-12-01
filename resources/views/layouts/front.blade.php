@@ -57,14 +57,17 @@
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
 
-    <div data-cookie-banner class="fixed inset-x-0 bottom-0 z-[60] hidden p-4">
+    <div data-cookie-banner class="fixed bottom-4 left-4 right-4 z-[60] hidden md:left-auto md:max-w-xl">
         <div class="container-tauf">
             <div class="flex flex-col items-start gap-4 rounded-2xl bg-tauf-ink px-5 py-4 text-sm text-white shadow-2xl sm:flex-row sm:items-center sm:justify-between">
                 <p class="flex-1">
                     {{ tauf_setting('cookie_notice', 'Ce site utilise des cookies pour améliorer votre expérience de navigation. En continuant, vous acceptez notre politique de confidentialité.') }}
                     <a href="{{ route('privacy') }}" class="font-semibold text-tauf-gold underline">En savoir plus</a>
                 </p>
-                <button data-cookie-accept class="btn-gold !py-2 text-xs">Accepter</button>
+                <div class="flex w-full shrink-0 gap-2 sm:w-auto">
+                    <button data-cookie-refuse type="button" class="rounded-full border border-white/30 px-4 py-2 text-xs font-semibold text-white transition hover:border-white">Refuser</button>
+                    <button data-cookie-accept type="button" class="btn-gold !py-2 text-xs">Accepter</button>
+                </div>
             </div>
         </div>
     </div>

@@ -24,8 +24,6 @@
                 <div class="prose-tauf mt-4">
                     @if ($page && $page->body)
                         {!! $page->body !!}
-                        <p>L'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l'éducation, de la langue française et de la culture, notamment à travers l'organisation de la « Dictée PGL Bénin » et d'autres programmes à vocation éducative, culturelle et sociale.</p>
-                        <p>À travers ses actions de terrain, ses partenariats et ses réalisations, l'ONG TAUF œuvre pour l'épanouissement des jeunes et le rayonnement de la francophonie au Bénin.</p>
                     @endif
                 </div>
             </div>
@@ -56,15 +54,6 @@
             <div class="prose-tauf mx-auto mt-4 max-w-3xl">
                 @if ($history && $history->body)
                     {!! $history->body !!}
-                    <p>Fondée au Bénin, l'ONG TAUF est née de la volonté d'accompagner les jeunes dans leur parcours éducatif et de promouvoir la langue française à travers des initiatives fédératrices comme la « Dictée PGL Bénin ».</p>
-                    <p>Au fil des années, l'organisation a développé des programmes éducatifs, culturels et sociaux, noué des partenariats et fédéré des milliers de participants autour de la passion des mots et de la connaissance.</p>
-                    <h2>Nos grandes étapes</h2>
-                    <ul>
-                        <li>Création de l'ONG TAUF et définition de sa mission.</li>
-                        <li>Lancement de la « Dictée PGL Bénin » et de ses premières éditions.</li>
-                        <li>Déploiement de nouveaux programmes éducatifs et culturels.</li>
-                        <li>Développement de partenariats nationaux et internationaux.</li>
-                    </ul>
                 @endif
             </div>
         </div>

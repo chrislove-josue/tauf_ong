@@ -80,9 +80,20 @@
                 <a href="{{ route('about.index') }}" class="btn-outline-dark mt-8">En savoir plus sur nous</a>
             </div>
             <div class="reveal grid grid-cols-2 gap-4">
-                <img src="{{ asset('images/placeholder.svg') }}" alt="Activités ONG TAUF" class="col-span-2 h-56 w-full rounded-3xl object-cover">
-                <img src="{{ asset('images/placeholder.svg') }}" alt="Programmes éducatifs" class="h-40 w-full rounded-3xl object-cover">
-                <img src="{{ asset('images/placeholder.svg') }}" alt="Dictée PGL Bénin" class="h-40 w-full rounded-3xl object-cover">
+                @php
+                    $missionImages = $projects->take(3);
+                @endphp
+                @foreach ($missionImages as $i => $project)
+                    <img src="{{ upload_url($project->cover) }}" alt="{{ $project->title }}"
+                         class="{{ $i === 0 ? 'col-span-2 h-56' : 'h-40' }} w-full rounded-3xl object-cover">
+                @endforeach
+                @for ($i = $missionImages->count(); $i < 3; $i++)
+                    @if ($i === 0)
+                        <div class="col-span-2 h-56 rounded-3xl bg-tauf-green-light"></div>
+                    @else
+                        <div class="h-40 rounded-3xl bg-tauf-cream"></div>
+                    @endif
+                @endfor
             </div>
         </div>
     </section>
@@ -272,13 +283,19 @@
                 <span class="eyebrow justify-center"><span class="h-px w-8 bg-tauf-gold"></span>Nos partenaires<span class="h-px w-8 bg-tauf-gold"></span></span>
                 <h2 class="section-title">Nos partenaires</h2>
             </div>
-            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-                @foreach ($partners as $partner)
-                    <a href="{{ $partner->url ?: '#' }}" @if ($partner->url) target="_blank" rel="noopener" @endif
-                       class="flex h-28 items-center justify-center rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-lg">
-                        <img src="{{ upload_url($partner->logo) }}" alt="{{ $partner->name }}" class="max-h-14 max-w-full object-contain">
-                    </a>
-                @endforeach
+            <div class="partner-marquee overflow-hidden py-2">
+                <div class="partner-track flex w-max" style="--marquee-duration: {{ max(20, $partners->count() * 5) }}s">
+                    @foreach ([1, 2] as $copy)
+                        <div class="flex shrink-0 gap-6 pr-6" @if ($copy === 2) inert @endif>
+                            @foreach ($partners as $partner)
+                                <a href="{{ $partner->url ?: '#' }}" @if ($partner->url) target="_blank" rel="noopener" @endif
+                                   class="flex h-28 w-44 shrink-0 items-center justify-center rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-lg">
+                                    <img src="{{ upload_url($partner->logo) }}" alt="{{ $partner->name }}" class="max-h-14 max-w-full object-contain">
+                                </a>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </section>
     @endif
