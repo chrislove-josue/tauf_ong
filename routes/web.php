@@ -87,6 +87,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('subscribers/{subscriber}', [Admin\SubscriberController::class, 'destroy'])->name('subscribers.destroy');
         Route::get('subscribers/export', [Admin\SubscriberController::class, 'export'])->name('subscribers.export');
 
+        Route::get('quiz-results', [Admin\QuizResultController::class, 'index'])->name('quiz-results.index');
+        Route::get('quiz-results/{quizResult}', [Admin\QuizResultController::class, 'show'])->name('quiz-results.show');
+        Route::delete('quiz-results/{quizResult}', [Admin\QuizResultController::class, 'destroy'])->name('quiz-results.destroy');
+
         Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
 

@@ -20,6 +20,7 @@
         ['header' => 'Communication', 'items' => [
             ['route' => 'admin.messages.index', 'pattern' => 'admin.messages.*', 'label' => 'Messages', 'icon' => 'M4 4h16v12H5.2L4 18z', 'badge' => $unread],
             ['route' => 'admin.subscribers.index', 'pattern' => 'admin.subscribers.*', 'label' => 'Abonnés newsletter', 'icon' => 'M22 6l-10 7L2 6M2 4h20v16H2z'],
+            ['route' => 'admin.quiz-results.index', 'pattern' => 'admin.quiz-results.*', 'label' => 'Résultats du test', 'icon' => 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11'], 'badge' => \App\Models\QuizResult::count()],
         ]],
         ['header' => 'Apparence', 'items' => [
             ['route' => 'admin.slides.index', 'pattern' => 'admin.slides.*', 'label' => 'Bannières', 'icon' => 'M3 5h18v10H3zM8 19h8'],
