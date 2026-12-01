@@ -59,6 +59,7 @@ class DocumentDownloadTest extends TestCase
     {
         $media = Media::create([
             'title' => 'Document externe',
+            'file_path' => '',
             'url' => 'https://example.org/document.pdf',
             'type' => 'document',
         ]);
