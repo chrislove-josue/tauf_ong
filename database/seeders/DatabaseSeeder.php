@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
             'about_mission' => "L'ONG TAUF œuvre pour la promotion des sciences et des mathématiques et pour l'épanouissement des jeunes au Bénin, à travers des programmes éducatifs, culturels et sociaux : Dictée PGL Bénin, Test TAUF, formations et accompagnement des écoles.",
             'about_vision' => 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s\'exprime avec aisance et dispose des compétences pour bâtir son avenir.',
             'about_values' => "Éducation\nSciences\nMathématiques\nExcellence\nFrancophonie\nIntégrité\nEngagement\nSolidarité",
-            'footer_text' => "ONG TAUF — Sciences, mathématiques et éducation. Dictée PGL Bénin, Test TAUF et formations.",
+            'footer_text' => 'ONG TAUF — Sciences, mathématiques et éducation. Dictée PGL Bénin, Test TAUF et formations.',
             'registration_number' => 'ONG-365786',
             'ifu_number' => '6202323950382',
             'intervention_domains' => 'Recherche en environnement/Reboisement ; Éducation (Dictée PGL Bénin et Test TAUF)',
@@ -297,7 +297,7 @@ class DatabaseSeeder extends Seeder
     protected function slides(): void
     {
         $slides = [
-            ['title' => "Ensemble pour les sciences et les mathématiques au Bénin", 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.", 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
+            ['title' => 'Ensemble pour les sciences et les mathématiques au Bénin', 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.", 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
         ];
 
         foreach ($slides as $i => $slide) {
