@@ -35,6 +35,9 @@ Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'd
 
 Route::get('/nous-soutenir', [Front\SupportController::class, 'index'])->name('support');
 Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
+Route::get('/bibliographie-du-president', [Front\PageController::class, 'bibliography'])->name('bibliography');
+Route::get('/test', [Front\QuizController::class, 'show'])->name('quiz.show');
+Route::post('/test', [Front\QuizController::class, 'store'])->name('quiz.store')->middleware('throttle:10,1');
 
 Route::get('/contact', [Front\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Front\ContactController::class, 'store'])->name('contact.store')->middleware('throttle:10,1');
