@@ -8,9 +8,9 @@
         @php
             $defaultSlides = collect([
                 [
-                    'title' => 'Ensemble pour l\'éducation et la francophonie au Bénin',
+                    'title' => 'Ensemble pour les sciences et les mathématiques au Bénin',
                     'subtitle' => 'ONG TAUF',
-                    'text' => 'Nous œuvrons pour l\'épanouissement des jeunes à travers des programmes éducatifs, culturels et sociaux.',
+                    'text' => 'Nous œuvrons pour l\'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.',
                 ],
             ]);
             $heroSlides = $slides->isNotEmpty() ? $slides : $defaultSlides;
@@ -65,7 +65,7 @@
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Qui sommes-nous</span>
                 <h2 class="section-title">Une ONG engagée pour la jeunesse et la culture</h2>
                 <p class="mt-5 text-tauf-gray">
-                    {{ tauf_setting('about_mission', "L'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l'éducation, de la langue française et de la culture, notamment à travers l'organisation de la « Dictée PGL Bénin » et d'autres programmes à vocation éducative, culturelle et sociale.") }}
+                    {{ tauf_setting('about_mission', "L'ONG TAUF est une organisation non gouvernementale béninoise dédiée à la promotion des sciences et des mathématiques et à l'éducation des jeunes, notamment à travers la Dictée PGL Bénin, le Test TAUF et d'autres programmes à vocation éducative, culturelle et sociale.") }}
                 </p>
                 <ul class="mt-6 space-y-3">
                     @foreach (['Promotion de l\'éducation et de la lecture', 'Rayonnement de la francophonie au Bénin', 'Accompagnement des jeunes et des écoles'] as $item)

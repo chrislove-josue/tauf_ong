@@ -6,8 +6,57 @@
 @section('content')
     <x-front.banner
         title="Inscription au Test TAUF"
-        subtitle="Le Test TAUF se déroule en présentiel. Renseignez vos informations pour vous inscrire."
+        subtitle="Évaluation en présentiel organisée par l’ONG TAUF. Inscrivez-vous en quelques instants ; l’équipe vous contacte pour la suite."
         :crumbs="['Test TAUF' => null]" />
+
+    <section class="bg-tauf-cream py-16">
+        <div class="container-tauf">
+            <div class="mx-auto max-w-3xl">
+                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Présentation</span>
+                <h2 class="section-title">Qu’est-ce que le Test TAUF ?</h2>
+                <p class="mt-5 text-tauf-gray">
+                    Le Test TAUF est une évaluation en présentiel organisée par l’ONG TAUF, dans le cadre de sa mission de promotion des sciences et des mathématiques. Il s’adresse aux élèves et aux jeunes, du primaire à l’université, et permet de mesurer leur niveau, de valoriser leurs acquis et de les orienter dans leur parcours.
+                </p>
+                <p class="mt-4 text-tauf-gray">
+                    Conçu comme un outil d’accompagnement et de valorisation, il met l’accent sur le raisonnement, la logique et la maîtrise des savoirs scientifiques et mathématiques, dans un esprit exigeant mais bienveillant. Les résultats aident chaque participant à mieux se situer, et aident les enseignants et les familles à accompagner la progression.
+                </p>
+
+                <h3 class="mt-8 font-display text-xl font-bold text-tauf-ink">Objectifs</h3>
+                <ul class="mt-4 space-y-2 text-tauf-gray">
+                    <li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tauf-green"></span>Mesurer le niveau de maîtrise en mathématiques, sciences et raisonnement.</li>
+                    <li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tauf-green"></span>Valoriser les acquis et encourager l’excellence scientifique.</li>
+                    <li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tauf-green"></span>Orienter et accompagner les élèves et les jeunes dans leur parcours.</li>
+                    <li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tauf-green"></span>Promouvoir l’intérêt pour les sciences et les mathématiques au Bénin.</li>
+                </ul>
+
+                <h3 class="mt-8 font-display text-xl font-bold text-tauf-ink">Domaines évalués</h3>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    @foreach (['Mathématiques', 'Sciences', 'Logique et raisonnement', 'Compréhension et expression'] as $domain)
+                        <span class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-tauf-green shadow-sm">{{ $domain }}</span>
+                    @endforeach
+                </div>
+
+                <h3 class="mt-8 font-display text-xl font-bold text-tauf-ink">Comment ça se passe ?</h3>
+                <ol class="mt-4 space-y-3 text-tauf-gray">
+                    <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tauf-green text-xs font-bold text-white">1</span><span>Inscription en ligne via le formulaire ci-dessous.</span></li>
+                    <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tauf-green text-xs font-bold text-white">2</span><span>Confirmation par l’équipe de l’ONG TAUF et communication du lieu et de la date.</span></li>
+                    <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tauf-green text-xs font-bold text-white">3</span><span>Passage de l’épreuve en présentiel, sous supervision.</span></li>
+                    <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tauf-green text-xs font-bold text-white">4</span><span>Communication des résultats et accompagnement pour la suite.</span></li>
+                </ol>
+
+                <h3 class="mt-8 font-display text-xl font-bold text-tauf-ink">Niveaux concernés</h3>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    @foreach (config('test_tauf.levels') as $level)
+                        <span class="rounded-full border border-tauf-green/30 bg-white px-4 py-2 text-sm font-semibold text-tauf-ink">{{ $level }}</span>
+                    @endforeach
+                </div>
+
+                <p class="mt-6 text-sm text-tauf-gray">
+                    Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel. L’inscription est gratuite et ouverte à tous ; l’équipe vous contacte pour la suite du processus.
+                </p>
+            </div>
+        </div>
+    </section>
 
     <section class="container-tauf py-16">
         @if ($registration)
