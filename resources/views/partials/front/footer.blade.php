@@ -42,7 +42,8 @@
                 <li><a href="{{ route('bibliography') }}" class="transition hover:text-tauf-gold">Bibliographie du président</a></li>
                 <li><a href="{{ route('test.show') }}" class="transition hover:text-tauf-gold">Test TAUF</a></li>
                 <li><a href="{{ route('formations.index') }}" class="transition hover:text-tauf-gold">Formations</a></li>
-                <li><a href="{{ route('posts.index') }}" class="transition hover:text-tauf-gold">Actualités & réalisations</a></li>
+                <li><a href="{{ route('posts.index') }}" class="transition hover:text-tauf-gold">Actualités</a></li>
+                <li><a href="{{ route('projects.index') }}" class="transition hover:text-tauf-gold">Réalisations</a></li>
                 <li><a href="{{ route('join') }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
             </ul>
         </div>

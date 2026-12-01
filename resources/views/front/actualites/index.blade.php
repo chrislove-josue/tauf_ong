@@ -8,13 +8,6 @@
         subtitle="Suivez l'actualité, les communiqués et les rendez-vous de l'ONG TAUF."
         :crumbs="['Actualités & événements' => null]" />
 
-    <nav class="border-b border-gray-100 bg-white">
-        <div class="container-tauf flex flex-wrap gap-2 py-4">
-            <a href="{{ route('posts.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold {{ request()->routeIs('posts.*') ? 'bg-tauf-green text-white' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités</a>
-            <a href="{{ route('projects.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold {{ request()->routeIs('projects.*') ? 'bg-tauf-green text-white' : 'text-tauf-ink hover:text-tauf-green' }}">Réalisations</a>
-        </div>
-    </nav>
-
     <section class="container-tauf py-16">
         <div class="grid gap-12 lg:grid-cols-4">
             <div class="lg:col-span-3">
