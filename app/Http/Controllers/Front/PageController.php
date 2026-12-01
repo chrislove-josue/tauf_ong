@@ -37,7 +37,7 @@ class PageController extends Controller
 
     public function bibliography()
     {
-        return view('front.page', [
+        return view('front.bibliography.index', [
             'page' => Page::published()->where('slug', 'bibliographie-du-president')->firstOrFail(),
         ]);
     }
