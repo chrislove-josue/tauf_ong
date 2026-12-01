@@ -3,80 +3,47 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
-use App\Models\QuizResult;
+use App\Models\TestRegistration;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
-class QuizController extends Controller
+class TestController extends Controller
 {
-    public function show()
+    public function show(Request $request)
     {
-        return view('front.quiz.index', [
-            'questions' => config('quiz.questions'),
-            'result' => session('quiz_result'),
+        if ($request->has('new')) {
+            $request->session()->forget('test_registration');
+        }
+
+        return view('front.test.index', [
+            'registration' => session('test_registration'),
         ]);
     }
 
     public function store(Request $request)
     {
-        $questions = config('quiz.questions');
-
-        $rules = [
+        $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150'],
-        ];
-
-        foreach ($questions as $index => $question) {
-            $rules["answers.{$index}"] = ['required', 'integer', 'in:'.implode(',', array_keys($question['options']))];
-        }
-
-        $validated = $request->validate($rules, [
+            'phone' => ['nullable', 'string', 'max:30'],
+            'school' => ['nullable', 'string', 'max:150'],
+            'level' => ['nullable', 'string', 'max:50', Rule::in(config('test_tauf.levels'))],
+        ], [
             'name.required' => 'Veuillez indiquer votre nom.',
             'email.required' => 'Veuillez indiquer votre adresse e-mail.',
             'email.email' => 'Veuillez saisir une adresse e-mail valide.',
-            'answers.*.required' => 'Veuillez répondre à toutes les questions.',
+            'level.in' => 'Veuillez choisir un niveau valide.',
         ]);
 
-        $score = 0;
-        $details = [];
+        $registration = TestRegistration::create($validated + ['ip_address' => $request->ip()]);
 
-        foreach ($questions as $index => $question) {
-            $chosen = (int) $validated['answers'][$index];
-            $correct = $chosen === (int) $question['answer'];
-
-            if ($correct) {
-                $score++;
-            }
-
-            $details[] = [
-                'question' => $question['question'],
-                'chosen' => $question['options'][$chosen] ?? null,
-                'correct' => $correct,
-                'correct_answer' => $question['options'][$question['answer']],
-                'explanation' => $question['explanation'],
-            ];
-        }
-
-        $total = count($questions);
-        $percentage = (int) round($score / $total * 100);
-        $level = collect(config('quiz.levels'))->first(fn (array $item) => $percentage >= $item['min'])
-            ?? collect(config('quiz.levels'))->last();
-
-        QuizResult::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'score' => $score,
-            'total' => $total,
-            'answers' => $details,
-            'ip_address' => $request->ip(),
-        ]);
-
-        return redirect()->route('quiz.show')->with('quiz_result', [
-            'name' => $validated['name'],
-            'score' => $score,
-            'total' => $total,
-            'percentage' => $percentage,
-            'level' => $level,
-            'details' => $details,
+        return redirect()->route('test.show')->with('test_registration', [
+            'name' => $registration->name,
+            'email' => $registration->email,
+            'phone' => $registration->phone,
+            'school' => $registration->school,
+            'level' => $registration->level,
+            'date' => $registration->created_at->format('d/m/Y à H:i'),
         ]);
     }
 }

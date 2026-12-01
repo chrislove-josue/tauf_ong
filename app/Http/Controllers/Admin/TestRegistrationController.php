@@ -3,26 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\QuizResult;
+use App\Models\TestRegistration;
 
-class QuizResultController extends Controller
+class TestRegistrationController extends Controller
 {
     public function index()
     {
-        return view('admin.quiz-results.index', [
-            'results' => QuizResult::latest()->paginate(20),
+        return view('admin.test-registrations.index', [
+            'registrations' => TestRegistration::latest()->paginate(20),
         ]);
     }
 
-    public function show(QuizResult $quizResult)
+    public function show(TestRegistration $testRegistration)
     {
-        return view('admin.quiz-results.show', ['result' => $quizResult]);
+        return view('admin.test-registrations.show', ['registration' => $testRegistration]);
     }
 
-    public function destroy(QuizResult $quizResult)
+    public function destroy(TestRegistration $testRegistration)
     {
-        $quizResult->delete();
+        $testRegistration->delete();
 
-        return redirect()->route('admin.quiz-results.index')->with('success', 'Résultat supprimé.');
+        return redirect()->route('admin.test-registrations.index')->with('success', 'Inscription supprimée.');
     }
 }
