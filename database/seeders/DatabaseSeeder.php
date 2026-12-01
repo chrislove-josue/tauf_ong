@@ -313,6 +313,27 @@ class DatabaseSeeder extends Seeder
                 ],
             );
         }
+
+        $volunteers = [
+            ['name' => 'Bénévole animation', 'role' => 'Animation'],
+            ['name' => 'Bénévole lecture', 'role' => 'Ateliers de lecture'],
+            ['name' => 'Bénévole événements', 'role' => 'Événements'],
+            ['name' => 'Bénévole communication', 'role' => 'Communication'],
+            ['name' => 'Bénévole accueil', 'role' => 'Accueil'],
+            ['name' => 'Bénévole suivi pédagogique', 'role' => 'Suivi pédagogique'],
+        ];
+
+        foreach ($volunteers as $index => $member) {
+            TeamMember::updateOrCreate(
+                ['name' => $member['name']],
+                $member + [
+                    'group' => 'volontaires',
+                    'photo' => 'images/placeholder.svg',
+                    'is_active' => true,
+                    'order' => $index,
+                ],
+            );
+        }
     }
 
     protected function stats(): void

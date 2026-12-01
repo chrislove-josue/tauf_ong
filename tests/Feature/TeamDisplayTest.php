@@ -33,6 +33,20 @@ class TeamDisplayTest extends TestCase
             ->assertDontSee('Prénom Nom');
     }
 
+    public function test_seeded_volunteers_are_visible(): void
+    {
+        $this->get(route('about.index'))
+            ->assertOk()
+            ->assertSee('Nos bénévoles')
+            ->assertSee('Bénévole animation')
+            ->assertSee('Bénévole lecture')
+            ->assertSee('Bénévole événements')
+            ->assertSee('Bénévole communication')
+            ->assertSee('Bénévole accueil')
+            ->assertSee('Bénévole suivi pédagogique')
+            ->assertDontSee('Prénom Nom');
+    }
+
     public function test_about_page_displays_council_organigram_and_volunteers(): void
     {
         TeamMember::create([
