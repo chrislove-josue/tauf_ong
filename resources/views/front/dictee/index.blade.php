@@ -61,7 +61,7 @@
                 : 'border-tauf-green text-tauf-green hover:bg-tauf-green hover:text-white';
         @endphp
 
-        <section class="container-tauf pb-6 sm:pb-8">
+        <section class="container-tauf pb-6 pt-8 sm:pb-8 sm:pt-10">
             <div class="grid min-h-[26rem] overflow-hidden rounded-3xl shadow-xl sm:min-h-[30rem] md:grid-cols-[1.1fr_0.9fr]">
                 @if (! $panel['imageLast'])
                     <figure class="relative min-h-64 md:min-h-full">
