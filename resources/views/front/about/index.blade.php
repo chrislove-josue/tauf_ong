@@ -10,9 +10,9 @@
 
     <nav class="border-b border-gray-100 bg-white">
         <div class="container-tauf flex flex-wrap items-center justify-center gap-2 py-4">
-            <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
             <a href="#presentation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Présentation</a>
             <a href="#histoire" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Notre histoire</a>
+            <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
             <a href="#mot-du-president" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mot du président</a>
             <a href="#bibliographie" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bibliographie du président</a>
             <a href="#conseil-administration" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Conseil d’administration</a>
@@ -20,6 +20,51 @@
         </div>
     </nav>
 
+    {{-- 1. Présentation --}}
+    <section id="presentation" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <div class="grid gap-12 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Présentation</span>
+                <div class="prose-tauf mt-4">
+                    @if ($page && $page->body)
+                        {!! $page->body !!}
+                    @endif
+                </div>
+            </div>
+
+            <aside class="space-y-4">
+                <div class="rounded-2xl bg-tauf-cream p-6">
+                    <h3 class="font-display text-lg font-bold text-tauf-ink">Nos valeurs</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm text-tauf-gray">
+                        @forelse (array_filter(array_map('trim', explode("\n", tauf_setting('about_values', "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité")))) as $value)
+                            <li class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-tauf-gold"></span>{{ $value }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-tauf-green p-6 text-white">
+                    <h3 class="font-display text-lg font-bold">Nous rejoindre</h3>
+                    <p class="mt-2 text-sm text-white/85">Envie de contribuer à notre mission ? Devenez bénévole ou partenaire.</p>
+                    <a href="{{ route('join') }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">Devenir bénévole</a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    {{-- 2. Notre histoire --}}
+    <section id="histoire" class="scroll-mt-32 bg-tauf-cream py-16 sm:py-20">
+        <div class="container-tauf">
+            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Notre histoire</span>
+            <div class="prose-tauf mx-auto mt-4 max-w-3xl">
+                @if ($history && $history->body)
+                    {!! $history->body !!}
+                @endif
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. Mission, vision, valeurs --}}
     <section id="mission" class="container-tauf scroll-mt-32 py-16 sm:py-20">
         <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mission, vision, valeurs</span>
         <div class="mt-4">
@@ -58,55 +103,14 @@
         </div>
     </section>
 
-    <section id="presentation" class="container-tauf scroll-mt-32 py-16 sm:py-20">
-        <div class="grid gap-12 lg:grid-cols-3">
-            <div class="lg:col-span-2">
-                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Présentation</span>
-                <div class="prose-tauf mt-4">
-                    @if ($page && $page->body)
-                        {!! $page->body !!}
-                    @endif
-                </div>
-            </div>
-
-            <aside class="space-y-4">
-                <div class="rounded-2xl bg-tauf-cream p-6">
-                    <h3 class="font-display text-lg font-bold text-tauf-ink">Nos valeurs</h3>
-                    <ul class="mt-4 space-y-2.5 text-sm text-tauf-gray">
-                        @forelse (array_filter(array_map('trim', explode("\n", tauf_setting('about_values', "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité")))) as $value)
-                            <li class="flex items-center gap-2">
-                                <span class="h-2 w-2 rounded-full bg-tauf-gold"></span>{{ $value }}
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div class="rounded-2xl bg-tauf-green p-6 text-white">
-                    <h3 class="font-display text-lg font-bold">Nous rejoindre</h3>
-                    <p class="mt-2 text-sm text-white/85">Envie de contribuer à notre mission ? Devenez bénévole ou partenaire.</p>
-                    <a href="{{ route('join') }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">Devenir bénévole</a>
-                </div>
-            </aside>
-        </div>
-    </section>
-
-    <section id="histoire" class="scroll-mt-32 bg-tauf-cream py-16 sm:py-20">
-        <div class="container-tauf">
-            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Notre histoire</span>
-            <div class="prose-tauf mx-auto mt-4 max-w-3xl">
-                @if ($history && $history->body)
-                    {!! $history->body !!}
-                @endif
-            </div>
-        </div>
-    </section>
-
+    {{-- 4. Mot du président --}}
     <section id="mot-du-president" class="container-tauf scroll-mt-32 py-16 sm:py-20">
         <div class="grid gap-12 lg:grid-cols-[14rem_1fr]">
             <div class="flex flex-col items-center text-center lg:items-start">
-                <div class="overflow-hidden rounded-3xl bg-tauf-green-light shadow-sm">
+                <div class="overflow-hidden rounded-3xl bg-tauf-green-light shadow-sm ring-4 ring-tauf-gold/30">
                     <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-56 w-56 object-cover">
                 </div>
-                <p class="mt-4 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
+                <p class="mt-5 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                 <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
             </div>
             <div>
@@ -121,17 +125,22 @@
         </div>
     </section>
 
+    {{-- 5. Bibliographie du président --}}
     <section id="bibliographie" class="container-tauf scroll-mt-32 py-16 sm:py-20">
         <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Bibliographie du président</span>
         <h2 class="section-title">Publications et contributions</h2>
-        <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Découvrez les publications, ouvrages et contributions du président de l’ONG TAUF en faveur de la langue française, de la lecture et de l’entrepreneuriat jeunesse.</p>
+        <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Découvrez les publications, ouvrages et contributions du président de l’ONG TAUF.</p>
         <div class="prose-tauf mt-8 max-w-4xl">
             @if ($bibliography && $bibliography->body)
                 {!! $bibliography->body !!}
             @endif
         </div>
+        <div class="mt-8">
+            <a href="{{ route('bibliography') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-tauf-green hover:text-tauf-green-dark">Voir la page dédiée <span aria-hidden="true">→</span></a>
+        </div>
     </section>
 
+    {{-- 6. Organisation & gouvernance --}}
     <section id="organisation" class="scroll-mt-32 bg-tauf-cream py-16 sm:py-20">
         <div class="container-tauf">
             <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Organisation & gouvernance</span>
