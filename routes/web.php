@@ -38,8 +38,8 @@ Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'd
 Route::get('/nous-soutenir', [Front\SupportController::class, 'index'])->name('support');
 Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
 Route::get('/bibliographie-du-president', [Front\PageController::class, 'bibliography'])->name('bibliography');
-Route::get('/test', [Front\QuizController::class, 'show'])->name('quiz.show');
-Route::post('/test', [Front\QuizController::class, 'store'])->name('quiz.store')->middleware('throttle:10,1');
+Route::get('/test', [Front\TestController::class, 'show'])->name('test.show');
+Route::post('/test', [Front\TestController::class, 'store'])->name('test.store')->middleware('throttle:10,1');
 
 Route::get('/contact', [Front\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Front\ContactController::class, 'store'])->name('contact.store')->middleware('throttle:10,1');
@@ -89,9 +89,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('subscribers/{subscriber}', [Admin\SubscriberController::class, 'destroy'])->name('subscribers.destroy');
         Route::get('subscribers/export', [Admin\SubscriberController::class, 'export'])->name('subscribers.export');
 
-        Route::get('quiz-results', [Admin\QuizResultController::class, 'index'])->name('quiz-results.index');
-        Route::get('quiz-results/{quizResult}', [Admin\QuizResultController::class, 'show'])->name('quiz-results.show');
-        Route::delete('quiz-results/{quizResult}', [Admin\QuizResultController::class, 'destroy'])->name('quiz-results.destroy');
+        Route::get('test-registrations', [Admin\TestRegistrationController::class, 'index'])->name('test-registrations.index');
+        Route::get('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'show'])->name('test-registrations.show');
+        Route::delete('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'destroy'])->name('test-registrations.destroy');
 
         Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

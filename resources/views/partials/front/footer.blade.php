@@ -40,7 +40,7 @@
             <ul class="mt-5 space-y-2.5 text-sm">
                 <li><a href="{{ route('about.index') }}" class="transition hover:text-tauf-gold">À propos de nous</a></li>
                 <li><a href="{{ route('bibliography') }}" class="transition hover:text-tauf-gold">Bibliographie du président</a></li>
-                <li><a href="{{ route('quiz.show') }}" class="transition hover:text-tauf-gold">Test TAUF</a></li>
+                <li><a href="{{ route('test.show') }}" class="transition hover:text-tauf-gold">Test TAUF</a></li>
                 <li><a href="{{ route('projects.index') }}" class="transition hover:text-tauf-gold">Réalisations & galerie</a></li>
                 <li><a href="{{ route('join') }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
             </ul>

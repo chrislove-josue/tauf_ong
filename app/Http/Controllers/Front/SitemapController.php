@@ -20,7 +20,7 @@ class SitemapController extends Controller
             ->push(['loc' => route('projects.index'), 'priority' => '0.8'])
             ->push(['loc' => route('posts.index'), 'priority' => '0.8'])
             ->push(['loc' => route('bibliography'), 'priority' => '0.6'])
-            ->push(['loc' => route('quiz.show'), 'priority' => '0.6'])
+            ->push(['loc' => route('test.show'), 'priority' => '0.6'])
             ->push(['loc' => route('contact'), 'priority' => '0.7']);
 
         Post::published()->get()->each(fn ($p) => $urls->push([

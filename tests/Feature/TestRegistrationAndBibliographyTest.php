@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Program;
-use App\Models\QuizResult;
+use App\Models\TestRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class QuizAndBibliographyTest extends TestCase
+class TestRegistrationAndBibliographyTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -27,66 +27,71 @@ class QuizAndBibliographyTest extends TestCase
             ->assertSee('Bibliographie du président');
     }
 
-    public function test_quiz_page_renders(): void
+    public function test_test_tauf_page_is_registration_only(): void
     {
-        $this->get(route('quiz.show'))
+        $this->get(route('test.show'))
             ->assertOk()
-            ->assertSee(config('quiz.questions.0.question'));
+            ->assertSee('Inscription au Test TAUF')
+            ->assertSee('Renseignez vos informations')
+            ->assertDontSee('Question 1')
+            ->assertDontSee('Voir mon résultat');
     }
 
-    public function test_quiz_result_is_saved_and_displayed(): void
+    public function test_registration_is_saved_and_confirmed(): void
     {
-        $questions = config('quiz.questions');
-        $answers = collect($questions)->mapWithKeys(fn (array $q, int $i) => [$i => $q['answer']])->all();
-
-        $this->post(route('quiz.store'), [
+        $this->post(route('test.store'), [
             'name' => 'Jean Test',
             'email' => 'jean@example.com',
-            'answers' => $answers,
-        ])->assertRedirect(route('quiz.show'));
+            'phone' => '0123456789',
+            'school' => 'École Claire',
+            'level' => 'Lycée',
+        ])->assertRedirect(route('test.show'));
 
-        $this->assertDatabaseHas('quiz_results', [
+        $this->assertDatabaseHas('test_registrations', [
             'name' => 'Jean Test',
             'email' => 'jean@example.com',
-            'score' => count($questions),
-            'total' => count($questions),
+            'phone' => '0123456789',
+            'school' => 'École Claire',
+            'level' => 'Lycée',
+            'status' => 'inscrit',
         ]);
 
-        $this->get(route('quiz.show'))
+        $this->get(route('test.show'))
             ->assertOk()
-            ->assertSee('Excellent !')
-            ->assertSee(count($questions).' / '.count($questions));
+            ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Jean Test')
+            ->assertSee('Lycée');
     }
 
-    public function test_quiz_requires_all_answers(): void
+    public function test_registration_requires_name_email_and_valid_level(): void
     {
-        $this->post(route('quiz.store'), [
-            'name' => 'Jean Test',
-            'email' => 'jean@example.com',
-            'answers' => [],
-        ])->assertSessionHasErrors('answers.0');
+        $this->post(route('test.store'), [
+            'level' => 'Inconnu',
+        ])->assertSessionHasErrors(['name', 'email', 'level']);
     }
 
-    public function test_admin_can_see_quiz_results(): void
+    public function test_admin_can_see_registrations(): void
     {
         $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
 
-        $result = QuizResult::create([
+        $registration = TestRegistration::create([
             'name' => 'Jean Test',
             'email' => 'jean@example.com',
-            'score' => 4,
-            'total' => 5,
-            'answers' => [],
+            'phone' => '0123456789',
+            'school' => 'École Claire',
+            'level' => 'Lycée',
         ]);
 
         $this->actingAs($admin)
-            ->get(route('admin.quiz-results.index'))
+            ->get(route('admin.test-registrations.index'))
             ->assertOk()
-            ->assertSee('Jean Test');
+            ->assertSee('Jean Test')
+            ->assertSee('Inscriptions au Test TAUF');
 
-        $this->get(route('admin.quiz-results.show', $result))
+        $this->get(route('admin.test-registrations.show', $registration))
             ->assertOk()
-            ->assertSee('Jean Test');
+            ->assertSee('Jean Test')
+            ->assertSee('Lycée');
     }
 
     public function test_dictee_program_uses_dedicated_page(): void
