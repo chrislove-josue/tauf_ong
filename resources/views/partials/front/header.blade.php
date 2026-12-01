@@ -53,9 +53,8 @@
 
             <a href="{{ route('test.show') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('test.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Test TAUF</a>
 
-            <a href="{{ route('projects.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('projects.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Réalisations</a>
             <a href="{{ route('formations.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('formations.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Formations</a>
-            <a href="{{ route('posts.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('posts.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités</a>
+            <a href="{{ route('posts.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ ($is('posts.*') || $is('projects.*')) ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités & réalisations</a>
             <a href="{{ route('join') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('join') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Nous rejoindre</a>
             <a href="{{ route('contact') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('contact') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Contact</a>
         </nav>
@@ -81,9 +80,8 @@
             <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Bibliographie</a>
             <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
             <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
-            <a href="{{ route('projects.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Réalisations</a>
             <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>
-            <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Actualités</a>
+            <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ ($is('posts.*') || $is('projects.*')) ? 'text-tauf-green' : '' }}">Actualités & réalisations</a>
             <a href="{{ route('join') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Nous rejoindre</a>
             <a href="{{ route('contact') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Contact</a>
             <a href="{{ route('support') }}" class="btn-gold mt-2 w-full">Faire un don</a>
