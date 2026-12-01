@@ -8,6 +8,13 @@
         subtitle="Découvrez les projets menés par l'ONG TAUF, leur impact, ainsi que nos photos, vidéos et documents."
         :crumbs="['Réalisations & galerie' => null]" />
 
+    <nav class="border-b border-gray-100 bg-white">
+        <div class="container-tauf flex flex-wrap gap-2 py-4">
+            <a href="{{ route('posts.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold {{ request()->routeIs('posts.*') ? 'bg-tauf-green text-white' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités</a>
+            <a href="{{ route('projects.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold {{ request()->routeIs('projects.*') ? 'bg-tauf-green text-white' : 'text-tauf-ink hover:text-tauf-green' }}">Réalisations</a>
+        </div>
+    </nav>
+
     <section class="container-tauf py-16">
         <h2 class="section-title mb-8">Nos réalisations</h2>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
