@@ -66,7 +66,7 @@
                         </li>
                         <li class="flex gap-3">
                             <svg class="mt-0.5 h-5 w-5 shrink-0 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-                            <span>{{ tauf_setting('contact_phone', '+229 00 00 00 00') }}@if (tauf_setting('contact_phone2'))<br>{{ tauf_setting('contact_phone2') }}@endif</span>
+                            <span>{{ tauf_setting('contact_phone', '01 95 07 55 09') }}@if (tauf_setting('contact_phone2'))<br>{{ tauf_setting('contact_phone2') }}@endif @if (tauf_setting('contact_phone3'))<br>{{ tauf_setting('contact_phone3') }}@endif</span>
                         </li>
                         <li class="flex gap-3">
                             <svg class="mt-0.5 h-5 w-5 shrink-0 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -77,6 +77,21 @@
                                 <svg class="mt-0.5 h-5 w-5 shrink-0 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                                 <span>{{ tauf_setting('contact_hours') }}</span>
                             </li>
+                        @endif
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-tauf-ink">Informations de l’ONG</h3>
+                    <ul class="mt-4 space-y-3 text-sm text-tauf-gray">
+                        @if (tauf_setting('registration_number'))
+                            <li><span class="font-semibold text-tauf-ink">Numéro d’enregistrement :</span> {{ tauf_setting('registration_number') }}</li>
+                        @endif
+                        @if (tauf_setting('ifu_number'))
+                            <li><span class="font-semibold text-tauf-ink">N° IFU :</span> {{ tauf_setting('ifu_number') }}</li>
+                        @endif
+                        @if (tauf_setting('intervention_domains'))
+                            <li><span class="font-semibold text-tauf-ink">Autres domaines d’intervention :</span> {{ tauf_setting('intervention_domains') }}</li>
                         @endif
                     </ul>
                 </div>

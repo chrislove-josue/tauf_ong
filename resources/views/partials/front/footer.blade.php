@@ -1,4 +1,4 @@
-﻿@php
+@php
     $socials = [
         'facebook_url' => ['icon' => 'facebook', 'label' => 'Facebook'],
         'instagram_url' => ['icon' => 'instagram', 'label' => 'Instagram'],
@@ -67,7 +67,7 @@
                 </li>
                 <li class="flex gap-3">
                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-                    {{ tauf_setting('contact_phone', '+229 00 00 00 00') }}
+                    {{ tauf_setting('contact_phone', '01 95 07 55 09') }}@if (tauf_setting('contact_phone2'))<br>{{ tauf_setting('contact_phone2') }}@endif @if (tauf_setting('contact_phone3'))<br>{{ tauf_setting('contact_phone3') }}@endif
                 </li>
                 <li class="flex gap-3">
                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>

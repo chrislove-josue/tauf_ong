@@ -16,6 +16,9 @@ return [
                 'site_description' => ['label' => 'Description (SEO)', 'type' => 'textarea'],
                 'about_mission' => ['label' => 'Mission (résumé accueil)', 'type' => 'textarea'],
                 'footer_text' => ['label' => 'Texte du pied de page', 'type' => 'textarea'],
+                'registration_number' => ['label' => 'Numéro d’enregistrement', 'type' => 'text'],
+                'ifu_number' => ['label' => 'N° IFU', 'type' => 'text'],
+                'intervention_domains' => ['label' => 'Autres domaines d’intervention', 'type' => 'textarea'],
             ],
         ],
         'contact' => [
@@ -23,8 +26,9 @@ return [
             'icon' => 'phone',
             'fields' => [
                 'contact_email' => ['label' => 'E-mail de contact', 'type' => 'text'],
-                'contact_phone' => ['label' => 'Téléphone principal', 'type' => 'text'],
-                'contact_phone2' => ['label' => 'Téléphone secondaire', 'type' => 'text'],
+                'contact_phone' => ['label' => 'Téléphone 1', 'type' => 'text'],
+                'contact_phone2' => ['label' => 'Téléphone 2', 'type' => 'text'],
+                'contact_phone3' => ['label' => 'Téléphone 3', 'type' => 'text'],
                 'contact_address' => ['label' => 'Adresse', 'type' => 'textarea'],
                 'contact_hours' => ['label' => 'Horaires', 'type' => 'text'],
                 'contact_map' => ['label' => 'Lien / iframe Google Maps', 'type' => 'textarea'],

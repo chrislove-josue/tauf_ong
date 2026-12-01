@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Album;
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Formation;
 use App\Models\Media;
 use App\Models\Page;
 use App\Models\Partner;
@@ -118,6 +119,7 @@ class AdminPagesTest extends TestCase
             'admin.programs.edit' => Program::first(),
             'admin.projects.edit' => Project::first(),
             'admin.events.edit' => Event::first(),
+            'admin.formations.edit' => Formation::first(),
             'admin.albums.edit' => Album::first(),
             'admin.media.edit' => Media::first(),
             'admin.partners.edit' => Partner::first(),
@@ -142,7 +144,7 @@ class AdminPagesTest extends TestCase
             'admin.programs.index',
             'admin.projects.index',
             'admin.events.index',
-            'admin.albums.index',
+            'admin.formations.index',            'admin.albums.index',
             'admin.media.index',
             'admin.partners.index',
             'admin.testimonials.index',
@@ -165,7 +167,7 @@ class AdminPagesTest extends TestCase
             'admin.programs.create',
             'admin.projects.create',
             'admin.events.create',
-            'admin.albums.create',
+            'admin.formations.create',            'admin.albums.create',
             'admin.media.create',
             'admin.partners.create',
             'admin.testimonials.create',

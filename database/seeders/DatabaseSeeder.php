@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Album;
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Formation;
 use App\Models\Media;
 use App\Models\Page;
 use App\Models\Partner;
@@ -29,6 +30,7 @@ class DatabaseSeeder extends Seeder
         $categories = $this->categories();
         $this->pages();
         $this->programs();
+        $this->formations();
         $this->projects();
         $this->posts($admin, $categories);
         $this->events();
@@ -50,9 +52,13 @@ class DatabaseSeeder extends Seeder
             'about_vision' => 'Un Bénin où chaque jeune a accès à une éducation de qualité et rayonne par sa maîtrise de la langue française et de la culture.',
             'about_values' => "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité\nEngagement",
             'footer_text' => "ONG TAUF — Dictée PGL Bénin. Ensemble pour l'éducation et la francophonie.",
+            'registration_number' => 'ONG-365786',
+            'ifu_number' => '6202323950382',
+            'intervention_domains' => 'Recherche en environnement/Reboisement ; Éducation (Dictée PGL Bénin et Test TAUF)',
             'contact_email' => 'contact@ongtauf.org',
-            'contact_phone' => '+229 01 00 00 00',
-            'contact_phone2' => '+229 01 00 00 01',
+            'contact_phone' => '01 95 07 55 09',
+            'contact_phone2' => '96 15 75 68',
+            'contact_phone3' => '67 90 39 86',
             'contact_address' => 'Cotonou, République du Bénin',
             'contact_hours' => 'Lundi - Vendredi : 08h30 - 17h30',
             'contact_map' => '',
@@ -171,6 +177,22 @@ class DatabaseSeeder extends Seeder
 
         foreach ($programs as $program) {
             Program::updateOrCreate(['slug' => $program['slug']], $program + ['status' => 'publie']);
+        }
+    }
+
+    protected function formations(): void
+    {
+        $formations = [
+            ['title' => 'Financement de micros-projets', 'subtitle' => 'Formation', 'excerpt' => 'Accompagnement au montage et au financement de micros-projets pour les jeunes et les acteurs locaux.', 'body' => '<p>Cette formation accompagne les porteurs de projets dans la structuration, le montage et la recherche de financement de micros-projets. Elle aborde la définition du besoin, le budget, le plan d’action et la présentation devant des partenaires.</p>', 'order' => 1],
+            ['title' => 'Développement des affaires - Partenariats', 'subtitle' => 'Formation', 'excerpt' => 'Stratégies de développement commercial et de mise en place de partenariats durables.', 'body' => '<p>Cette formation permet de développer des compétences en développement des affaires, négociation et partenariats. Elle s’adresse aux porteurs de projets, entrepreneurs et responsables d’ONG.</p>', 'order' => 2],
+            ['title' => 'Management des ONG naissantes', 'subtitle' => 'Formation', 'excerpt' => 'Outils de gestion, de gouvernance et d’organisation pour les ONG en phase de création.', 'body' => '<p>Cette formation vise les ONG naissantes et leurs équipes. Elle couvre la gouvernance, la gestion administrative, la planification et le suivi des actions.</p>', 'order' => 3],
+        ];
+
+        foreach ($formations as $formation) {
+            Formation::updateOrCreate(
+                ['slug' => Str::slug($formation['title'])],
+                $formation + ['status' => 'publie'],
+            );
         }
     }
 
