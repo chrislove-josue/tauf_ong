@@ -18,6 +18,7 @@ class AboutController extends Controller
             'page' => Page::published()->where('slug', 'a-propos')->first(),
             'history' => Page::published()->where('slug', 'notre-histoire')->first(),
             'mission' => Page::published()->where('slug', 'mission-vision-valeurs')->first(),
+            'bibliography' => Page::published()->where('slug', 'bibliographie-du-president')->first(),
             'council' => $members->where('group', 'conseil')->values(),
             'volunteers' => $members->where('group', 'volontaires')->values(),
             'others' => $members->whereNotIn('group', ['conseil', 'volontaires'])->values(),
