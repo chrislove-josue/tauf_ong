@@ -45,35 +45,7 @@
         <nav class="hidden items-center gap-1 xl:flex">
             <a href="{{ route('home') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('home') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Accueil</a>
 
-            <div class="relative" data-dropdown>
-                <button data-dropdown-trigger class="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">
-                    À propos
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div data-dropdown-menu class="absolute left-0 top-full z-50 hidden w-64 overflow-hidden rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
-                    <a href="{{ route('about.index') }}#presentation" class="block px-4 py-2.5 text-sm hover:bg-tauf-green-light hover:text-tauf-green">Présentation de l'ONG</a>
-                    <a href="{{ route('about.index') }}#histoire" class="block px-4 py-2.5 text-sm hover:bg-tauf-green-light hover:text-tauf-green">Notre histoire</a>
-                    <a href="{{ route('about.index') }}#mission" class="block px-4 py-2.5 text-sm hover:bg-tauf-green-light hover:text-tauf-green">Mission, vision, valeurs</a>
-                    <a href="{{ route('about.index') }}#organisation" class="block px-4 py-2.5 text-sm hover:bg-tauf-green-light hover:text-tauf-green">Organisation & gouvernance</a>
-                </div>
-            </div>
-
-            <div class="relative" data-dropdown>
-                <button data-dropdown-trigger class="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold {{ $is('programs.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">
-                    Programmes
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div data-dropdown-menu class="absolute left-0 top-full z-50 hidden w-72 overflow-hidden rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
-                    <a href="{{ route('dictee') }}" class="block px-4 py-2.5 text-sm font-semibold text-tauf-green hover:bg-tauf-green-light">La Dictée P.G.L. (page dédiée)</a>
-                    <a href="{{ route('programs.index') }}" class="block px-4 py-2.5 text-sm font-semibold hover:bg-tauf-green-light hover:text-tauf-green">Tous les programmes</a>
-                    <div class="my-1 border-t border-gray-100"></div>
-                    @forelse (($navPrograms ?? collect()) as $np)
-                        <a href="{{ route('programs.show', $np) }}" class="block px-4 py-2.5 text-sm hover:bg-tauf-green-light hover:text-tauf-green">{{ $np->title }}</a>
-                    @empty
-                        <span class="block px-4 py-2.5 text-sm text-gray-400">Aucun programme</span>
-                    @endforelse
-                </div>
-            </div>
+            <a href="{{ route('about.index') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
 
             <a href="{{ route('dictee') }}" class="rounded-full px-3 py-2 text-sm font-semibold {{ $is('dictee') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Dictée P.G.L.</a>
 
@@ -101,7 +73,6 @@
             <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
             <div class="border-t border-gray-100 pt-1"></div>
             <a href="{{ route('about.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">À propos</a>
-            <a href="{{ route('programs.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Programmes</a>
             <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
             <a href="{{ route('projects.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Réalisations</a>
             <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Actualités</a>
