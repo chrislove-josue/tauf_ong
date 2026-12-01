@@ -42,10 +42,12 @@
             </span>
         </a>
 
-        <nav class="hidden items-center gap-0.5 xl:flex">
+        <nav class="hidden items-center gap-px xl:flex">
             <a href="{{ route('home') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('home') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Accueil</a>
 
             <a href="{{ route('about.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
+
+            <a href="{{ route('bibliography') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('bibliography') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Mot d’encouragement</a>
 
             <a href="{{ route('dictee') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('dictee') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Dictée P.G.L.</a>
 
@@ -76,6 +78,7 @@
             <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
             <div class="border-t border-gray-100 pt-1"></div>
             <a href="{{ route('about.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">À propos</a>
+            <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Mot d’encouragement</a>
             <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
             <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
             <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>

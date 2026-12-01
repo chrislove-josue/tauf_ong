@@ -39,6 +39,7 @@
             <h3 class="font-display text-base font-bold text-white">Liens rapides</h3>
             <ul class="mt-5 space-y-2.5 text-sm">
                 <li><a href="{{ route('about.index') }}" class="transition hover:text-tauf-gold">À propos de nous</a></li>
+                <li><a href="{{ route('bibliography') }}" class="transition hover:text-tauf-gold">Mot d’encouragement</a></li>
                 <li><a href="{{ route('test.show') }}" class="transition hover:text-tauf-gold">Test TAUF</a></li>
                 <li><a href="{{ route('formations.index') }}" class="transition hover:text-tauf-gold">Formations</a></li>
                 <li><a href="{{ route('posts.index') }}" class="transition hover:text-tauf-gold">Actualités</a></li>
