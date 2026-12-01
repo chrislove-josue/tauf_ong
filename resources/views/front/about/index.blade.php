@@ -13,6 +13,7 @@
             <a href="#presentation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Présentation</a>
             <a href="#histoire" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Notre histoire</a>
             <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
+            <a href="#mot-du-president" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mot du président</a>
             <a href="#bibliographie" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bibliographie du président</a>
             <a href="#conseil-administration" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Conseil d’administration</a>
             <a href="#benevoles" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bénévoles</a>
@@ -102,7 +103,32 @@
         </div>
     </section>
 
-    {{-- 4. Bibliographie du président --}}
+    {{-- 4. Mot du président --}}
+    <section id="mot-du-president" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <div class="grid gap-12 lg:grid-cols-[14rem_1fr]">
+            <div class="flex flex-col items-center text-center lg:items-start">
+                <div class="relative">
+                    <div class="absolute -inset-2 rounded-full bg-gradient-to-br from-tauf-gold/40 to-tauf-green/20 blur-xl"></div>
+                    <div class="relative overflow-hidden rounded-full bg-tauf-green-light shadow-xl ring-4 ring-tauf-gold/60">
+                        <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-48 w-48 object-cover">
+                    </div>
+                </div>
+                <p class="mt-5 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
+                <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
+            </div>
+            <div>
+                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>
+                <h2 class="section-title">Un mot du président</h2>
+                <div class="prose-tauf mt-6 max-w-3xl">
+                    @foreach (array_filter(explode("\n\n", tauf_setting('president_message', ''))) as $paragraph)
+                        <p>{{ $paragraph }}</p>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. Bibliographie du président --}}
     <section id="bibliographie" class="container-tauf scroll-mt-32 py-16 sm:py-20">
         <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Bibliographie du président</span>
         <h2 class="section-title">Publications et contributions</h2>
