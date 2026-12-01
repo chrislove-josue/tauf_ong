@@ -17,7 +17,7 @@
                 @endif
             @endforeach
         </nav>
-        <h1 class="max-w-4xl font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">{{ $title }}</h1>
+        <h1 class="max-w-4xl font-serif text-3xl font-bold text-white sm:text-4xl lg:text-5xl">{{ $title }}</h1>
         @if ($subtitle)
             <p class="mt-4 max-w-2xl text-base text-white/85">{{ $subtitle }}</p>
         @endif

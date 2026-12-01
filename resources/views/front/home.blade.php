@@ -288,14 +288,15 @@
                     @foreach ([1, 2] as $copy)
                         <div class="flex shrink-0 gap-6 pr-6" @if ($copy === 2) inert @endif>
                             @foreach ($partners as $partner)
-                                <a href="{{ $partner->url ?: '#' }}" @if ($partner->url) target="_blank" rel="noopener" @endif
+                                @php $partnerTag = $partner->url ? 'a' : 'div'; @endphp
+                                <{{ $partnerTag }} @if ($partner->url) href="{{ $partner->url }}" target="_blank" rel="noopener" @endif
                                    class="flex h-28 w-44 shrink-0 items-center justify-center rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-lg">
                                     @if (blank($partner->logo) || str_starts_with($partner->logo, 'images/placeholder'))
                                         <span class="px-2 text-center font-display text-sm font-bold leading-snug text-tauf-green">{{ $partner->name }}</span>
                                     @else
                                         <img src="{{ upload_url($partner->logo) }}" alt="{{ $partner->name }}" class="max-h-14 max-w-full object-contain">
                                     @endif
-                                </a>
+                                </{{ $partnerTag }}>
                             @endforeach
                         </div>
                     @endforeach
