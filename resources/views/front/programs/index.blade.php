@@ -1,5 +1,14 @@
 @extends('layouts.front')
 
+@php
+    $fallbackCovers = [
+        'dictee-pgl-benin' => 'images/programs/dictee.svg',
+        'eveil-a-la-lecture' => 'images/programs/lecture.svg',
+        'concours-deloquence' => 'images/programs/eloquence.svg',
+        'bibliotheques-solidaires' => 'images/programs/bibliotheques.svg',
+    ];
+@endphp
+
 @section('title', 'Projets de la Dictée P.G.L.')
 @section('meta_description', 'Découvrez les programmes de l’ONG TAUF au Bénin : Dictée PGL, éveil à la lecture, concours d’éloquence et bibliothèques solidaires.')
 
@@ -23,8 +32,14 @@
 
     {{-- Une grande bannière par programme, dans la lignée de la page « Projets de la Dictée P.G.L. » --}}
     @forelse ($programs as $program)
+        @php
+            $hasCover = filled($program->cover) && ! str_starts_with($program->cover, 'images/placeholder');
+            $cover = $hasCover
+                ? upload_url($program->cover)
+                : asset($fallbackCovers[$program->slug] ?? 'images/placeholder.svg');
+        @endphp
         <section class="group relative isolate overflow-hidden bg-tauf-ink reveal">
-            <img src="{{ upload_url($program->cover) }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105">
+            <img src="{{ $cover }}" alt="{{ $program->title }}" class="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-r from-tauf-ink via-tauf-ink/75 to-tauf-ink/10"></div>
             <div class="container-tauf relative z-10 flex min-h-[26rem] items-center py-16 sm:min-h-[32rem]">
                 <div class="max-w-2xl text-white">

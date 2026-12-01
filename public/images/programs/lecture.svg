@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Éveil à la lecture">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5429"/><stop offset="1" stop-color="#147a3d"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="180" cy="150" r="220" fill="#f2b418" opacity="0.10"/>
+  <circle cx="1050" cy="700" r="180" fill="#ffffff" opacity="0.06"/>
+  <g fill="none" stroke="#f2b418" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M600 280c-110-70-240-70-350 0v310c110-70 240-70 350 0 110-70 240-70 350 0V280c-110-70-240-70-350 0z"/>
+    <path d="M600 280v310"/>
+    <path d="M320 370c90-35 180-35 250 5M630 375c70-40 160-40 250-5"/>
+  </g>
+</svg>
