@@ -11,7 +11,7 @@
             <div class="space-y-5">
                 <x-admin.input name="name" label="Nom complet" :value="$member->name" required />
                 <x-admin.input name="role" label="Fonction" :value="$member->role" />
-                <x-admin.select name="group" label="Groupe" :value="$member->group" :options="['bureau' => 'Bureau exécutif', 'conseil' => 'Conseil d\'administration', 'equipe' => 'Équipe technique', 'volontaires' => 'Volontaires']" required />
+                <x-admin.select name="group" label="Groupe" :value="$member->group" :options="['bureau' => 'Bureau exécutif', 'conseil' => 'Conseil d\'administration', 'equipe' => 'Équipe technique', 'volontaires' => 'Bénévoles']" required />
                 <x-admin.textarea name="bio" label="Biographie" :value="$member->bio" :rows="3" />
                 <div class="grid gap-4 sm:grid-cols-2">
                     <x-admin.input name="email" label="E-mail" type="email" :value="$member->email" />

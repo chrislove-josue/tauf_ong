@@ -133,7 +133,7 @@
                                         @foreach ($council->slice(1) as $member)
                                             <div class="relative">
                                                 <span class="absolute -top-8 left-1/2 h-8 w-px bg-tauf-gold/50" aria-hidden="true"></span>
-                                                <x-front.person-card :member="$member" compact />
+                                                <x-front.person-card :member="$member" />
                                             </div>
                                         @endforeach
                                     </div>
@@ -158,11 +158,11 @@
                     @if ($volunteers->isNotEmpty())
                         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                             @foreach ($volunteers as $member)
-                                <x-front.person-card :member="$member" compact />
+                                <x-front.person-card :member="$member" />
                             @endforeach
                         </div>
                     @else
-                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">Les profiles de nos bénévoles seront prochainement ajoutés.</p>
+                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">Les portraits de nos bénévoles seront prochainement ajoutés.</p>
                     @endif
                 </div>
 

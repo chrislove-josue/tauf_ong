@@ -1,0 +1,95 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\TeamMember;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class TeamDisplayTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_seeded_council_members_are_visible(): void
+    {
+        $this->get(route('about.index'))
+            ->assertOk()
+            ->assertSee('Conseil d’administration')
+            ->assertSee('Président TAUF')
+            ->assertSee('Vice-président TAUF')
+            ->assertSee('Secrétaire générale TAUF')
+            ->assertSee('Trésorier TAUF')
+            ->assertSee('Conseiller pédagogique TAUF')
+            ->assertSee('Conseillère jeunesse TAUF')
+            ->assertDontSee('Prénom Nom');
+    }
+
+    public function test_about_page_displays_council_organigram_and_volunteers(): void
+    {
+        TeamMember::create([
+            'name' => 'Dr. Kofi Mensah',
+            'role' => 'Président du conseil',
+            'group' => 'conseil',
+            'photo' => 'images/placeholder.svg',
+            'order' => 0,
+            'is_active' => true,
+        ]);
+        TeamMember::create([
+            'name' => 'Aminata Sossou',
+            'role' => 'Secrétaire',
+            'group' => 'conseil',
+            'photo' => 'images/placeholder.svg',
+            'order' => 1,
+            'is_active' => true,
+        ]);
+        TeamMember::create([
+            'name' => 'Bénévole TAUF',
+            'role' => 'Animation',
+            'group' => 'volontaires',
+            'photo' => 'images/placeholder.svg',
+            'order' => 0,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('about.index'))
+            ->assertOk()
+            ->assertSee('Conseil d’administration')
+            ->assertSee('Nos bénévoles')
+            ->assertSee('Dr. Kofi Mensah')
+            ->assertSee('Aminata Sossou')
+            ->assertSee('Bénévole TAUF')
+            ->assertSee('Photo de Bénévole TAUF')
+            ->assertDontSee('Prénom Nom');
+    }
+
+    public function test_admin_can_filter_team_by_group(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        TeamMember::create([
+            'name' => 'Dr. Kofi Mensah',
+            'group' => 'conseil',
+            'is_active' => true,
+        ]);
+        TeamMember::create([
+            'name' => 'Bénévole TAUF',
+            'group' => 'volontaires',
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.team.index', ['group' => 'volontaires']))
+            ->assertOk()
+            ->assertSee('Bénévole TAUF')
+            ->assertDontSee('Dr. Kofi Mensah');
+    }
+}

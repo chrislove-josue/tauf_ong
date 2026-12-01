@@ -292,6 +292,27 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Prénom Nom', 'role' => 'Président(e)'],
             ['group' => 'bureau', 'photo' => 'images/placeholder.svg', 'is_active' => true, 'order' => 0],
         );
+
+        $council = [
+            ['name' => 'Président TAUF', 'role' => 'Président'],
+            ['name' => 'Vice-président TAUF', 'role' => 'Vice-président'],
+            ['name' => 'Secrétaire générale TAUF', 'role' => 'Secrétaire générale'],
+            ['name' => 'Trésorier TAUF', 'role' => 'Trésorier'],
+            ['name' => 'Conseiller pédagogique TAUF', 'role' => 'Conseiller'],
+            ['name' => 'Conseillère jeunesse TAUF', 'role' => 'Conseillère'],
+        ];
+
+        foreach ($council as $index => $member) {
+            TeamMember::updateOrCreate(
+                ['name' => $member['name']],
+                $member + [
+                    'group' => 'conseil',
+                    'photo' => 'images/placeholder.svg',
+                    'is_active' => true,
+                    'order' => $index,
+                ],
+            );
+        }
     }
 
     protected function stats(): void
