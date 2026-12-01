@@ -44,3 +44,14 @@ if (! function_exists('french_date')) {
         return $date->locale('fr')->translatedFormat($format);
     }
 }
+
+if (! function_exists('program_url')) {
+    function program_url(mixed $program): string
+    {
+        if (($program->slug ?? null) === 'dictee-pgl-benin') {
+            return route('dictee');
+        }
+
+        return route('programs.show', $program);
+    }
+}
