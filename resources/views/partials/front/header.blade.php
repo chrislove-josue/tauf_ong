@@ -76,7 +76,6 @@
             <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
             <div class="border-t border-gray-100 pt-1"></div>
             <a href="{{ route('about.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">À propos</a>
-            <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Bibliographie</a>
             <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
             <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
             <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>
