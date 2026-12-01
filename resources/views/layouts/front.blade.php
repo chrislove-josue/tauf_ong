@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', $siteName ?? 'ONG TAUF')@hasSection('title') · {{ $siteName ?? 'ONG TAUF' }}@endif</title>
-    <meta name="description" content="@yield('meta_description', tauf_setting('site_description', 'ONG TAUF — promotion de l\'éducation, de la langue française et de la culture au Bénin.'))">
+    <meta name="description" content="@yield('meta_description', tauf_setting('site_description', 'ONG TAUF — promotion des sciences, des mathématiques et de l\'éducation au Bénin.'))">
     <meta name="keywords" content="@yield('meta_keywords', tauf_setting('seo_keywords', 'ONG TAUF, Dictée PGL Bénin, éducation, francophonie, Bénin'))">
     <link rel="icon" href="{{ asset('logo.jpg') }}" type="image/jpeg">
     <link rel="canonical" href="{{ url()->current() }}">

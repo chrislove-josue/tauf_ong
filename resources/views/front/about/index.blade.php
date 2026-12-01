@@ -5,7 +5,7 @@
 @section('content')
     <x-front.banner
         title="À propos de l'ONG TAUF"
-        subtitle="Une organisation béninoise au service de l'éducation, de la langue française et de la culture."
+        subtitle="Une organisation béninoise au service des sciences, des mathématiques et de l'éducation."
         :crumbs="['À propos' => null]" />
 
     <nav class="border-b border-gray-100 bg-white">
@@ -78,14 +78,14 @@
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                         </div>
                         <h2 class="mt-4 font-display text-xl font-bold">Notre mission</h2>
-                        <p class="mt-2 text-sm text-tauf-gray">Promouvoir l'éducation, la langue française et la culture, et accompagner l'épanouissement des jeunes à travers des programmes éducatifs, culturels et sociaux.</p>
+                        <p class="mt-2 text-sm text-tauf-gray">Promouvoir les sciences et les mathématiques, l'éducation et la culture, et accompagner l'épanouissement des jeunes à travers des programmes éducatifs, scientifiques, culturels et sociaux.</p>
                     </div>
                     <div class="card p-6">
                         <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-tauf-gold/20 text-tauf-gold-dark">
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
                         </div>
                         <h2 class="mt-4 font-display text-xl font-bold">Notre vision</h2>
-                        <p class="mt-2 text-sm text-tauf-gray">{{ tauf_setting('about_vision', 'Un Bénin où chaque jeune a accès à une éducation de qualité et rayonne par sa maîtrise de la langue française et de la culture.') }}</p>
+                        <p class="mt-2 text-sm text-tauf-gray">{{ tauf_setting('about_vision', 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s’exprime avec aisance et dispose des compétences pour bâtir son avenir.') }}</p>
                     </div>
                 </div>
 

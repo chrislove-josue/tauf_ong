@@ -21,7 +21,7 @@
                 </div>
             </div>
             <p class="mt-5 text-sm leading-relaxed">
-                {{ tauf_setting('site_description', "ONG béninoise engagée pour l'éducation, la langue française et la culture, à travers la Dictée PGL Bénin et d'autres programmes éducatifs, culturels et sociaux.") }}
+                {{ tauf_setting('site_description', "ONG béninoise dédiée à la promotion des sciences et des mathématiques et à l'éducation des jeunes, à travers la Dictée PGL Bénin, le Test TAUF et d'autres programmes éducatifs et sociaux.") }}
             </p>
             <div class="mt-5 flex flex-wrap gap-2">
                 @foreach ($socials as $key => $social)

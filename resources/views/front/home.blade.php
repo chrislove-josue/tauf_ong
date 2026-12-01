@@ -63,12 +63,12 @@
         <div class="grid items-center gap-12 lg:grid-cols-2">
             <div class="reveal">
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Qui sommes-nous</span>
-                <h2 class="section-title">Une ONG engagée pour la jeunesse et la culture</h2>
+                <h2 class="section-title">Une ONG engagée pour les sciences, les mathématiques et la jeunesse</h2>
                 <p class="mt-5 text-tauf-gray">
                     {{ tauf_setting('about_mission', "L'ONG TAUF est une organisation non gouvernementale béninoise dédiée à la promotion des sciences et des mathématiques et à l'éducation des jeunes, notamment à travers la Dictée PGL Bénin, le Test TAUF et d'autres programmes à vocation éducative, culturelle et sociale.") }}
                 </p>
                 <ul class="mt-6 space-y-3">
-                    @foreach (['Promotion de l\'éducation et de la lecture', 'Rayonnement de la francophonie au Bénin', 'Accompagnement des jeunes et des écoles'] as $item)
+                    @foreach (['Promotion des sciences et des mathématiques', 'Promotion de l\'éducation et de la lecture', 'Rayonnement de la francophonie au Bénin', 'Accompagnement des jeunes et des écoles'] as $item)
                         <li class="flex items-start gap-3">
                             <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tauf-green-light text-tauf-green">
                                 <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
