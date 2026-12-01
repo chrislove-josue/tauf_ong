@@ -11,13 +11,29 @@
 
     {{-- Présentation : photo + parcours --}}
     <section class="container-tauf py-16 sm:py-20">
-        <div class="grid gap-12 lg:grid-cols-[16rem_1fr]">
+        <div class="grid gap-12 lg:grid-cols-[18rem_1fr] lg:gap-16">
             <div class="flex flex-col items-center text-center lg:items-start">
-                <div class="overflow-hidden rounded-3xl bg-tauf-green-light shadow-sm ring-4 ring-tauf-gold/30">
-                    <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-64 w-64 object-cover">
+                <div class="relative">
+                    <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-tauf-gold/40 to-tauf-green/20 blur-xl"></div>
+                    <div class="relative overflow-hidden rounded-[2rem] bg-tauf-green-light shadow-xl ring-4 ring-tauf-gold/60">
+                        <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}"
+                             alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}"
+                             class="h-72 w-72 object-cover">
+                    </div>
                 </div>
-                <p class="mt-5 font-display text-xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
-                <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
+                <div class="mt-6 text-center lg:text-left">
+                    <p class="font-display text-2xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
+                    <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-tauf-green">Président de l’ONG TAUF</p>
+                    <div class="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+                        <a href="{{ route('about.index') }}#mot-du-president" class="inline-flex items-center gap-1.5 rounded-full border border-tauf-green/30 bg-tauf-green-light px-4 py-2 text-xs font-semibold text-tauf-green transition hover:bg-tauf-green hover:text-white">
+                            Mot d’encouragement
+                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="{{ route('about.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">
+                            À propos
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div>
@@ -32,25 +48,15 @@
         </div>
     </section>
 
-    {{-- Mot d’encouragement --}}
-    <section id="mot-dencouragement" class="container-tauf scroll-mt-32 py-16 sm:py-20">
-        <div class="mx-auto max-w-4xl">
-            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>
-            <h2 class="section-title">Un mot du président</h2>
-            <div class="prose-tauf mt-6 max-w-3xl">
-                @foreach (array_filter(explode("\n\n", tauf_setting('president_message', ''))) as $paragraph)
-                    <p>{{ $paragraph }}</p>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     {{-- Publications / ouvrages --}}
     <section class="bg-tauf-cream py-16 sm:py-20">
         <div class="container-tauf">
-            <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Publications</span>
-            <h2 class="section-title">Ouvrages et publications</h2>
-            <div class="prose-tauf mt-6 max-w-4xl">
+            <div class="mx-auto max-w-3xl text-center">
+                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Publications</span>
+                <h2 class="section-title">Ouvrages et publications</h2>
+                <p class="mt-4 text-tauf-gray">Découvrez les publications, ouvrages et contributions du président de l’ONG TAUF en faveur de la langue française, de la lecture et de l’entrepreneuriat jeunesse.</p>
+            </div>
+            <div class="prose-tauf mx-auto mt-10 max-w-4xl rounded-3xl bg-white p-8 shadow-sm sm:p-10">
                 @if ($page && $page->body)
                     {!! $page->body !!}
                 @endif

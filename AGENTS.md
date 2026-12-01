@@ -12,14 +12,15 @@ Institutional website + admin CMS for ONG TAUF (Benin). Laravel 13, PHP 8.3+, SQ
 
 ## Architecture
 
-- `routes/web.php` is the URL source of truth. Front-office routes are hand-written (French slugs, e.g. `/a-propos/{slug}`, `/programmes/{program}`); admin routes are `Route::resource(...)->except('show')` under `/admin`.
-- Controllers: `app/Http/Controllers/Front\*` (public pages) and `app/Http/Controllers\Admin\*` (CMS). `app/Http/Controllers/Concerns\HandlesUploads.php` is the shared upload trait.
-- Views: `resources/views/front/*`, `resources/views/admin/*`, shared form components in `resources/views/components/admin/*` (`x-admin.editor`, `x-admin.input`, …). Rich-text fields render via Quill on a `data-editor` div bound to a hidden `#<name>-input` textarea — keep that convention when adding fields.
+- `routes/web.php` is the URL source of truth. Front-office routes are hand-written (French slugs, e.g. `/a-propos`, `/programmes/{program}`, `/formations/{formation}`, `/dictee-pgl`, `/test`, `/bibliographie`). Admin routes are `Route::resource(...)->except('show')` under `/admin`.
+- Controllers: `app/Http/Controllers/Front\*` (public pages) and `app/Http/Controllers/Admin\*` (CMS). `app/Http/Controllers/Concerns\HandlesUploads.php` is the shared upload trait.
+- Views: `resources/views/front/*`, `resources/views/admin/*`, shared form components in `resources/views/components/admin/*` (`x-admin.editor`, `x-admin.input`, …) and `resources/views/components/front/*` (`x-front.banner`, `x-front.person-card`, …). Rich-text fields render via Quill on a `data-editor` div bound to a hidden `#<name>-input` textarea — keep that convention when adding fields.
+- Preview helper: `public/preview-desktop.html` renders the site in a 1440 px iframe for desktop layout checks.
 
 ## Settings system (easy to break)
 
 - `Setting` model caches everything forever (`Cache::rememberForever('tauf_settings')`). After writing settings outside the admin controller (seeders, tinker), call `Setting::flush()`. The admin Settings controller flushes on update.
-- `config/tauf.php` is the whitelist of settings editable in the back-office. A new setting key must be added to **both** `config/tauf.php` and `database/seeders/DatabaseSeeder.php`, or it will be silently rejected on save.
+- `config/tauf.php` is the whitelist of settings editable in the back-office. A new setting key must be added to **both** `config/tauf.php` and `database/seeders/DatabaseSeeder.php`, or it will be silently rejected on save. Current keys include ONG info (`registration_number`, `ifu_number`, `intervention_domains`, `contact_phone2/3`), positioning (`about_mission`, `about_vision`, `president_name/photo/bio/message`), and standard site/contact/social fields.
 - Every view receives `$tauf` (all settings) via a view composer; use `tauf_setting('key')` helper. Other global helpers in `app/Support/helpers.php`: `upload_url()` (falls back to `images/placeholder.svg`), `french_date()`.
 
 ## Auth & roles
@@ -34,6 +35,14 @@ Roles on `users.role`: `super_admin`, `admin`, `editeur`, `contributeur`.
 - `HasSlug` trait: auto-generates a unique slug on save from the `slugSource` attribute (defaults to `title`) — don't set slugs manually.
 - `HasViews` trait: `recordView()` increments `views`; front detail pages call it.
 - Never `deleteFile()` paths starting with `images/` or `build/` — those are committed seed/public assets, not uploads. Real uploads live on the `public` disk.
+- Team members: `TeamMember` with `group` (`conseil`, `volontaires`, `bureau`/others). First council member (`order 0`) renders as the organigram leader. Volunteers render in a grid of `person-card` (240 × 352 px).
+- Formations: dedicated `Formation` model/CRUD (admin + front). Test TAUF: registration-only, in-person; `TestRegistration` model. Both seeded in `DatabaseSeeder`.
+
+## Layout / responsive notes
+
+- Mobile horizontal overflow is prevented via `overflow-x-hidden` on `<html>` and `<body>` (`layouts/front.blade.php`).
+- Desktop header menu must fit on one line at 1280 px (xl breakpoint): keep link padding at `px-2.5`, `text-[13px]`, nav gap `gap-0.5`, and `whitespace-nowrap` on every link and the donate button. Actualités and Réalisations are separate menu items (not fused).
+- `person-card` dimensions are fixed at 240 × 352 px.
 
 ## Tests
 
@@ -41,3 +50,4 @@ Roles on `users.role`: `super_admin`, `admin`, `editeur`, `contributeur`.
 - Seed credentials: `admin@ongtauf.org` / `password` (super_admin), `editeur@ongtauf.org` / `password` (editeur).
 - Tests assert pages render `assertOk()` — when adding an admin CRUD view, mirror the existing pattern (`index`/`create`/`form.blade.php`) or `AdminPagesTest` data providers will fail.
 - Content factories don't exist (only `UserFactory`); seed demo data through the seeder with `updateOrCreate`, never `factory()->create()` for content models.
+- Key test files: `FrontPagesTest`, `AdminPagesTest`, `TeamDisplayTest`, `TestRegistrationAndBibliographyTest`, `DocumentDownloadTest`. The bibliography test expects `/bibliographie` (redirect from `/bibliographie-du-president`) to render.
