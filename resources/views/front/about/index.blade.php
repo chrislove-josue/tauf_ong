@@ -10,14 +10,53 @@
 
     <nav class="border-b border-gray-100 bg-white">
         <div class="container-tauf flex flex-wrap items-center justify-center gap-2 py-4">
+            <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
             <a href="#presentation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Présentation</a>
             <a href="#histoire" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Notre histoire</a>
-            <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
+            <a href="#mot-du-president" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mot du président</a>
             <a href="#conseil-administration" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Conseil d’administration</a>
             <a href="#benevoles" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bénévoles</a>
             <a href="#organisation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Organisation & gouvernance</a>
         </div>
     </nav>
+
+    <section id="mission" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mission, vision, valeurs</span>
+        <div class="mt-4">
+            @if ($mission && $mission->body)
+                <div class="prose-tauf max-w-4xl">{!! $mission->body !!}</div>
+            @else
+                <div class="grid max-w-4xl gap-6 sm:grid-cols-2">
+                    <div class="card p-6">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-tauf-green-light text-tauf-green">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h2 class="mt-4 font-display text-xl font-bold">Notre mission</h2>
+                        <p class="mt-2 text-sm text-tauf-gray">Promouvoir les sciences et les mathématiques, l'éducation et la culture, et accompagner l'épanouissement des jeunes à travers des programmes éducatifs, scientifiques, culturels et sociaux.</p>
+                    </div>
+                    <div class="card p-6">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-tauf-gold/20 text-tauf-gold-dark">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h2 class="mt-4 font-display text-xl font-bold">Notre vision</h2>
+                        <p class="mt-2 text-sm text-tauf-gray">{{ tauf_setting('about_vision', 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s’exprime avec aisance et dispose des compétences pour bâtir son avenir.') }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-10">
+                    <h2 class="section-title mb-6">Nos valeurs</h2>
+                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach (array_filter(array_map('trim', explode("\n", tauf_setting('about_values', "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité")))) as $i => $value)
+                            <div class="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tauf-green text-sm font-bold text-white">{{ $i + 1 }}</span>
+                                <span class="font-semibold text-tauf-ink">{{ $value }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
 
     <section id="presentation" class="container-tauf scroll-mt-32 py-16 sm:py-20">
         <div class="grid gap-12 lg:grid-cols-3">
@@ -66,41 +105,24 @@
         </div>
     </section>
 
-    <section id="mission" class="container-tauf scroll-mt-32 py-16 sm:py-20">
-        <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mission, vision, valeurs</span>
-        <div class="mt-4">
-            @if ($mission && $mission->body)
-                <div class="prose-tauf max-w-4xl">{!! $mission->body !!}</div>
-            @else
-                <div class="grid max-w-4xl gap-6 sm:grid-cols-2">
-                    <div class="card p-6">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-tauf-green-light text-tauf-green">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                        </div>
-                        <h2 class="mt-4 font-display text-xl font-bold">Notre mission</h2>
-                        <p class="mt-2 text-sm text-tauf-gray">Promouvoir les sciences et les mathématiques, l'éducation et la culture, et accompagner l'épanouissement des jeunes à travers des programmes éducatifs, scientifiques, culturels et sociaux.</p>
-                    </div>
-                    <div class="card p-6">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-tauf-gold/20 text-tauf-gold-dark">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <h2 class="mt-4 font-display text-xl font-bold">Notre vision</h2>
-                        <p class="mt-2 text-sm text-tauf-gray">{{ tauf_setting('about_vision', 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s’exprime avec aisance et dispose des compétences pour bâtir son avenir.') }}</p>
-                    </div>
+    <section id="mot-du-president" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <div class="grid gap-12 lg:grid-cols-[14rem_1fr]">
+            <div class="flex flex-col items-center text-center lg:items-start">
+                <div class="overflow-hidden rounded-3xl bg-tauf-green-light shadow-sm">
+                    <img src="{{ asset('images/placeholder.svg') }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-56 w-56 object-cover">
                 </div>
-
-                <div class="mt-10">
-                    <h2 class="section-title mb-6">Nos valeurs</h2>
-                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach (array_filter(array_map('trim', explode("\n", tauf_setting('about_values', "Éducation\nSolidarité\nExcellence\nFrancophonie\nIntégrité")))) as $i => $value)
-                            <div class="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tauf-green text-sm font-bold text-white">{{ $i + 1 }}</span>
-                                <span class="font-semibold text-tauf-ink">{{ $value }}</span>
-                            </div>
-                        @endforeach
-                    </div>
+                <p class="mt-4 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
+                <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
+            </div>
+            <div>
+                <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>
+                <h2 class="section-title">Un mot du président</h2>
+                <div class="prose-tauf mt-6 max-w-3xl">
+                    @foreach (array_filter(explode("\n\n", tauf_setting('president_message', ''))) as $paragraph)
+                        <p>{{ $paragraph }}</p>
+                    @endforeach
                 </div>
-            @endif
+            </div>
         </div>
     </section>
 
