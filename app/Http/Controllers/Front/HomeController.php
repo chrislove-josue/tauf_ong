@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
-use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
 use App\Models\Project;
@@ -24,9 +23,7 @@ class HomeController extends Controller
             'posts' => Post::published()->with('category')->latest('published_at')->take(4)->get(),
             'events' => Event::published()->upcoming()->take(3)->get(),
             'testimonials' => Testimonial::active()->get(),
-            'partners' => Partner::active()
-                ->get()
-                ->reject(fn (Partner $partner) => blank($partner->logo) || str_starts_with($partner->logo, 'images/placeholder')),
+            'partners' => Partner::active()->orderBy('order')->get(),
         ]);
     }
 }
