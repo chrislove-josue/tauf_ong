@@ -15,6 +15,9 @@ export default defineConfig({
                 bunny('Poppins', {
                     weights: [500, 600, 700, 800],
                 }),
+                bunny('Playfair Display', {
+                    weights: [600, 700, 800],
+                }),
             ],
         }),
         tailwindcss(),
