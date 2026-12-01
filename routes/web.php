@@ -17,6 +17,7 @@ Route::get('/a-propos/mission-vision-valeurs', [Front\AboutController::class, 'm
 Route::get('/a-propos/organisation', [Front\AboutController::class, 'organisation'])->name('about.organisation');
 
 Route::get('/programmes', [Front\ProgramController::class, 'index'])->name('programs.index');
+Route::redirect('/programmes/concours-deloquence', '/programmes/concours-idees-entrepreneuriales', 301);
 Route::get('/programmes/{program}', [Front\ProgramController::class, 'show'])->name('programs.show');
 Route::get('/dictee-pgl', [Front\ProgramController::class, 'dictee'])->name('dictee');
 

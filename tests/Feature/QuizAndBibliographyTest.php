@@ -93,6 +93,9 @@ class QuizAndBibliographyTest extends TestCase
     {
         $this->assertDatabaseMissing('programs', ['slug' => 'concours-deloquence']);
 
+        $this->get('/programmes/concours-deloquence')
+            ->assertRedirect('/programmes/concours-idees-entrepreneuriales');
+
         $program = Program::where('slug', 'concours-idees-entrepreneuriales')->firstOrFail();
 
         $this->get(route('programs.show', $program))
