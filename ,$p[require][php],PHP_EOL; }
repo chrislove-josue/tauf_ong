@@ -1,0 +1,4 @@
+
+Warning: PHP Startup: Unable to load dynamic library 'php_xsl.dll' (tried: C:\php-8.3\ext\php_xsl.dll (Une stratégie de contrôle d’application a bloqué ce fichier), C:\php-8.3\ext\php_php_xsl.dll.dll (Le module spécifié est introuvable)) in Unknown on line 0
+
+Parse error: syntax error, unexpected token "]" in Command line code on line 1
