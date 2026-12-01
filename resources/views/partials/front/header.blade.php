@@ -47,8 +47,6 @@
 
             <a href="{{ route('about.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
 
-            <a href="{{ route('bibliography') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('bibliography') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Bibliographie</a>
-
             <a href="{{ route('dictee') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('dictee') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Dictée P.G.L.</a>
 
             <a href="{{ route('test.show') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('test.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Test TAUF</a>

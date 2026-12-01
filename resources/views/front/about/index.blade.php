@@ -121,6 +121,17 @@
         </div>
     </section>
 
+    <section id="bibliographie" class="container-tauf scroll-mt-32 py-16 sm:py-20">
+        <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Bibliographie du président</span>
+        <h2 class="section-title">Publications et contributions</h2>
+        <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Découvrez les publications, ouvrages et contributions du président de l’ONG TAUF en faveur de la langue française, de la lecture et de l’entrepreneuriat jeunesse.</p>
+        <div class="prose-tauf mt-8 max-w-4xl">
+            @if ($bibliography && $bibliography->body)
+                {!! $bibliography->body !!}
+            @endif
+        </div>
+    </section>
+
     <section id="organisation" class="scroll-mt-32 bg-tauf-cream py-16 sm:py-20">
         <div class="container-tauf">
             <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Organisation & gouvernance</span>
