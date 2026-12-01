@@ -11,9 +11,35 @@ class TeamController extends Controller
 {
     use HandlesUploads;
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.team.index', ['members' => TeamMember::orderBy('order')->paginate(30)]);
+        $groups = [
+            'conseil' => 'Conseil d’administration',
+            'volontaires' => 'Bénévoles',
+            'bureau' => 'Bureau exécutif',
+            'equipe' => 'Équipe technique',
+        ];
+
+        $activeGroup = $request->query('group');
+        if (! $activeGroup || ! array_key_exists($activeGroup, $groups)) {
+            $activeGroup = null;
+        }
+
+        $query = TeamMember::query();
+        if ($activeGroup) {
+            $query->where('group', $activeGroup);
+        }
+
+        $members = $query->orderBy('order')->paginate(30);
+        if ($activeGroup) {
+            $members->appends(['group' => $activeGroup]);
+        }
+
+        return view('admin.team.index', [
+            'members' => $members,
+            'groups' => $groups,
+            'activeGroup' => $activeGroup,
+        ]);
     }
 
     public function create()

@@ -13,6 +13,8 @@
             <a href="#presentation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Présentation</a>
             <a href="#histoire" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Notre histoire</a>
             <a href="#mission" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Mission, vision, valeurs</a>
+            <a href="#conseil-administration" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Conseil d’administration</a>
+            <a href="#benevoles" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Bénévoles</a>
             <a href="#organisation" class="rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">Organisation & gouvernance</a>
         </div>
     </nav>
@@ -105,31 +107,76 @@
     <section id="organisation" class="scroll-mt-32 bg-tauf-cream py-16 sm:py-20">
         <div class="container-tauf">
             <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Organisation & gouvernance</span>
-            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">L'équipe qui fait vivre l'ONG TAUF au quotidien.</p>
-            <div class="mt-8 space-y-14">
-                @forelse ($members as $group => $people)
-                    <div>
-                        <h2 class="section-title mb-8">{{ \Illuminate\Support\Str::title(str_replace('_', ' ', $group)) }}</h2>
-                        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                            @foreach ($people as $member)
-                                <div class="card reveal overflow-hidden text-center">
-                                    <div class="aspect-square overflow-hidden bg-tauf-green-light">
-                                        <img src="{{ upload_url($member->photo, 'images/placeholder.svg') }}" alt="{{ $member->name }}" class="h-full w-full object-cover">
-                                    </div>
-                                    <div class="p-5">
-                                        <h3 class="font-display font-bold text-tauf-ink">{{ $member->name }}</h3>
-                                        <p class="mt-1 text-sm font-medium text-tauf-green">{{ $member->role }}</p>
-                                        @if ($member->bio)
-                                            <p class="mt-3 line-clamp-3 text-xs text-tauf-gray">{{ $member->bio }}</p>
-                                        @endif
+            <h2 class="section-title">Les femmes et les hommes de l’ONG TAUF</h2>
+            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Le conseil d’administration, les bénévoles et l’équipe qui font vivre nos actions au quotidien.</p>
+
+            <div class="mt-10 space-y-14">
+                <div id="conseil-administration" class="scroll-mt-32">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Gouvernance</span>
+                            <h3 class="mt-2 font-display text-2xl font-bold text-tauf-ink">Conseil d’administration</h3>
+                        </div>
+                        <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $council->count() }} membre(s)</span>
+                    </div>
+
+                    @if ($council->isNotEmpty())
+                        @php($leader = $council->first())
+                        <div class="mt-8 flex flex-col items-center">
+                            <div class="w-full max-w-xs">
+                                <x-front.person-card :member="$leader" featured />
+                            </div>
+                            @if ($council->count() > 1)
+                                <div class="h-10 w-px bg-tauf-gold" aria-hidden="true"></div>
+                                <div class="w-full max-w-4xl rounded-t-2xl border border-b-0 border-tauf-gold/50 px-4 pt-8 sm:px-8">
+                                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                        @foreach ($council->slice(1) as $member)
+                                            <div class="relative">
+                                                <span class="absolute -top-8 left-1/2 h-8 w-px bg-tauf-gold/50" aria-hidden="true"></span>
+                                                <x-front.person-card :member="$member" compact />
+                                            </div>
+                                        @endforeach
                                     </div>
                                 </div>
+                            @endif
+                        </div>
+                    @else
+                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">La composition du conseil d’administration sera prochainement publiée.</p>
+                    @endif
+                </div>
+
+                <div id="benevoles" class="scroll-mt-32">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Engagement</span>
+                            <h3 class="mt-2 font-display text-2xl font-bold text-tauf-ink">Nos bénévoles</h3>
+                            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Ils donnent de leur temps pour accompagner les élèves, les écoles et nos événements.</p>
+                        </div>
+                        <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $volunteers->count() }} bénévole(s)</span>
+                    </div>
+
+                    @if ($volunteers->isNotEmpty())
+                        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                            @foreach ($volunteers as $member)
+                                <x-front.person-card :member="$member" compact />
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">Les profiles de nos bénévoles seront prochainement ajoutés.</p>
+                    @endif
+                </div>
+
+                @if ($others->isNotEmpty())
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Équipe</span>
+                        <h3 class="mt-2 font-display text-2xl font-bold text-tauf-ink">Équipe opérationnelle</h3>
+                        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            @foreach ($others as $member)
+                                <x-front.person-card :member="$member" />
                             @endforeach
                         </div>
                     </div>
-                @empty
-                    <p class="rounded-2xl bg-white p-8 text-center text-tauf-gray">Les informations sur l'organisation et la gouvernance seront bientôt disponibles.</p>
-                @endforelse
+                @endif
             </div>
         </div>
     </section>
