@@ -97,7 +97,7 @@
 
                     <h2 class="mt-4 font-serif text-3xl font-bold leading-tight {{ $titleColor }} sm:text-4xl">{{ $panel['title'] }}</h2>
 
-                    <p class="mt-5 max-w-xl text-sm leading-relaxed {{ $bodyColor }} sm:text-base">{{ $panel['body'] }}</p>
+                    <div class="mt-5 max-w-xl space-y-3 text-sm leading-relaxed {{ $bodyColor }} sm:text-base">{!! $panel['body'] !!}</div>
 
                     @if (count($panel['links']) > 2)
                         <p class="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] {{ $eyebrowColor }}">Choisir la municipalité</p>

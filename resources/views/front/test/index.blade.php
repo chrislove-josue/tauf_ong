@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('title', 'Inscription au Test TAUF · ONG TAUF')
-@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin. Le test se déroule en présentiel ; aucune épreuve n’est réalisée en ligne.')
+@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du primaire à l’université.')
 
 @section('content')
     <x-front.banner
