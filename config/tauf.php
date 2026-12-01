@@ -52,6 +52,8 @@ return [
             'fields' => [
                 'about_vision' => ['label' => 'Vision', 'type' => 'textarea'],
                 'about_values' => ['label' => 'Valeurs (une par ligne)', 'type' => 'textarea'],
+                'president_name' => ['label' => 'Nom du président', 'type' => 'text'],
+                'president_message' => ['label' => 'Mot d’encouragement du président', 'type' => 'textarea'],
             ],
         ],
         'support' => [

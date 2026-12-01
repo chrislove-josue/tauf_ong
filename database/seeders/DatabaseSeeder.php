@@ -51,6 +51,8 @@ class DatabaseSeeder extends Seeder
             'about_mission' => "L'ONG TAUF œuvre pour la promotion des sciences et des mathématiques et pour l'épanouissement des jeunes au Bénin, à travers des programmes éducatifs, culturels et sociaux : Dictée PGL Bénin, Test TAUF, formations et accompagnement des écoles.",
             'about_vision' => 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s\'exprime avec aisance et dispose des compétences pour bâtir son avenir.',
             'about_values' => "Éducation\nSciences\nMathématiques\nExcellence\nFrancophonie\nIntégrité\nEngagement\nSolidarité",
+            'president_name' => 'Président de l’ONG TAUF',
+            'president_message' => "Chers jeunes, chers partenaires,\n\nL'ONG TAUF croit en votre potentiel. Les sciences et les mathématiques ne sont pas réservées à une élite : elles sont un langage universel, une clé pour comprendre le monde et pour agir sur lui. C'est cette conviction qui guide notre action au quotidien.\n\nQue vous soyez élève, étudiant, enseignant ou porteur de projet, je vous encourage à cultiver la curiosité, l'effort et le goût d'apprendre. Chaque pas compte. Chaque question posée est un progrès. Avec nos programmes — la Dictée PGL Bénin, le Test TAUF, nos formations — nous sommes à vos côtés pour vous accompagner, vous valoriser et vous ouvrir de nouvelles perspectives.\n\nEnsemble, faisons des sciences et des mathématiques une force accessible à tous, au service du Bénin et de son avenir.\n\nBien à vous,\nLe Président de l'ONG TAUF",
             'footer_text' => 'ONG TAUF — Sciences, mathématiques et éducation. Dictée PGL Bénin, Test TAUF et formations.',
             'registration_number' => 'ONG-365786',
             'ifu_number' => '6202323950382',
