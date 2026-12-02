@@ -67,11 +67,36 @@ class FrontPagesTest extends TestCase
         $this->get(route('media.index'))->assertRedirect(route('projects.index'));
     }
 
-    public function test_legacy_about_urls_redirect_to_page_sections(): void
+    public function test_legacy_page_urls_redirect_to_canonical_cms_pages(): void
     {
-        $this->get(route('about.history'))->assertRedirect(route('about.index').'#histoire');
-        $this->get(route('about.mission'))->assertRedirect(route('about.index').'#mission');
-        $this->get(route('about.organisation'))->assertRedirect(route('about.index').'#organisation');
+        $redirects = [
+            'about.index' => route('pages.show', ['page' => 'a-propos']),
+            'about.history' => route('pages.show', ['page' => 'notre-histoire']),
+            'about.mission' => route('pages.show', ['page' => 'a-propos']).'#mission',
+            'about.organisation' => route('pages.show', ['page' => 'a-propos']).'#organisation',
+            'support' => route('pages.show', ['page' => 'nous-soutenir']),
+            'join' => route('pages.show', ['page' => 'nous-rejoindre']),
+            'legal' => route('pages.show', ['page' => 'mentions-legales']),
+            'privacy' => route('pages.show', ['page' => 'politique-de-confidentialite']),
+            'faq' => route('pages.show', ['page' => 'faq']),
+        ];
+
+        foreach ($redirects as $legacyRoute => $destination) {
+            $this->get(route($legacyRoute))->assertRedirect($destination);
+        }
+
+        $this->get(route('pages.show', ['page' => 'mission-vision-valeurs']))
+            ->assertRedirect(route('pages.show', ['page' => 'a-propos']).'#mission');
+    }
+
+    public function test_sitemap_contains_only_canonical_cms_page_urls(): void
+    {
+        $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertSee(route('pages.show', ['page' => 'a-propos']), false)
+            ->assertDontSee(route('about.index'), false)
+            ->assertDontSee(route('pages.show', ['page' => 'mission-vision-valeurs']), false)
+            ->assertDontSee(route('pages.show', ['page' => 'bibliographie-du-president']), false);
     }
 
     public function test_unknown_slug_returns_404(): void
@@ -102,16 +127,16 @@ class FrontPagesTest extends TestCase
     {
         return array_map(fn ($r) => [$r], [
             'home',
-            'about.index',
+            'pages.about',
             'programs.index',
             'projects.index',
             'posts.index',
             'contact',
-            'support',
-            'join',
+            'pages.support',
+            'pages.join',
             'legal',
             'privacy',
-            'faq',
+            'pages.faq',
             'sitemap',
             'robots',
         ]);

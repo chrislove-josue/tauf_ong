@@ -21,7 +21,7 @@ class TeamDisplayTest extends TestCase
 
     public function test_seeded_council_members_are_visible(): void
     {
-        $this->get(route('about.index'))
+        $this->get(route('pages.about'))
             ->assertOk()
             ->assertSee('Conseil d’administration')
             ->assertSee('Président TAUF')
@@ -35,7 +35,7 @@ class TeamDisplayTest extends TestCase
 
     public function test_seeded_volunteers_are_visible(): void
     {
-        $this->get(route('about.index'))
+        $this->get(route('pages.about'))
             ->assertOk()
             ->assertSee('Nos bénévoles')
             ->assertSee('Bénévole animation')
@@ -74,7 +74,7 @@ class TeamDisplayTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get(route('about.index'))
+        $this->get(route('pages.about'))
             ->assertOk()
             ->assertSee('Conseil d’administration')
             ->assertSee('Nos bénévoles')

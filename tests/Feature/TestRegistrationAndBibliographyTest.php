@@ -29,6 +29,9 @@ class TestRegistrationAndBibliographyTest extends TestCase
 
         $this->get('/bibliographie-du-president')
             ->assertRedirect('/bibliographie');
+
+        $this->get('/pages/bibliographie-du-president')
+            ->assertRedirect('/bibliographie');
     }
 
     public function test_test_tauf_page_is_registration_only(): void
