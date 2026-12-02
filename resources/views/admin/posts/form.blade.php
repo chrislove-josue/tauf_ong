@@ -14,17 +14,8 @@
                 <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                     <div class="space-y-5">
                         <x-admin.input name="title" label="Titre" :value="$post->title" required placeholder="Titre de l'article" />
-                        <x-admin.input name="slug" label="Slug (URL)" :value="$post->slug" help="Laissez vide pour générer automatiquement." placeholder="titre-de-larticle" />
                         <x-admin.textarea name="excerpt" label="Résumé (chapô)" :value="$post->excerpt" :rows="3" help="Bref résumé affiché dans les listes (max 500 caractères)." />
                         <x-admin.editor name="body" label="Contenu de l'article" :value="$post->body" />
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                    <h3 class="mb-4 font-display font-bold text-tauf-ink">Référencement (SEO)</h3>
-                    <div class="space-y-5">
-                        <x-admin.input name="meta_title" label="Titre SEO" :value="$post->meta_title" />
-                        <x-admin.textarea name="meta_description" label="Description SEO" :value="$post->meta_description" :rows="3" />
                     </div>
                 </div>
             </div>

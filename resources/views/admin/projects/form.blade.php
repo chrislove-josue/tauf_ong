@@ -11,7 +11,6 @@
             <div class="space-y-6 lg:col-span-2">
                 <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-5">
                     <x-admin.input name="title" label="Titre du projet" :value="$project->title" required />
-                    <x-admin.input name="slug" label="Slug" :value="$project->slug" />
                     <x-admin.textarea name="excerpt" label="Résumé" :value="$project->excerpt" :rows="3" />
                     <x-admin.editor name="context" label="Contexte" :value="$project->context" />
                     <x-admin.editor name="objectives" label="Objectifs" :value="$project->objectives" />

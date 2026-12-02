@@ -10,7 +10,6 @@
             @if ($category->exists) @method('PUT') @endif
             <div class="space-y-5">
                 <x-admin.input name="name" label="Nom" :value="$category->name" required />
-                <x-admin.input name="slug" label="Slug" :value="$category->slug" help="Laissez vide pour générer automatiquement." />
                 <x-admin.textarea name="description" label="Description" :value="$category->description" :rows="3" />
                 <div class="grid gap-5 sm:grid-cols-3">
                     <x-admin.input name="type" label="Type" :value="$category->type ?: 'actualite'" help="ex. actualite, evenement" />

@@ -2,7 +2,7 @@
 
 @section('title', 'Paramètres')
 @section('heading', 'Paramètres du site')
-@section('subheading', 'Informations générales, contact, réseaux sociaux et SEO')
+@section('subheading', 'Informations générales, contact, réseaux sociaux, analytics et cookies')
 
 @section('content')
     <form action="{{ route('admin.settings.update') }}" method="POST">

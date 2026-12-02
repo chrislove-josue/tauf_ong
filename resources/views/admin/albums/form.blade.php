@@ -10,7 +10,6 @@
             @if ($album->exists) @method('PUT') @endif
             <div class="space-y-5">
                 <x-admin.input name="name" label="Nom de l'album" :value="$album->name" required />
-                <x-admin.input name="slug" label="Slug" :value="$album->slug" />
                 <x-admin.textarea name="description" label="Description" :value="$album->description" :rows="3" />
                 <x-admin.input name="order" label="Ordre" type="number" :value="$album->order ?? 0" />
                 <x-admin.image name="cover" label="Image de couverture" :value="$album->cover" />

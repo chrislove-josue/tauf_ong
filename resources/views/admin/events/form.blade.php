@@ -11,7 +11,6 @@
             <div class="space-y-6 lg:col-span-2">
                 <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-5">
                     <x-admin.input name="title" label="Titre de l'événement" :value="$event->title" required />
-                    <x-admin.input name="slug" label="Slug" :value="$event->slug" />
                     <x-admin.textarea name="excerpt" label="Résumé" :value="$event->excerpt" :rows="3" />
                     <x-admin.editor name="body" label="Description" :value="$event->body" />
                 </div>

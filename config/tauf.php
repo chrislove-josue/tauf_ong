@@ -13,7 +13,7 @@ return [
             'fields' => [
                 'site_name' => ['label' => 'Nom du site', 'type' => 'text'],
                 'site_tagline' => ['label' => 'Slogan', 'type' => 'text'],
-                'site_description' => ['label' => 'Description (SEO)', 'type' => 'textarea'],
+                'site_description' => ['label' => 'Description du site', 'type' => 'textarea'],
                 'about_mission' => ['label' => 'Mission (résumé accueil)', 'type' => 'textarea'],
                 'footer_text' => ['label' => 'Texte du pied de page', 'type' => 'textarea'],
                 'registration_number' => ['label' => 'Numéro d’enregistrement', 'type' => 'text'],
@@ -68,11 +68,10 @@ return [
                 'join_email' => ['label' => 'E-mail candidatures / bénévolat', 'type' => 'text'],
             ],
         ],
-        'seo' => [
-            'label' => 'SEO & Analytics',
+        'analytics' => [
+            'label' => 'Analytics & cookies',
             'icon' => 'search',
             'fields' => [
-                'seo_keywords' => ['label' => 'Mots-clés', 'type' => 'text'],
                 'google_analytics' => ['label' => 'ID Google Analytics', 'type' => 'text'],
                 'cookie_notice' => ['label' => 'Message bandeau cookies', 'type' => 'textarea'],
             ],
