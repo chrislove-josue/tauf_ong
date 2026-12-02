@@ -7,7 +7,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 
 trait HandlesUploads
 {
@@ -21,9 +20,15 @@ trait HandlesUploads
     {
         return [
             'nullable',
-            'string',
-            'max:255',
             function (string $attribute, mixed $value, \Closure $fail) use ($maxKo): void {
+                if (is_string($value)) {
+                    if (mb_strlen($value) > 255) {
+                        $fail('Le chemin du média est trop long.');
+                    }
+
+                    return;
+                }
+
                 if (! $value instanceof UploadedFile) {
                     return;
                 }

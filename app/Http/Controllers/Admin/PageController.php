@@ -24,7 +24,7 @@ class PageController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'pages');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'pages');
 
         Page::create($data);
 
@@ -40,9 +40,8 @@ class PageController extends Controller
     {
         $data = $this->validated($request, $page);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($page->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'pages');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'pages', $page->cover);
         }
 
         $page->update($data);
@@ -70,7 +69,7 @@ class PageController extends Controller
             'meta_title' => ['nullable', 'string', 'max:200'],
             'meta_description' => ['nullable', 'string', 'max:300'],
             'order' => ['nullable', 'integer'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
     }
 }
