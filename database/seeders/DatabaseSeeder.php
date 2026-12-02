@@ -257,18 +257,28 @@ class DatabaseSeeder extends Seeder
     protected function media(): void
     {
         $albums = [
-            ['name' => 'Dictée PGL Bénin 2025', 'description' => "Les meilleurs moments de l'édition 2025."],
-            ['name' => 'Ateliers de lecture', 'description' => 'Nos ateliers dans les écoles.'],
-            ['name' => 'Remise de prix', 'description' => 'Les lauréats à l\'honneur.'],
+            ['name' => 'Dictée PGL Bénin 2025', 'description' => "Les meilleurs moments de l'édition 2025.", 'cover' => 'images/dictee/dictee-pgl.jpg'],
+            ['name' => 'Ateliers de lecture', 'description' => 'Nos ateliers dans les écoles.', 'cover' => 'images/dictee/francophonie.jpg'],
+            ['name' => 'Remise de prix', 'description' => 'Les lauréats à l\'honneur.', 'cover' => 'images/dictee/municipalites.jpeg'],
+        ];
+
+        // Photos réelles disponibles dans le dépôt pour illustrer la médiathèque.
+        $photos = [
+            ['file' => 'images/dictee/dictee-pgl.jpg', 'title' => 'Dictée PGL Bénin 2025', 'mime' => 'image/jpeg'],
+            ['file' => 'images/dictee/francophonie.jpg', 'title' => 'Semaine de la francophonie', 'mime' => 'image/jpeg'],
+            ['file' => 'images/dictee/municipalites.jpeg', 'title' => 'Rencontre avec les municipalités', 'mime' => 'image/jpeg'],
         ];
 
         foreach ($albums as $i => $album) {
-            $created = Album::updateOrCreate(['slug' => Str::slug($album['name'])], $album + ['order' => $i]);
+            $created = Album::updateOrCreate(
+                ['slug' => Str::slug($album['name'])],
+                ['name' => $album['name'], 'description' => $album['description'], 'cover' => $album['cover'], 'order' => $i]
+            );
 
-            for ($j = 1; $j <= 4; $j++) {
+            foreach ($photos as $j => $photo) {
                 Media::updateOrCreate(
-                    ['file_path' => 'images/placeholder.svg', 'album_id' => $created->id, 'title' => $album['name'].' — photo '.$j],
-                    ['type' => 'image', 'alt' => $album['name'], 'order' => $j, 'mime' => 'image/svg+xml'],
+                    ['file_path' => $photo['file'], 'album_id' => $created->id],
+                    ['title' => $photo['title'], 'type' => 'image', 'alt' => $photo['title'], 'order' => $j, 'mime' => $photo['mime']],
                 );
             }
         }
