@@ -26,7 +26,7 @@ class ProjectController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'projects');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'projects');
         $data['gallery'] = $this->storeGallery($request);
 
         Project::create($data);
@@ -43,9 +43,8 @@ class ProjectController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($project->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'projects');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'projects', $project->cover);
         }
 
         $newGallery = $this->storeGallery($request);
@@ -100,7 +99,7 @@ class ProjectController extends Controller
             'indicators' => ['nullable', 'array'],
             'indicators.*.label' => ['nullable', 'string', 'max:120'],
             'indicators.*.value' => ['nullable', 'string', 'max:60'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
             'gallery.*' => ['nullable', 'image', 'max:4096'],
         ]);
 

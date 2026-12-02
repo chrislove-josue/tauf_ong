@@ -36,7 +36,7 @@ class PostController extends Controller
     {
         $data = $this->validated($request);
         $data['user_id'] = Auth::id();
-        $data['cover'] = $this->storeFile($request->file('cover'), 'posts');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'posts');
 
         Post::create($data);
 
@@ -55,9 +55,8 @@ class PostController extends Controller
     {
         $data = $this->validated($request, $post);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($post->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'posts');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'posts', $post->cover);
         }
 
         $post->update($data);
@@ -86,7 +85,7 @@ class PostController extends Controller
             'featured' => ['nullable', 'boolean'],
             'meta_title' => ['nullable', 'string', 'max:200'],
             'meta_description' => ['nullable', 'string', 'max:300'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
 
         $data['featured'] = $request->boolean('featured');

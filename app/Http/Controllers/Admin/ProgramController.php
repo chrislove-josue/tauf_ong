@@ -26,7 +26,7 @@ class ProgramController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'programs');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'programs');
 
         Program::create($data);
 
@@ -42,9 +42,8 @@ class ProgramController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($program->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'programs');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'programs', $program->cover);
         }
 
         $program->update($data);
@@ -74,7 +73,7 @@ class ProgramController extends Controller
             'order' => ['nullable', 'integer'],
             'meta_title' => ['nullable', 'string', 'max:200'],
             'meta_description' => ['nullable', 'string', 'max:300'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
 
         $data['featured'] = $request->boolean('featured');

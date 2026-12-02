@@ -26,7 +26,7 @@ class AlbumController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'albums');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'albums');
 
         Album::create($data);
 
@@ -42,9 +42,8 @@ class AlbumController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($album->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'albums');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'albums', $album->cover);
         }
 
         $album->update($data);
@@ -67,7 +66,7 @@ class AlbumController extends Controller
             'slug' => ['nullable', 'string', 'max:150'],
             'description' => ['nullable', 'string'],
             'order' => ['nullable', 'integer'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
     }
 }

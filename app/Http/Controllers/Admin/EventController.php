@@ -26,7 +26,7 @@ class EventController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'events');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'events');
 
         Event::create($data);
 
@@ -42,9 +42,8 @@ class EventController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($event->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'events');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'events', $event->cover);
         }
 
         $event->update($data);
@@ -71,7 +70,7 @@ class EventController extends Controller
             'starts_at' => ['required', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
             'status' => ['required', 'in:publie,brouillon'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
 
         $data['featured'] = $request->boolean('featured');

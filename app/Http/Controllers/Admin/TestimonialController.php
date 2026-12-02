@@ -24,7 +24,7 @@ class TestimonialController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['photo'] = $this->storeFile($request->file('photo'), 'testimonials');
+        $data['photo'] = $this->resolveUpload($request, 'photo', 'testimonials');
 
         Testimonial::create($data);
 
@@ -40,9 +40,8 @@ class TestimonialController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('photo')) {
-            $this->deleteFile($testimonial->photo);
-            $data['photo'] = $this->storeFile($request->file('photo'), 'testimonials');
+        if ($request->hasFile('photo') || $request->has('photo')) {
+            $data['photo'] = $this->resolveUpload($request, 'photo', 'testimonials', $testimonial->photo);
         }
 
         $testimonial->update($data);
@@ -65,7 +64,7 @@ class TestimonialController extends Controller
             'role' => ['nullable', 'string', 'max:150'],
             'content' => ['required', 'string', 'max:1000'],
             'order' => ['nullable', 'integer'],
-            'photo' => ['nullable', 'image', 'max:2048'],
+            'photo' => $this->imageUploadRules(2048),
         ]);
 
         $data['is_active'] = $request->boolean('is_active');

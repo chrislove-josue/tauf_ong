@@ -24,7 +24,7 @@ class SlideController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['image'] = $this->storeFile($request->file('image'), 'slides');
+        $data['image'] = $this->resolveUpload($request, 'image', 'slides');
 
         Slide::create($data);
 
@@ -40,9 +40,8 @@ class SlideController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('image')) {
-            $this->deleteFile($slide->image);
-            $data['image'] = $this->storeFile($request->file('image'), 'slides');
+        if ($request->hasFile('image') || $request->has('image')) {
+            $data['image'] = $this->resolveUpload($request, 'image', 'slides', $slide->image);
         }
 
         $slide->update($data);
@@ -67,7 +66,7 @@ class SlideController extends Controller
             'button_text' => ['nullable', 'string', 'max:80'],
             'button_url' => ['nullable', 'string', 'max:255'],
             'order' => ['nullable', 'integer'],
-            'image' => ['nullable', 'image', 'max:5120'],
+            'image' => $this->imageUploadRules(5120),
         ]);
 
         $data['is_active'] = $request->boolean('is_active');

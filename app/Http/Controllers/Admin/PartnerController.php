@@ -24,7 +24,7 @@ class PartnerController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['logo'] = $this->storeFile($request->file('logo'), 'partners');
+        $data['logo'] = $this->resolveUpload($request, 'logo', 'partners');
 
         Partner::create($data);
 
@@ -40,9 +40,8 @@ class PartnerController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('logo')) {
-            $this->deleteFile($partner->logo);
-            $data['logo'] = $this->storeFile($request->file('logo'), 'partners');
+        if ($request->hasFile('logo') || $request->has('logo')) {
+            $data['logo'] = $this->resolveUpload($request, 'logo', 'partners', $partner->logo);
         }
 
         $partner->update($data);
@@ -65,7 +64,7 @@ class PartnerController extends Controller
             'url' => ['nullable', 'url', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],
             'order' => ['nullable', 'integer'],
-            'logo' => ['nullable', 'image', 'max:2048'],
+            'logo' => $this->imageUploadRules(2048),
         ]);
 
         $data['is_active'] = $request->boolean('is_active');

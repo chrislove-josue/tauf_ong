@@ -26,7 +26,7 @@ class FormationController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['cover'] = $this->storeFile($request->file('cover'), 'formations');
+        $data['cover'] = $this->resolveUpload($request, 'cover', 'formations');
 
         Formation::create($data);
 
@@ -42,9 +42,8 @@ class FormationController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('cover')) {
-            $this->deleteFile($formation->cover);
-            $data['cover'] = $this->storeFile($request->file('cover'), 'formations');
+        if ($request->hasFile('cover') || $request->has('cover')) {
+            $data['cover'] = $this->resolveUpload($request, 'cover', 'formations', $formation->cover);
         }
 
         $formation->update($data);
@@ -72,7 +71,7 @@ class FormationController extends Controller
             'order' => ['nullable', 'integer'],
             'meta_title' => ['nullable', 'string', 'max:200'],
             'meta_description' => ['nullable', 'string', 'max:300'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => $this->imageUploadRules(4096),
         ]);
     }
 }

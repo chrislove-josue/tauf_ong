@@ -50,7 +50,7 @@ class TeamController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['photo'] = $this->storeFile($request->file('photo'), 'team');
+        $data['photo'] = $this->resolveUpload($request, 'photo', 'team');
 
         TeamMember::create($data);
 
@@ -66,9 +66,8 @@ class TeamController extends Controller
     {
         $data = $this->validated($request);
 
-        if ($request->hasFile('photo')) {
-            $this->deleteFile($member->photo);
-            $data['photo'] = $this->storeFile($request->file('photo'), 'team');
+        if ($request->hasFile('photo') || $request->has('photo')) {
+            $data['photo'] = $this->resolveUpload($request, 'photo', 'team', $member->photo);
         }
 
         $member->update($data);
@@ -94,7 +93,7 @@ class TeamController extends Controller
             'phone' => ['nullable', 'string', 'max:40'],
             'group' => ['required', 'string', 'max:50'],
             'order' => ['nullable', 'integer'],
-            'photo' => ['nullable', 'image', 'max:2048'],
+            'photo' => $this->imageUploadRules(2048),
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
