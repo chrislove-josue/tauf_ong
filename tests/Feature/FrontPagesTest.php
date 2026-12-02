@@ -99,6 +99,17 @@ class FrontPagesTest extends TestCase
             ->assertDontSee(route('pages.show', ['page' => 'bibliographie-du-president']), false);
     }
 
+    public function test_legal_pages_render_at_their_canonical_urls(): void
+    {
+        $this->get(route('pages.show', ['page' => 'mentions-legales']))
+            ->assertOk()
+            ->assertSee('Mentions légales');
+
+        $this->get(route('pages.show', ['page' => 'politique-de-confidentialite']))
+            ->assertOk()
+            ->assertSee('Politique de confidentialité');
+    }
+
     public function test_unknown_slug_returns_404(): void
     {
         $this->get('/programmes/slug-inexistant')->assertNotFound();
@@ -134,8 +145,6 @@ class FrontPagesTest extends TestCase
             'contact',
             'pages.support',
             'pages.join',
-            'legal',
-            'privacy',
             'pages.faq',
             'sitemap',
             'robots',
