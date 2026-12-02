@@ -6,6 +6,8 @@ use App\Models\Media;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class MediaLibraryTest extends TestCase
@@ -84,6 +86,25 @@ class MediaLibraryTest extends TestCase
             ->assertSee('data-media-picker', false)
             ->assertSee('Choisir dans la médiathèque')
             ->assertSee(route('admin.media.library'), false);
+    }
+
+    public function test_uploaded_cover_file_is_stored_and_used(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->admin)
+            ->post(route('admin.posts.store'), [
+                'title' => 'Article avec image téléversée',
+                'status' => 'brouillon',
+                'cover' => UploadedFile::fake()->image('couverture.jpg', 1200, 750),
+            ])
+            ->assertRedirect(route('admin.posts.index'));
+
+        $post = \App\Models\Post::where('title', 'Article avec image téléversée')->firstOrFail();
+
+        $this->assertNotNull($post->cover);
+        $this->assertStringStartsWith('posts/', $post->cover);
+        Storage::disk('public')->assertExists($post->cover);
     }
 
     public function test_admin_can_select_an_existing_media_for_a_post_cover(): void
