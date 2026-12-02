@@ -45,7 +45,7 @@
                 <div class="rounded-2xl bg-tauf-green p-6 text-white">
                     <h3 class="font-display text-lg font-bold">Nous rejoindre</h3>
                     <p class="mt-2 text-sm text-white/85">Envie de contribuer à notre mission ? Devenez bénévole ou partenaire.</p>
-                    <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">Devenir bénévole</a>
+                    <a href="{{ route('join') }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">Devenir bénévole</a>
                 </div>
             </aside>
         </div>
@@ -212,7 +212,7 @@
                 <h2 class="font-display text-3xl font-extrabold">Envie de nous rejoindre ?</h2>
                 <p class="mx-auto mt-4 max-w-2xl text-white/85">Votre énergie et vos compétences sont précieuses pour faire vivre nos programmes.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
-                    <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="btn-gold">Devenir bénévole</a>
+                    <a href="{{ route('join') }}" class="btn-gold">Devenir bénévole</a>
                     <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-outline">Faire un don</a>
                 </div>
             </div>

@@ -18,6 +18,7 @@ class SitemapController extends Controller
             ->push(['loc' => route('programs.index'), 'priority' => '0.8'])
             ->push(['loc' => route('projects.index'), 'priority' => '0.8'])
             ->push(['loc' => route('posts.index'), 'priority' => '0.8'])
+            ->push(['loc' => route('join'), 'priority' => '0.5'])
             ->push(['loc' => route('bibliography'), 'priority' => '0.6'])
             ->push(['loc' => route('test.show'), 'priority' => '0.6'])
             ->push(['loc' => route('contact'), 'priority' => '0.7']);
@@ -43,7 +44,7 @@ class SitemapController extends Controller
         ]));
 
         Page::published()
-            ->whereNotIn('slug', ['mission-vision-valeurs', 'bibliographie-du-president'])
+            ->whereNotIn('slug', ['mission-vision-valeurs', 'bibliographie-du-president', 'nous-rejoindre'])
             ->get()
             ->each(fn ($p) => $urls->push([
                 'loc' => route('pages.show', $p),

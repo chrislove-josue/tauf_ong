@@ -44,7 +44,7 @@
                 <li><a href="{{ route('formations.index') }}" class="transition hover:text-tauf-gold">Formations</a></li>
                 <li><a href="{{ route('posts.index') }}" class="transition hover:text-tauf-gold">Actualités</a></li>
                 <li><a href="{{ route('projects.index') }}" class="transition hover:text-tauf-gold">Réalisations</a></li>
-                <li><a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
+                <li><a href="{{ route('join') }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
             </ul>
         </div>
 

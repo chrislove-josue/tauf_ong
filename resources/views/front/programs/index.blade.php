@@ -76,7 +76,7 @@
                     Rejoignez nos équipes ou soutenez nos actions éducatives, culturelles et sociales auprès des jeunes et des écoles partenaires.
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="btn-primary">Nous rejoindre</a>
+                    <a href="{{ route('join') }}" class="btn-primary">Nous rejoindre</a>
                     <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-outline-dark">Soutenir l'ONG</a>
                 </div>
             </div>

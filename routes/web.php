@@ -39,7 +39,7 @@ Route::get('/mediatheque/albums/{album}', [Front\MediaController::class, 'album'
 Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'download'])->name('media.download');
 
 Route::redirect('/nous-soutenir', '/pages/nous-soutenir', 301)->name('support');
-Route::redirect('/nous-rejoindre', '/pages/nous-rejoindre', 301)->name('join');
+Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
 Route::get('/bibliographie', [Front\PageController::class, 'bibliography'])->name('bibliography');
 Route::redirect('/bibliographie-du-president', '/bibliographie', 301);
 Route::get('/test', [Front\TestController::class, 'show'])->name('test.show');
@@ -58,7 +58,7 @@ Route::get('/robots.txt', [Front\SitemapController::class, 'robots'])->name('rob
 
 Route::get('/pages/a-propos', [Front\AboutController::class, 'index'])->name('pages.about');
 Route::get('/pages/nous-soutenir', [Front\SupportController::class, 'index'])->name('pages.support');
-Route::get('/pages/nous-rejoindre', [Front\SupportController::class, 'join'])->name('pages.join');
+Route::redirect('/pages/nous-rejoindre', '/nous-rejoindre', 301)->name('pages.join');
 Route::get('/pages/faq', [Front\PageController::class, 'faq'])->name('pages.faq');
 Route::redirect('/pages/mission-vision-valeurs', '/pages/a-propos#mission', 301)->name('pages.mission');
 Route::redirect('/pages/bibliographie-du-president', '/bibliographie', 301)->name('pages.bibliography-legacy');

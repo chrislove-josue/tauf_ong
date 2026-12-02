@@ -313,7 +313,7 @@
                 <p class="mx-auto mt-4 max-w-2xl text-white/85">Votre don, votre bénévolat ou votre partenariat nous permet de faire grandir l'éducation et la francophonie au Bénin.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold">Faire un don</a>
-                    <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="btn-outline">Devenir bénévole</a>
+                    <a href="{{ route('join') }}" class="btn-outline">Devenir bénévole</a>
                 </div>
             </div>
         </div>

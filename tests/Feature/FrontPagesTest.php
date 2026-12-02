@@ -75,7 +75,6 @@ class FrontPagesTest extends TestCase
             'about.mission' => route('pages.show', ['page' => 'a-propos']).'#mission',
             'about.organisation' => route('pages.show', ['page' => 'a-propos']).'#organisation',
             'support' => route('pages.show', ['page' => 'nous-soutenir']),
-            'join' => route('pages.show', ['page' => 'nous-rejoindre']),
             'legal' => route('pages.show', ['page' => 'mentions-legales']),
             'privacy' => route('pages.show', ['page' => 'politique-de-confidentialite']),
             'faq' => route('pages.show', ['page' => 'faq']),
@@ -87,6 +86,15 @@ class FrontPagesTest extends TestCase
 
         $this->get(route('pages.show', ['page' => 'mission-vision-valeurs']))
             ->assertRedirect(route('pages.show', ['page' => 'a-propos']).'#mission');
+
+        $this->get(route('pages.join'))->assertRedirect(route('join'));
+    }
+
+    public function test_join_page_uses_short_canonical_url(): void
+    {
+        $this->get(route('join'))
+            ->assertOk()
+            ->assertSee('Nous rejoindre');
     }
 
     public function test_sitemap_contains_only_canonical_cms_page_urls(): void
@@ -94,7 +102,9 @@ class FrontPagesTest extends TestCase
         $this->get(route('sitemap'))
             ->assertOk()
             ->assertSee(route('pages.show', ['page' => 'a-propos']), false)
+            ->assertSee(route('join'), false)
             ->assertDontSee(route('about.index'), false)
+            ->assertDontSee(route('pages.join'), false)
             ->assertDontSee(route('pages.show', ['page' => 'mission-vision-valeurs']), false)
             ->assertDontSee(route('pages.show', ['page' => 'bibliographie-du-president']), false);
     }
@@ -144,7 +154,7 @@ class FrontPagesTest extends TestCase
             'posts.index',
             'contact',
             'pages.support',
-            'pages.join',
+            'join',
             'pages.faq',
             'sitemap',
             'robots',
