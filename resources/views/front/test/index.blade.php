@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('title', 'Inscription au Test TAUF · ONG TAUF')
-@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du primaire à l’université.')
+@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du primaire au collège.')
 
 @section('content')
     <x-front.banner
@@ -15,7 +15,7 @@
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Présentation</span>
                 <h2 class="section-title">Qu’est-ce que le Test TAUF ?</h2>
                 <p class="mt-5 text-tauf-gray">
-                    Le Test TAUF est une évaluation en présentiel organisée par l’ONG TAUF, dans le cadre de sa mission de promotion des sciences et des mathématiques. Il s’adresse aux élèves et aux jeunes, du primaire à l’université, et permet de mesurer leur niveau, de valoriser leurs acquis et de les orienter dans leur parcours.
+                    Le Test TAUF est une évaluation en présentiel organisée par l’ONG TAUF, dans le cadre de sa mission de promotion des sciences et des mathématiques. Il s’adresse aux élèves et aux jeunes, du primaire au collège, et permet de mesurer leur niveau, de valoriser leurs acquis et de les orienter dans leur parcours.
                 </p>
                 <p class="mt-4 text-tauf-gray">
                     Conçu comme un outil d’accompagnement et de valorisation, il met l’accent sur le raisonnement, la logique et la maîtrise des savoirs scientifiques et mathématiques, dans un esprit exigeant mais bienveillant. Les résultats aident chaque participant à mieux se situer, et aident les enseignants et les familles à accompagner la progression.
