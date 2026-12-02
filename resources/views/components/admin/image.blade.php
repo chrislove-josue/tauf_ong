@@ -8,8 +8,10 @@
 
 @php
     $uid = 'image-'.str_replace('-', '', \Illuminate\Support\Str::uuid()->toString());
-    $current = old($name, $value);
-    $current = is_string($current) ? $current : null;
+    $current = old($name);
+    $current = is_string($current) && $current !== ''
+        ? $current
+        : (is_string($value) && $value !== '' ? $value : null);
     $mediaUrl = \Illuminate\Support\Facades\Route::has('admin.media.library')
         ? route('admin.media.library')
         : null;

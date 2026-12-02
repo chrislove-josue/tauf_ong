@@ -277,8 +277,8 @@ class DatabaseSeeder extends Seeder
 
             foreach ($photos as $j => $photo) {
                 Media::updateOrCreate(
-                    ['file_path' => $photo['file'], 'album_id' => $created->id],
-                    ['title' => $photo['title'], 'type' => 'image', 'alt' => $photo['title'], 'order' => $j, 'mime' => $photo['mime']],
+                    ['file_path' => $photo['file'], 'album_id' => $created->id, 'title' => $photo['title']],
+                    ['type' => 'image', 'alt' => $photo['title'], 'order' => $j, 'mime' => $photo['mime']],
                 );
             }
         }
