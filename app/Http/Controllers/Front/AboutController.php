@@ -25,19 +25,4 @@ class AboutController extends Controller
             'members' => $members->groupBy('group'),
         ]);
     }
-
-    public function history()
-    {
-        return redirect(route('about.index').'#histoire');
-    }
-
-    public function mission()
-    {
-        return redirect(route('about.index').'#mission');
-    }
-
-    public function organisation()
-    {
-        return redirect(route('about.index').'#organisation');
-    }
 }

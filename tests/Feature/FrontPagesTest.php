@@ -33,12 +33,12 @@ class FrontPagesTest extends TestCase
         $this->get(route($route))->assertOk();
     }
 
-    public function test_encouragement_has_a_separate_main_menu_link(): void
+    public function test_bibliography_has_a_separate_main_menu_link(): void
     {
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('href="'.route('bibliography').'"', false)
-            ->assertSee('Mot d’encouragement');
+            ->assertSee('Bibliographie');
     }
 
     public function test_detail_pages_render(): void
