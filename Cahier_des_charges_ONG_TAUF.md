@@ -12,7 +12,7 @@ avec système de gestion de contenu (CMS)
 
 *Version 2.0 — Document de travail*
 
-Cotonou, République du Bénin
+Parakou, République du Bénin
 
 Juin 2026
 
