@@ -22,7 +22,12 @@
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($pages as $page)
                         <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-3 font-semibold text-tauf-ink">{{ $page->title }}</td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-3">
+                                    <img src="{{ upload_url($page->cover) }}" alt="" class="h-10 w-14 rounded-lg object-cover">
+                                    <p class="font-semibold text-tauf-ink">{{ $page->title }}</p>
+                                </div>
+                            </td>
                             <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-[11px] font-bold {{ $page->status === 'publie' ? 'bg-tauf-green-light text-tauf-green' : 'bg-gray-100 text-gray-500' }}">{{ ucfirst($page->status) }}</span></td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-2">

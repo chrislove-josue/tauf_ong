@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="image-placeholder" content="{{ asset('images/placeholder.svg') }}">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Administration') · ONG TAUF</title>
     <link rel="icon" href="{{ asset('logo.jpg') }}" type="image/jpeg">
@@ -53,6 +54,8 @@
         </header>
 
         <main class="p-4 sm:p-6">
+            @include('partials.admin.media-picker')
+
             @if (session('success'))
                 <div class="mb-5 flex items-center gap-3 rounded-2xl border border-tauf-green/30 bg-tauf-green-light px-4 py-3 text-sm font-medium text-tauf-green-dark">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>

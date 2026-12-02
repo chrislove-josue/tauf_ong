@@ -8,6 +8,7 @@
     <div class="rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-4">
             <form action="{{ route('admin.media.index') }}" method="GET" class="flex flex-wrap gap-2">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Rechercher un média..." class="rounded-xl border border-gray-200 px-4 py-2 text-sm focus:border-tauf-green focus:outline-none">
                 <select name="album" class="rounded-xl border border-gray-200 px-4 py-2 text-sm focus:border-tauf-green focus:outline-none">
                     <option value="">Tous les albums</option>
                     @foreach ($albums as $album)<option value="{{ $album->id }}" @selected(request('album') == $album->id)>{{ $album->name }}</option>@endforeach
@@ -27,7 +28,10 @@
             @forelse ($media as $item)
                 <div class="group overflow-hidden rounded-2xl border border-gray-100">
                     @if ($item->type === 'image')
-                        <img src="{{ upload_url($item->file_path) }}" alt="{{ $item->alt }}" class="h-32 w-full object-cover">
+                        <a href="{{ upload_url($item->file_path) }}" target="_blank" rel="noopener" class="group relative block">
+                            <img src="{{ upload_url($item->file_path) }}" alt="{{ $item->alt }}" class="h-32 w-full object-cover">
+                            <span class="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-[10px] font-semibold uppercase tracking-wide text-white opacity-0 transition group-hover:opacity-100">Voir en grand</span>
+                        </a>
                     @else
                         <div class="flex h-32 w-full items-center justify-center bg-gray-100 text-3xl">
                             {{ $item->type === 'video' ? '🎬' : '📄' }}

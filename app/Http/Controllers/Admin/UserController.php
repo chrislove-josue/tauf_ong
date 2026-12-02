@@ -29,7 +29,7 @@ class UserController extends Controller
     {
         $data = $this->validated($request);
         $data['password'] = Hash::make($data['password']);
-        $data['photo'] = $this->storeFile($request->file('photo'), 'avatars');
+        $data['photo'] = $this->resolveUpload($request, 'photo', 'avatars');
 
         User::create($data);
 
@@ -51,9 +51,8 @@ class UserController extends Controller
             unset($data['password']);
         }
 
-        if ($request->hasFile('photo')) {
-            $this->deleteFile($user->photo);
-            $data['photo'] = $this->storeFile($request->file('photo'), 'avatars');
+        if ($request->hasFile('photo') || $request->has('photo')) {
+            $data['photo'] = $this->resolveUpload($request, 'photo', 'avatars', $user->photo);
         }
 
         $user->update($data);
@@ -80,7 +79,7 @@ class UserController extends Controller
             'phone' => ['nullable', 'string', 'max:40'],
             'bio' => ['nullable', 'string', 'max:1000'],
             'password' => [$user ? 'nullable' : 'required', 'string', 'min:8', 'confirmed'],
-            'photo' => ['nullable', 'image', 'max:2048'],
+            'photo' => $this->imageUploadRules(2048),
         ]);
 
         $data['is_active'] = $request->boolean('is_active');

@@ -78,6 +78,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('projects', Admin\ProjectController::class)->except('show');
         Route::resource('events', Admin\EventController::class)->except('show');
         Route::resource('albums', Admin\AlbumController::class)->except('show');
+        Route::get('media/library', [Admin\MediaController::class, 'library'])->name('media.library');
         Route::resource('media', Admin\MediaController::class)->except('show');
         Route::resource('partners', Admin\PartnerController::class)->except('show');
         Route::resource('testimonials', Admin\TestimonialController::class)->except('show');

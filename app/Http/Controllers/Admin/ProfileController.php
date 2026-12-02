@@ -28,7 +28,7 @@ class ProfileController extends Controller
             'phone' => ['nullable', 'string', 'max:40'],
             'bio' => ['nullable', 'string', 'max:1000'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-            'photo' => ['nullable', 'image', 'max:2048'],
+            'photo' => $this->imageUploadRules(2048),
         ]);
 
         if (filled($data['password'] ?? null)) {
@@ -37,9 +37,8 @@ class ProfileController extends Controller
             unset($data['password']);
         }
 
-        if ($request->hasFile('photo')) {
-            $this->deleteFile($user->photo);
-            $data['photo'] = $this->storeFile($request->file('photo'), 'avatars');
+        if ($request->hasFile('photo') || $request->has('photo')) {
+            $data['photo'] = $this->resolveUpload($request, 'photo', 'avatars', $user->photo);
         }
 
         $user->update($data);

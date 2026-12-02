@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEditors();
     initConfirm();
     initImagePreview();
+    initMediaPicker();
     initAdminSidebar();
     initTestimonialSlider();
     initVideoModals();
@@ -246,11 +247,150 @@ function initImagePreview() {
     document.querySelectorAll('[data-image-input]').forEach((input) => {
         input.addEventListener('change', () => {
             const preview = document.querySelector(input.dataset.imageInput);
-            if (preview && input.files?.[0]) {
+            if (!preview) return;
+
+            if (input.files?.[0]) {
                 preview.src = URL.createObjectURL(input.files[0]);
                 preview.classList.remove('hidden');
+
+                const hidden = input.dataset.imageValue ? document.querySelector(input.dataset.imageValue) : null;
+                if (hidden) {
+                    hidden.value = '';
+                }
             }
         });
+    });
+}
+
+function initMediaPicker() {
+    const modal = document.querySelector('[data-media-picker-modal]');
+    if (!modal) return;
+
+    const grid = modal.querySelector('[data-media-picker-grid]');
+    const search = modal.querySelector('[data-media-picker-search]');
+    const count = modal.querySelector('[data-media-picker-count]');
+    const placeholder = document.querySelector('meta[name="image-placeholder"]')?.content || '';
+    let current = null;
+    let images = [];
+
+    const setPreview = (src) => {
+        if (!current?.preview) return;
+
+        const preview = document.querySelector(current.preview);
+        if (!preview) return;
+
+        preview.src = src || placeholder;
+        preview.closest('a')?.setAttribute('href', src || placeholder);
+    };
+
+    const open = (trigger) => {
+        current = {
+            target: trigger.dataset.mediaTarget,
+            preview: trigger.dataset.mediaPreview,
+        };
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        if (search) {
+            search.value = '';
+            requestAnimationFrame(() => search.focus());
+        }
+
+        load(trigger.dataset.mediaLibrary);
+    };
+
+    const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        current = null;
+    };
+
+    const render = () => {
+        if (!grid) return;
+
+        const term = (search?.value || '').toLowerCase().trim();
+        const visible = images.filter((image) =>
+            !term ||
+            String(image.title || '').toLowerCase().includes(term) ||
+            String(image.path || '').toLowerCase().includes(term)
+        );
+
+        if (visible.length === 0) {
+            grid.innerHTML = '<p class="col-span-full py-10 text-center text-sm text-tauf-gray">Aucune image trouvée.</p>';
+        } else {
+            grid.innerHTML = visible.map((image) => `
+                <button type="button"
+                    class="group overflow-hidden rounded-xl border border-gray-100 bg-white text-left transition hover:border-tauf-green hover:shadow-md"
+                    data-media-choice
+                    data-path="${String(image.path).replace(/"/g, '&quot;')}"
+                    data-url="${String(image.url).replace(/"/g, '&quot;')}">
+                    <img src="${String(image.url).replace(/"/g, '&quot;')}" alt="${String(image.alt || '').replace(/"/g, '&quot;')}" class="h-28 w-full object-cover">
+                    <span class="block truncate px-2 py-1.5 text-[11px] font-semibold text-tauf-ink">${String(image.title || '').replace(/</g, '&lt;')}</span>
+                </button>
+            `).join('');
+        }
+
+        if (count) {
+            count.textContent = `${visible.length} image(s)`;
+        }
+    };
+
+    const load = async (url) => {
+        if (!url || !grid) return;
+
+        grid.innerHTML = '<p class="col-span-full py-10 text-center text-sm text-tauf-gray">Chargement des images…</p>';
+
+        try {
+            const response = await fetch(url, {
+                headers: { Accept: 'application/json' },
+                credentials: 'same-origin',
+            });
+
+            if (!response.ok) throw new Error(`Erreur ${response.status}`);
+
+            const data = await response.json();
+            images = Array.isArray(data.images) ? data.images : [];
+            render();
+        } catch (error) {
+            grid.innerHTML = '<p class="col-span-full py-10 text-center text-sm text-red-600">Impossible de charger la médiathèque.</p>';
+        }
+    };
+
+    document.querySelectorAll('[data-media-picker]').forEach((trigger) => {
+        trigger.addEventListener('click', () => open(trigger));
+    });
+
+    modal.querySelector('[data-media-picker-close]')?.addEventListener('click', close);
+    modal.querySelector('[data-media-picker-backdrop]')?.addEventListener('click', close);
+
+    modal.addEventListener('click', (event) => {
+        const choice = event.target.closest('[data-media-choice]');
+        if (!choice || !current) return;
+
+        const hidden = current.target ? document.querySelector(current.target) : null;
+        if (hidden) {
+            hidden.value = choice.dataset.path;
+        }
+
+        const field = hidden?.closest('[data-image-field]');
+        const file = field?.querySelector('[data-image-input]');
+        if (file) {
+            file.value = '';
+        }
+
+        setPreview(choice.dataset.url);
+        close();
+    });
+
+    search?.addEventListener('input', render);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+            close();
+        }
     });
 }
 

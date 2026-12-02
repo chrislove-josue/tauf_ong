@@ -19,10 +19,39 @@ class MediaController extends Controller
             'media' => Media::with('album')
                 ->when($request->filled('album'), fn ($q) => $q->where('album_id', $request->query('album')))
                 ->when($request->filled('type'), fn ($q) => $q->where('type', $request->query('type')))
+                ->when($request->filled('q'), function ($query) use ($request): void {
+                    $term = '%'.$request->query('q').'%';
+                    $query->where(fn ($inner) => $inner->where('title', 'like', $term)->orWhere('file_path', 'like', $term));
+                })
                 ->latest()
                 ->paginate(24),
             'albums' => Album::orderBy('name')->get(),
         ]);
+    }
+
+    /**
+     * Bibliothèque d’images utilisée par le sélecteur de médias des formulaires.
+     */
+    public function library(Request $request)
+    {
+        $images = Media::query()
+            ->where('type', 'image')
+            ->when($request->filled('q'), function ($query) use ($request): void {
+                $term = '%'.$request->query('q').'%';
+                $query->where(fn ($inner) => $inner->where('title', 'like', $term)->orWhere('file_path', 'like', $term));
+            })
+            ->latest()
+            ->limit(120)
+            ->get()
+            ->map(fn (Media $media) => [
+                'id' => $media->id,
+                'title' => $media->title ?: basename($media->file_path),
+                'path' => $media->file_path,
+                'url' => upload_url($media->file_path),
+                'alt' => $media->alt,
+            ]);
+
+        return response()->json(['images' => $images]);
     }
 
     public function create()
