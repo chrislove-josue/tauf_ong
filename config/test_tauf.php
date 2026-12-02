@@ -7,7 +7,6 @@ return [
         'Primaire',
         'Collège',
         'Lycée',
-        'Université',
         'Autre',
     ],
 ];
