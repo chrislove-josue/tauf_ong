@@ -15,7 +15,6 @@ class SitemapController extends Controller
     {
         $urls = collect()
             ->push(['loc' => route('home'), 'priority' => '1.0'])
-            ->push(['loc' => route('about.index'), 'priority' => '0.8'])
             ->push(['loc' => route('programs.index'), 'priority' => '0.8'])
             ->push(['loc' => route('projects.index'), 'priority' => '0.8'])
             ->push(['loc' => route('posts.index'), 'priority' => '0.8'])
@@ -43,9 +42,14 @@ class SitemapController extends Controller
             'loc' => route('events.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.6',
         ]));
 
-        Page::published()->get()->each(fn ($p) => $urls->push([
-            'loc' => route('pages.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.5',
-        ]));
+        Page::published()
+            ->whereNotIn('slug', ['mission-vision-valeurs', 'bibliographie-du-president'])
+            ->get()
+            ->each(fn ($p) => $urls->push([
+                'loc' => route('pages.show', $p),
+                'lastmod' => $p->updated_at->toAtomString(),
+                'priority' => $p->slug === 'a-propos' ? '0.8' : '0.5',
+            ]));
 
         return response()
             ->view('front.sitemap', ['urls' => $urls])

@@ -7,7 +7,7 @@
     <x-front.banner
         title="Bibliographie du président"
         subtitle="Parcours, publications, ouvrages et contributions du président de l’ONG TAUF."
-        :crumbs="['À propos' => route('about.index'), 'Bibliographie du président' => null]" />
+        :crumbs="['À propos' => route('pages.show', ['page' => 'a-propos']), 'Bibliographie du président' => null]" />
 
     {{-- Présentation : photo + parcours --}}
     <section class="container-tauf py-16 sm:py-20">
@@ -25,11 +25,11 @@
                     <p class="font-display text-2xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                     <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-tauf-green">Président de l’ONG TAUF</p>
                     <div class="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
-                        <a href="{{ route('about.index') }}#mot-du-president" class="inline-flex items-center gap-1.5 rounded-full border border-tauf-green/30 bg-tauf-green-light px-4 py-2 text-xs font-semibold text-tauf-green transition hover:bg-tauf-green hover:text-white">
+                        <a href="{{ route('pages.show', ['page' => 'a-propos']) }}#mot-du-president" class="inline-flex items-center gap-1.5 rounded-full border border-tauf-green/30 bg-tauf-green-light px-4 py-2 text-xs font-semibold text-tauf-green transition hover:bg-tauf-green hover:text-white">
                             Mot d’encouragement
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
                         </a>
-                        <a href="{{ route('about.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">
+                        <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-tauf-ink transition hover:border-tauf-green hover:text-tauf-green">
                             À propos
                         </a>
                     </div>
@@ -70,7 +70,7 @@
                 <h2 class="font-display text-3xl font-extrabold">Envie d’en savoir plus ?</h2>
                 <p class="mx-auto mt-4 max-w-2xl text-white/85">Découvrez les programmes et les actions de l’ONG TAUF.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
-                    <a href="{{ route('about.index') }}" class="btn-gold">À propos de l’ONG TAUF</a>
+                    <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="btn-gold">À propos de l’ONG TAUF</a>
                     <a href="{{ route('programs.index') }}" class="btn-outline">Nos programmes</a>
                 </div>
             </div>

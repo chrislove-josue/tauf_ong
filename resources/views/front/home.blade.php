@@ -44,7 +44,7 @@
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a href="{{ route('programs.index') }}" class="btn-gold">Découvrir nos programmes</a>
-                    <a href="{{ route('support') }}" class="btn-outline">Nous soutenir</a>
+                    <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-outline">Nous soutenir</a>
                 </div>
             </div>
         </div>
@@ -77,7 +77,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <a href="{{ route('about.index') }}" class="btn-outline-dark mt-8">En savoir plus sur nous</a>
+                <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="btn-outline-dark mt-8">En savoir plus sur nous</a>
             </div>
             <div class="reveal grid grid-cols-2 gap-4">
                 @php
@@ -312,8 +312,8 @@
                 <h2 class="font-display text-3xl font-extrabold sm:text-4xl">Soutenez nos actions</h2>
                 <p class="mx-auto mt-4 max-w-2xl text-white/85">Votre don, votre bénévolat ou votre partenariat nous permet de faire grandir l'éducation et la francophonie au Bénin.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
-                    <a href="{{ route('support') }}" class="btn-gold">Faire un don</a>
-                    <a href="{{ route('join') }}" class="btn-outline">Devenir bénévole</a>
+                    <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold">Faire un don</a>
+                    <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="btn-outline">Devenir bénévole</a>
                 </div>
             </div>
         </div>

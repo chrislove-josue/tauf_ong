@@ -38,13 +38,13 @@
         <div>
             <h3 class="font-display text-base font-bold text-white">Liens rapides</h3>
             <ul class="mt-5 space-y-2.5 text-sm">
-                <li><a href="{{ route('about.index') }}" class="transition hover:text-tauf-gold">À propos de nous</a></li>
-                <li><a href="{{ route('bibliography') }}" class="transition hover:text-tauf-gold">Mot d’encouragement</a></li>
+                <li><a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="transition hover:text-tauf-gold">À propos de nous</a></li>
+                <li><a href="{{ route('bibliography') }}" class="transition hover:text-tauf-gold">Bibliographie</a></li>
                 <li><a href="{{ route('test.show') }}" class="transition hover:text-tauf-gold">Test TAUF</a></li>
                 <li><a href="{{ route('formations.index') }}" class="transition hover:text-tauf-gold">Formations</a></li>
                 <li><a href="{{ route('posts.index') }}" class="transition hover:text-tauf-gold">Actualités</a></li>
                 <li><a href="{{ route('projects.index') }}" class="transition hover:text-tauf-gold">Réalisations</a></li>
-                <li><a href="{{ route('join') }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
+                <li><a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="transition hover:text-tauf-gold">Nous rejoindre</a></li>
             </ul>
         </div>
 
@@ -101,9 +101,9 @@
             </p>
         </div>
             <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="{{ route('legal') }}" class="transition hover:text-tauf-gold">Mentions légales</a>
-                <a href="{{ route('privacy') }}" class="transition hover:text-tauf-gold">Politique de confidentialité</a>
-                <a href="{{ route('faq') }}" class="transition hover:text-tauf-gold">FAQ</a>
+                <a href="{{ route('pages.show', ['page' => 'mentions-legales']) }}" class="transition hover:text-tauf-gold">Mentions légales</a>
+                <a href="{{ route('pages.show', ['page' => 'politique-de-confidentialite']) }}" class="transition hover:text-tauf-gold">Politique de confidentialité</a>
+                <a href="{{ route('pages.show', ['page' => 'faq']) }}" class="transition hover:text-tauf-gold">FAQ</a>
             </div>
         </div>
     </div>

@@ -45,7 +45,7 @@
         <nav class="hidden items-center gap-px xl:flex">
             <a href="{{ route('home') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('home') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Accueil</a>
 
-            <a href="{{ route('about.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('about.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
+            <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('pages.about') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">À propos</a>
 
             <a href="{{ route('bibliography') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('bibliography') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Bibliographie</a>
 
@@ -56,12 +56,12 @@
             <a href="{{ route('formations.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('formations.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Formations</a>
             <a href="{{ route('posts.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('posts.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Actualités</a>
             <a href="{{ route('projects.index') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('projects.*') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Réalisations</a>
-            <a href="{{ route('join') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('join') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Nous rejoindre</a>
+            <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('pages.join') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Nous rejoindre</a>
             <a href="{{ route('contact') }}" class="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold {{ $is('contact') ? 'text-tauf-green' : 'text-tauf-ink hover:text-tauf-green' }}">Contact</a>
         </nav>
 
         <div class="hidden items-center gap-3 xl:flex">
-            <a href="{{ route('support') }}" class="btn-gold whitespace-nowrap !px-4 !py-2.5 text-xs">
+            <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold whitespace-nowrap !px-4 !py-2.5 text-xs">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
                 Faire un don
             </a>
@@ -77,16 +77,16 @@
         <div class="container-tauf max-h-[80vh] space-y-1 overflow-y-auto py-4">
             <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
             <div class="border-t border-gray-100 pt-1"></div>
-            <a href="{{ route('about.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">À propos</a>
+            <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('pages.about') ? 'text-tauf-green' : '' }}">À propos</a>
             <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Bibliographie</a>
             <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
             <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
             <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>
             <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('posts.*') ? 'text-tauf-green' : '' }}">Actualités</a>
             <a href="{{ route('projects.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('projects.*') ? 'text-tauf-green' : '' }}">Réalisations</a>
-            <a href="{{ route('join') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Nous rejoindre</a>
+            <a href="{{ route('pages.show', ['page' => 'nous-rejoindre']) }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('pages.join') ? 'text-tauf-green' : '' }}">Nous rejoindre</a>
             <a href="{{ route('contact') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Contact</a>
-            <a href="{{ route('support') }}" class="btn-gold mt-2 w-full">Faire un don</a>
+            <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold mt-2 w-full">Faire un don</a>
         </div>
     </div>
     </header>

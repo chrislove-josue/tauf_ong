@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [Front\HomeController::class, 'index'])->name('home');
 
-Route::get('/a-propos', [Front\AboutController::class, 'index'])->name('about.index');
-Route::get('/a-propos/notre-histoire', [Front\AboutController::class, 'history'])->name('about.history');
-Route::get('/a-propos/mission-vision-valeurs', [Front\AboutController::class, 'mission'])->name('about.mission');
-Route::get('/a-propos/organisation', [Front\AboutController::class, 'organisation'])->name('about.organisation');
+Route::redirect('/a-propos', '/pages/a-propos', 301)->name('about.index');
+Route::redirect('/a-propos/notre-histoire', '/pages/notre-histoire', 301)->name('about.history');
+Route::redirect('/a-propos/mission-vision-valeurs', '/pages/a-propos#mission', 301)->name('about.mission');
+Route::redirect('/a-propos/organisation', '/pages/a-propos#organisation', 301)->name('about.organisation');
 
 Route::get('/formations', [Front\FormationController::class, 'index'])->name('formations.index');
 Route::get('/formations/{formation}', [Front\FormationController::class, 'show'])->name('formations.show');
@@ -38,8 +38,8 @@ Route::get('/mediatheque', [Front\MediaController::class, 'index'])->name('media
 Route::get('/mediatheque/albums/{album}', [Front\MediaController::class, 'album'])->name('media.album');
 Route::get('/documents/{media}/telecharger', [Front\ProjectController::class, 'download'])->name('media.download');
 
-Route::get('/nous-soutenir', [Front\SupportController::class, 'index'])->name('support');
-Route::get('/nous-rejoindre', [Front\SupportController::class, 'join'])->name('join');
+Route::redirect('/nous-soutenir', '/pages/nous-soutenir', 301)->name('support');
+Route::redirect('/nous-rejoindre', '/pages/nous-rejoindre', 301)->name('join');
 Route::get('/bibliographie', [Front\PageController::class, 'bibliography'])->name('bibliography');
 Route::redirect('/bibliographie-du-president', '/bibliographie', 301);
 Route::get('/test', [Front\TestController::class, 'show'])->name('test.show');
@@ -49,12 +49,19 @@ Route::get('/contact', [Front\ContactController::class, 'show'])->name('contact'
 Route::post('/contact', [Front\ContactController::class, 'store'])->name('contact.store')->middleware('throttle:10,1');
 Route::post('/newsletter', [Front\NewsletterController::class, 'store'])->name('newsletter.store')->middleware('throttle:10,1');
 
-Route::get('/mentions-legales', [Front\PageController::class, 'legal'])->name('legal');
-Route::get('/politique-de-confidentialite', [Front\PageController::class, 'privacy'])->name('privacy');
-Route::get('/faq', [Front\PageController::class, 'faq'])->name('faq');
+Route::redirect('/mentions-legales', '/pages/mentions-legales', 301)->name('legal');
+Route::redirect('/politique-de-confidentialite', '/pages/politique-de-confidentialite', 301)->name('privacy');
+Route::redirect('/faq', '/pages/faq', 301)->name('faq');
 
 Route::get('/sitemap.xml', [Front\SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [Front\SitemapController::class, 'robots'])->name('robots');
+
+Route::get('/pages/a-propos', [Front\AboutController::class, 'index'])->name('pages.about');
+Route::get('/pages/nous-soutenir', [Front\SupportController::class, 'index'])->name('pages.support');
+Route::get('/pages/nous-rejoindre', [Front\SupportController::class, 'join'])->name('pages.join');
+Route::get('/pages/faq', [Front\PageController::class, 'faq'])->name('pages.faq');
+Route::redirect('/pages/mission-vision-valeurs', '/pages/a-propos#mission', 301)->name('pages.mission');
+Route::redirect('/pages/bibliographie-du-president', '/bibliographie', 301)->name('pages.bibliography-legacy');
 
 Route::get('/pages/{page}', [Front\PageController::class, 'show'])->name('pages.show');
 
