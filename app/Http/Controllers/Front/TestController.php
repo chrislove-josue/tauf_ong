@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Http\Controllers\Concerns\SendsRegistrationConfirmations;
 use App\Http\Controllers\Controller;
 use App\Models\TestRegistration;
 use Illuminate\Http\Request;
@@ -9,6 +10,8 @@ use Illuminate\Validation\Rule;
 
 class TestController extends Controller
 {
+    use SendsRegistrationConfirmations;
+
     public function show(Request $request)
     {
         if ($request->has('new')) {
@@ -47,6 +50,24 @@ class TestController extends Controller
 
         $registration = TestRegistration::create($validated + ['ip_address' => $request->ip()]);
 
+        $emailSent = $this->sendRegistrationConfirmation(
+            $registration->email,
+            $registration->prenoms.' '.$registration->name,
+            'Test TAUF',
+            [
+                'Nom' => $registration->name,
+                'Prénoms' => $registration->prenoms,
+                'Département' => $registration->departement,
+                'Commune' => $registration->commune,
+                'Établissement' => $registration->school,
+                'Classe' => $registration->level,
+                'E-mail' => $registration->email,
+                'Contact du parent' => $registration->phone,
+                'Frais d’inscription' => config('registration.fee_label'),
+                'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
+            ],
+        );
+
         return redirect()->route('test.show')->with('test_registration', [
             'name' => $registration->name,
             'prenoms' => $registration->prenoms,
@@ -57,6 +78,7 @@ class TestController extends Controller
             'phone' => $registration->phone,
             'level' => $registration->level,
             'date' => $registration->created_at->format('d/m/Y à H:i'),
+            'email_sent' => $emailSent,
         ]);
     }
 }
