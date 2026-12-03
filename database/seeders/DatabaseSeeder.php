@@ -334,8 +334,10 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Vice-président TAUF', 'role' => 'Vice-président'],
             ['name' => 'Secrétaire générale TAUF', 'role' => 'Secrétaire générale'],
             ['name' => 'Trésorier TAUF', 'role' => 'Trésorier'],
-            ['name' => 'Conseiller pédagogique TAUF', 'role' => 'Conseiller'],
-            ['name' => 'Conseillère jeunesse TAUF', 'role' => 'Conseillère'],
+            ['name' => 'Directeur Général TAUF', 'role' => 'Directeur Général'],
+            ['name' => 'Directeur Technique à la Formation', 'role' => 'Directeur Technique à la Formation'],
+            ['name' => 'Directeur Technique à la Dictée', 'role' => 'Directeur Technique à la Dictée'],
+            ['name' => 'Directeur Technique à l’environnement', 'role' => 'Directeur Technique à l’environnement'],
         ];
 
         foreach ($council as $index => $member) {
@@ -360,6 +362,25 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($volunteers as $index => $member) {
+            TeamMember::updateOrCreate(
+                ['name' => $member['name']],
+                $member + [
+                    'group' => 'volontaires',
+                    'photo' => null,
+                    'is_active' => true,
+                    'order' => $index,
+                ],
+            );
+        }
+
+        $coordinators = [
+            ['name' => 'Coordinateur départemental Donga', 'role' => 'Coordinateur départemental — Donga'],
+            ['name' => 'Coordinateur départemental Atacora', 'role' => 'Coordinateur départemental — Atacora'],
+            ['name' => 'Coordinateur départemental Borgou', 'role' => 'Coordinateur départemental — Borgou'],
+            ['name' => 'Coordinateur départemental Alibori', 'role' => 'Coordinateur départemental — Alibori'],
+        ];
+
+        foreach ($coordinators as $index => $member) {
             TeamMember::updateOrCreate(
                 ['name' => $member['name']],
                 $member + [
