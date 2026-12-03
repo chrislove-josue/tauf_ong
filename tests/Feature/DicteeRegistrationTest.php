@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\RegistrationConfirmation;
 use App\Models\DicteeRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class DicteeRegistrationTest extends TestCase
@@ -32,6 +34,8 @@ class DicteeRegistrationTest extends TestCase
 
     public function test_dictee_registration_is_saved_and_confirmed(): void
     {
+        Mail::fake();
+
         $this->post(route('dictee.registration.store'), [
             'name' => 'Kofi Doe',
             'prenoms' => 'Kofi Ami',
@@ -42,6 +46,9 @@ class DicteeRegistrationTest extends TestCase
             'phone' => '97876543',
             'level' => 'CM2',
         ])->assertRedirect(route('dictee'));
+
+        Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('parent@example.com')
+            && str_contains($mail->envelope()->subject, 'Dictée P.G.L.'));
 
         $this->assertDatabaseHas('dictee_registrations', [
             'name' => 'Kofi Doe',
@@ -58,6 +65,7 @@ class DicteeRegistrationTest extends TestCase
         $this->get(route('dictee'))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Un e-mail de confirmation a été envoyé à parent@example.com')
             ->assertSee('Kofi Ami')
             ->assertSee('Contact du parent')
             ->assertSee('1 300 F');

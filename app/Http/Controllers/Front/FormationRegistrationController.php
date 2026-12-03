@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Http\Controllers\Concerns\SendsRegistrationConfirmations;
 use App\Http\Controllers\Controller;
 use App\Models\Formation;
 use App\Models\FormationRegistration;
@@ -9,6 +10,8 @@ use Illuminate\Http\Request;
 
 class FormationRegistrationController extends Controller
 {
+    use SendsRegistrationConfirmations;
+
     public function store(Request $request, Formation $formation)
     {
         abort_unless($formation->status === 'publie', 404);
@@ -31,6 +34,20 @@ class FormationRegistrationController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
+        $emailSent = $this->sendRegistrationConfirmation(
+            $registration->email,
+            $registration->prenoms.' '.$registration->name,
+            'Formation : '.$formation->title,
+            [
+                'Nom' => $registration->name,
+                'Prénoms' => $registration->prenoms,
+                'E-mail' => $registration->email,
+                'Contact' => $registration->phone,
+                'Formation' => $formation->title,
+                'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
+            ],
+        );
+
         return redirect()->route('formations.show', $formation)->with('formation_registration', [
             'name' => $registration->name,
             'prenoms' => $registration->prenoms,
@@ -38,6 +55,7 @@ class FormationRegistrationController extends Controller
             'phone' => $registration->phone,
             'formation' => $formation->title,
             'date' => $registration->created_at->format('d/m/Y à H:i'),
+            'email_sent' => $emailSent,
         ]);
     }
 }

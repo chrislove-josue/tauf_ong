@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\RegistrationConfirmation;
 use App\Models\Program;
 use App\Models\TestRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 class TestRegistrationAndBibliographyTest extends TestCase
@@ -46,6 +49,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
 
     public function test_registration_is_saved_and_confirmed(): void
     {
+        Mail::fake();
+
         $this->post(route('test.store'), [
             'name' => 'Jean Test',
             'prenoms' => 'Jean Claude',
@@ -56,6 +61,9 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'phone' => '0123456789',
             'level' => '3e',
         ])->assertRedirect(route('test.show'));
+
+        Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('jean@example.com')
+            && str_contains($mail->envelope()->subject, 'Test TAUF'));
 
         $this->assertDatabaseHas('test_registrations', [
             'name' => 'Jean Test',
@@ -72,9 +80,32 @@ class TestRegistrationAndBibliographyTest extends TestCase
         $this->get(route('test.show'))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Un e-mail de confirmation a été envoyé à jean@example.com')
             ->assertSee('Jean Claude')
             ->assertSee('Donga')
             ->assertSee('Contact du parent');
+    }
+
+    public function test_registration_is_saved_when_confirmation_email_fails(): void
+    {
+        Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('SMTP indisponible'));
+
+        $this->post(route('test.store'), [
+            'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
+            'email' => 'jean@example.com',
+            'phone' => '0123456789',
+            'level' => '3e',
+        ])->assertRedirect(route('test.show'));
+
+        $this->assertDatabaseHas('test_registrations', ['email' => 'jean@example.com']);
+
+        $this->get(route('test.show'))
+            ->assertOk()
+            ->assertSee('L’e-mail de confirmation n’a pas pu être envoyé');
     }
 
     public function test_registration_requires_name_email_and_valid_level(): void

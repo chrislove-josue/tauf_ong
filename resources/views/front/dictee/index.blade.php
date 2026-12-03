@@ -80,6 +80,12 @@
                             L’équipe de l’ONG TAUF vous contactera au {{ $registration['email'] }} pour la suite du processus.
                         </p>
 
+                        @if ($registration['email_sent'] ?? true)
+                            <p class="mt-2 text-sm font-semibold text-tauf-green">Un e-mail de confirmation a été envoyé à {{ $registration['email'] }}.</p>
+                        @else
+                            <p class="mt-2 text-sm text-tauf-red">L’e-mail de confirmation n’a pas pu être envoyé. Votre inscription est bien enregistrée ; l’équipe TAUF vous contactera.</p>
+                        @endif
+
                         <dl class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Nom</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['name'] }}</dd></div>
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Prénoms</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['prenoms'] }}</dd></div>

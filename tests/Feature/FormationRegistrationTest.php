@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Mail\RegistrationConfirmation;
 use App\Models\Formation;
 use App\Models\FormationRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class FormationRegistrationTest extends TestCase
@@ -34,6 +36,8 @@ class FormationRegistrationTest extends TestCase
 
     public function test_formation_registration_is_saved_and_confirmed(): void
     {
+        Mail::fake();
+
         $formation = Formation::published()->firstOrFail();
 
         $this->post(route('formations.registration.store', $formation), [
@@ -42,6 +46,9 @@ class FormationRegistrationTest extends TestCase
             'email' => 'aminata@example.com',
             'phone' => '97112233',
         ])->assertRedirect(route('formations.show', $formation));
+
+        Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('aminata@example.com')
+            && str_contains($mail->envelope()->subject, 'Formation : '.$formation->title));
 
         $this->assertDatabaseHas('formation_registrations', [
             'formation_id' => $formation->id,

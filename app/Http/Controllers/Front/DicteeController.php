@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Http\Controllers\Concerns\SendsRegistrationConfirmations;
 use App\Http\Controllers\Controller;
 use App\Models\DicteeRegistration;
 use Illuminate\Http\Request;
@@ -9,6 +10,8 @@ use Illuminate\Validation\Rule;
 
 class DicteeController extends Controller
 {
+    use SendsRegistrationConfirmations;
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -36,6 +39,24 @@ class DicteeController extends Controller
 
         $registration = DicteeRegistration::create($validated + ['ip_address' => $request->ip()]);
 
+        $emailSent = $this->sendRegistrationConfirmation(
+            $registration->email,
+            $registration->prenoms.' '.$registration->name,
+            'Dictée P.G.L.',
+            [
+                'Nom' => $registration->name,
+                'Prénoms' => $registration->prenoms,
+                'Département' => $registration->departement,
+                'Commune' => $registration->commune,
+                'Établissement' => $registration->school,
+                'Classe' => $registration->level,
+                'E-mail' => $registration->email,
+                'Contact du parent' => $registration->phone,
+                'Frais d’inscription' => config('registration.fee_label'),
+                'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
+            ],
+        );
+
         return redirect()->route('dictee')->with('dictee_registration', [
             'name' => $registration->name,
             'prenoms' => $registration->prenoms,
@@ -46,6 +67,7 @@ class DicteeController extends Controller
             'phone' => $registration->phone,
             'level' => $registration->level,
             'date' => $registration->created_at->format('d/m/Y à H:i'),
+            'email_sent' => $emailSent,
         ]);
     }
 }
