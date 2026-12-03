@@ -344,6 +344,7 @@ class DatabaseSeeder extends Seeder
             ->whereIn('name', [
                 'Conseiller pédagogique TAUF',
                 'Conseillère jeunesse TAUF',
+                'Directeur Général',
                 'Directeur Technique à la Formation',
                 'Directeur Technique à la Dictée',
                 'Directeur Technique à l’environnement',

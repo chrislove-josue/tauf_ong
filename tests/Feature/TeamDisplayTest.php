@@ -41,6 +41,7 @@ class TeamDisplayTest extends TestCase
 
         $this->assertDatabaseMissing('team_members', ['name' => 'Conseiller pédagogique TAUF'])
             ->assertDatabaseMissing('team_members', ['name' => 'Conseillère jeunesse TAUF'])
+            ->assertDatabaseMissing('team_members', ['name' => 'Directeur Général', 'group' => 'conseil'])
             ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à la Formation'])
             ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à la Dictée'])
             ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à l’environnement']);
@@ -128,5 +129,40 @@ class TeamDisplayTest extends TestCase
             ->assertOk()
             ->assertSee('Bénévole TAUF')
             ->assertDontSee('Dr. Kofi Mensah');
+    }
+
+    public function test_admin_can_edit_and_update_a_team_member(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+        $member = TeamMember::where('name', 'Prénom Nom')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get(route('admin.team.edit', $member))
+            ->assertOk()
+            ->assertSee('Modifier le membre')
+            ->assertSee('value="Prénom Nom"', false)
+            ->assertSee('action="'.route('admin.team.update', $member).'"', false);
+
+        $this->put(route('admin.team.update', $member), [
+            'name' => 'Nouveau membre TAUF',
+            'role' => 'Directeur Général',
+            'group' => 'conseil',
+            'bio' => 'Biographie mise à jour.',
+            'email' => 'directeur@ongtauf.org',
+            'phone' => '+229 01 00 00 00',
+            'order' => 4,
+            'photo' => 'images/placeholder.svg',
+            'is_active' => 1,
+        ])
+            ->assertRedirect(route('admin.team.index'));
+
+        $this->assertDatabaseHas('team_members', [
+            'id' => $member->id,
+            'name' => 'Nouveau membre TAUF',
+            'role' => 'Directeur Général',
+            'group' => 'conseil',
+            'bio' => 'Biographie mise à jour.',
+            'is_active' => true,
+        ]);
     }
 }

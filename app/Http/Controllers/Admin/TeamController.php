@@ -57,28 +57,28 @@ class TeamController extends Controller
         return redirect()->route('admin.team.index')->with('success', 'Membre ajouté.');
     }
 
-    public function edit(TeamMember $member)
+    public function edit(TeamMember $team)
     {
-        return view('admin.team.form', ['member' => $member]);
+        return view('admin.team.form', ['member' => $team]);
     }
 
-    public function update(Request $request, TeamMember $member)
+    public function update(Request $request, TeamMember $team)
     {
         $data = $this->validated($request);
 
         if ($request->hasFile('photo') || $request->has('photo')) {
-            $data['photo'] = $this->resolveUpload($request, 'photo', 'team', $member->photo);
+            $data['photo'] = $this->resolveUpload($request, 'photo', 'team', $team->photo);
         }
 
-        $member->update($data);
+        $team->update($data);
 
         return redirect()->route('admin.team.index')->with('success', 'Membre mis à jour.');
     }
 
-    public function destroy(TeamMember $member)
+    public function destroy(TeamMember $team)
     {
-        $this->deleteFile($member->photo);
-        $member->delete();
+        $this->deleteFile($team->photo);
+        $team->delete();
 
         return back()->with('success', 'Membre supprimé.');
     }
