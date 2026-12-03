@@ -8,6 +8,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class DicteeRegistrationTest extends TestCase
@@ -94,15 +95,20 @@ class DicteeRegistrationTest extends TestCase
             'level' => 'CM2',
         ]);
 
+        $this->assertFalse(Route::has('admin.dictee-registrations.destroy'));
+        $this->assertFalse(Route::has('admin.dictee-registrations.edit'));
+
         $this->actingAs($admin)
             ->get(route('admin.dictee-registrations.index'))
             ->assertOk()
             ->assertSee('Kofi Ami')
-            ->assertSee('Inscriptions à la Dictée P.G.L.');
+            ->assertSee('Inscriptions à la Dictée P.G.L.')
+            ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.dictee-registrations.show', $registration))
             ->assertOk()
             ->assertSee('Contact du parent')
-            ->assertSee('CM2');
+            ->assertSee('CM2')
+            ->assertDontSee('Supprimer cette inscription');
     }
 }

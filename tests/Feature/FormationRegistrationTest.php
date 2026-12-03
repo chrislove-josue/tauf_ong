@@ -9,6 +9,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class FormationRegistrationTest extends TestCase
@@ -88,15 +89,20 @@ class FormationRegistrationTest extends TestCase
             'phone' => '97112233',
         ]);
 
+        $this->assertFalse(Route::has('admin.formation-registrations.destroy'));
+        $this->assertFalse(Route::has('admin.formation-registrations.edit'));
+
         $this->actingAs($admin)
             ->get(route('admin.formation-registrations.index'))
             ->assertOk()
             ->assertSee('Aminata Alice')
-            ->assertSee('Inscriptions aux formations');
+            ->assertSee('Inscriptions aux formations')
+            ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.formation-registrations.show', $registration))
             ->assertOk()
             ->assertSee('Contact')
-            ->assertSee($formation->title);
+            ->assertSee($formation->title)
+            ->assertDontSee('Supprimer cette inscription');
     }
 }

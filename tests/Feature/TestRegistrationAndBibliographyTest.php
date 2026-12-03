@@ -145,7 +145,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertOk()
             ->assertSee('Jean Claude')
             ->assertSee('Donga')
-            ->assertSee('Contact du parent');
+            ->assertSee('Contact du parent')
+            ->assertDontSee('Supprimer cette inscription');
     }
 
     public function test_dictee_program_uses_dedicated_page(): void
