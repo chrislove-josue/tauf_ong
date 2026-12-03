@@ -22,10 +22,6 @@
                 <span class="hidden text-xs text-tauf-gray sm:block">{{ $registration->created_at->format('d/m/Y H:i') }}</span>
                 <div class="flex shrink-0 items-center gap-2">
                     <a href="{{ route('admin.formation-registrations.show', $registration) }}" class="rounded-lg bg-tauf-green-light px-3 py-1.5 text-xs font-semibold text-tauf-green">Voir</a>
-                    <form action="{{ route('admin.formation-registrations.destroy', $registration) }}" method="POST" data-confirm="Supprimer cette inscription ?">
-                        @csrf @method('DELETE')
-                        <button class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600">Suppr.</button>
-                    </form>
                 </div>
             </div>
         @empty
