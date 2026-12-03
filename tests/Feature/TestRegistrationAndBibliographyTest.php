@@ -48,26 +48,33 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->post(route('test.store'), [
             'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
             'email' => 'jean@example.com',
             'phone' => '0123456789',
-            'school' => 'École Claire',
-            'level' => 'Lycée',
+            'level' => '3e',
         ])->assertRedirect(route('test.show'));
 
         $this->assertDatabaseHas('test_registrations', [
             'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
             'email' => 'jean@example.com',
             'phone' => '0123456789',
-            'school' => 'École Claire',
-            'level' => 'Lycée',
+            'level' => '3e',
             'status' => 'inscrit',
         ]);
 
         $this->get(route('test.show'))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
-            ->assertSee('Jean Test')
-            ->assertSee('Lycée');
+            ->assertSee('Jean Claude')
+            ->assertSee('Donga')
+            ->assertSee('Contact du parent');
     }
 
     public function test_registration_requires_name_email_and_valid_level(): void

@@ -42,12 +42,18 @@ class TeamDisplayTest extends TestCase
         $this->get(route('pages.about'))
             ->assertOk()
             ->assertSee('Nos bénévoles')
+            ->assertSee('Coordinateurs départementaux')
+            ->assertSee('Coordinateur départemental Donga')
+            ->assertSee('Coordinateur départemental Atacora')
+            ->assertSee('Coordinateur départemental Borgou')
+            ->assertSee('Coordinateur départemental Alibori')
             ->assertSee('Bénévole animation')
             ->assertSee('Bénévole lecture')
             ->assertSee('Bénévole événements')
             ->assertSee('Bénévole communication')
             ->assertSee('Bénévole accueil')
             ->assertSee('Bénévole suivi pédagogique')
+            ->assertDontSee('Photo de Bénévole animation')
             ->assertDontSee('Prénom Nom');
     }
 
