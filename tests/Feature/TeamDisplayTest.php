@@ -28,8 +28,12 @@ class TeamDisplayTest extends TestCase
             ->assertSee('Vice-président TAUF')
             ->assertSee('Secrétaire générale TAUF')
             ->assertSee('Trésorier TAUF')
-            ->assertSee('Conseiller pédagogique TAUF')
-            ->assertSee('Conseillère jeunesse TAUF')
+            ->assertSee('Directeur Général TAUF')
+            ->assertSee('Directeur Technique à la Formation')
+            ->assertSee('Directeur Technique à la Dictée')
+            ->assertSee('Directeur Technique à l’environnement')
+            ->assertDontSee('Conseiller pédagogique TAUF')
+            ->assertDontSee('Conseillère jeunesse TAUF')
             ->assertDontSee('Prénom Nom');
     }
 

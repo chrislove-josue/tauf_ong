@@ -134,7 +134,7 @@
         <div class="container-tauf">
             <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Organisation & gouvernance</span>
             <h2 class="section-title">Les femmes et les hommes de l’ONG TAUF</h2>
-            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Le conseil d’administration, les bénévoles et l’équipe qui font vivre nos actions au quotidien.</p>
+            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Le conseil d’administration, les coordinateurs départementaux, les bénévoles et l’équipe qui font vivre nos actions au quotidien.</p>
 
             <div class="mt-10 space-y-14">
                 <div id="conseil-administration" class="scroll-mt-32">
@@ -154,8 +154,8 @@
                             </div>
                             @if ($council->count() > 1)
                                 <div class="h-10 w-px bg-tauf-gold" aria-hidden="true"></div>
-                                <div class="w-full max-w-4xl rounded-t-2xl border border-b-0 border-tauf-gold/50 px-4 pt-8 sm:px-8">
-                                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                <div class="w-full max-w-5xl rounded-t-2xl border border-b-0 border-tauf-gold/50 px-4 pt-8 sm:px-8">
+                                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                                         @foreach ($council->slice(1) as $member)
                                             <div class="relative">
                                                 <span class="absolute -top-8 left-1/2 h-8 w-px bg-tauf-gold/50" aria-hidden="true"></span>
@@ -171,6 +171,27 @@
                     @endif
                 </div>
 
+                <div id="coordinateurs" class="scroll-mt-32">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Engagement</span>
+                            <h3 class="mt-2 font-display text-2xl font-bold text-tauf-ink">Coordinateurs départementaux</h3>
+                            <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Nos référents bénévoles dans le Donga, l’Atacora, le Borgou et l’Alibori.</p>
+                        </div>
+                        <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $coordinators->count() }} coordinateur(s)</span>
+                    </div>
+
+                    @if ($coordinators->isNotEmpty())
+                        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            @foreach ($coordinators as $member)
+                                <x-front.person-card :member="$member" />
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">Les coordinateurs départementaux seront prochainement publiés.</p>
+                    @endif
+                </div>
+
                 <div id="benevoles" class="scroll-mt-32">
                     <div class="flex flex-wrap items-end justify-between gap-3">
                         <div>
@@ -178,17 +199,41 @@
                             <h3 class="mt-2 font-display text-2xl font-bold text-tauf-ink">Nos bénévoles</h3>
                             <p class="mt-2 max-w-2xl text-sm text-tauf-gray">Ils donnent de leur temps pour accompagner les élèves, les écoles et nos événements.</p>
                         </div>
-                        <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $volunteers->count() }} bénévole(s)</span>
+                        <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $volunteers->count() + $coordinators->count() }} bénévole(s)</span>
                     </div>
 
-                    @if ($volunteers->isNotEmpty())
+                    @php
+                        $volunteersWithPhoto = $volunteers->filter(fn ($member) => filled($member->photo))->values();
+                        $volunteersWithoutPhoto = $volunteers->reject(fn ($member) => filled($member->photo))->values();
+                    @endphp
+
+                    @if ($volunteersWithPhoto->isNotEmpty())
                         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                            @foreach ($volunteers as $member)
+                            @foreach ($volunteersWithPhoto as $member)
                                 <x-front.person-card :member="$member" />
                             @endforeach
                         </div>
-                    @else
-                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">Les portraits de nos bénévoles seront prochainement ajoutés.</p>
+                    @endif
+
+                    @if ($volunteersWithoutPhoto->isNotEmpty())
+                        <p class="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Nos bénévoles</p>
+                        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($volunteersWithoutPhoto as $member)
+                                <li class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-4 py-3">
+                                    <span class="min-w-0">
+                                        <span class="block truncate text-sm font-semibold text-tauf-ink">{{ $member->name }}</span>
+                                        @if ($member->role)
+                                            <span class="block truncate text-xs text-tauf-green">{{ $member->role }}</span>
+                                        @endif
+                                    </span>
+                                    <span class="h-2 w-2 shrink-0 rounded-full bg-tauf-gold" aria-hidden="true"></span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+
+                    @if ($volunteers->isEmpty() && $coordinators->isEmpty())
+                        <p class="mt-6 rounded-2xl bg-white p-8 text-center text-tauf-gray">La liste de nos bénévoles sera prochainement publiée.</p>
                     @endif
                 </div>
 
