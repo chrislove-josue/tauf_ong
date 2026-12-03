@@ -202,11 +202,6 @@
                         <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $volunteers->count() + $coordinators->count() }} bénévole(s)</span>
                     </div>
 
-                    @php
-                        $volunteersWithPhoto = $volunteers->filter(fn ($member) => filled($member->photo))->values();
-                        $volunteersWithoutPhoto = $volunteers->reject(fn ($member) => filled($member->photo))->values();
-                    @endphp
-
                     @if ($volunteersWithPhoto->isNotEmpty())
                         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                             @foreach ($volunteersWithPhoto as $member)

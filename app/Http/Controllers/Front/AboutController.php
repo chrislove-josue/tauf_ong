@@ -25,6 +25,8 @@ class AboutController extends Controller
             'council' => $members->where('group', 'conseil')->values(),
             'coordinators' => $volunteers->filter($isCoordinator)->values(),
             'volunteers' => $volunteers->reject($isCoordinator)->values(),
+            'volunteersWithPhoto' => $volunteers->reject($isCoordinator)->filter(fn (TeamMember $member) => filled($member->photo))->values(),
+            'volunteersWithoutPhoto' => $volunteers->reject($isCoordinator)->reject(fn (TeamMember $member) => filled($member->photo))->values(),
             'others' => $members->whereNotIn('group', ['conseil', 'volontaires'])->values(),
             'members' => $members->groupBy('group'),
         ]);
