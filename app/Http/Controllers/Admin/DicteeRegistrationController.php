@@ -18,11 +18,4 @@ class DicteeRegistrationController extends Controller
     {
         return view('admin.dictee-registrations.show', ['registration' => $dicteeRegistration]);
     }
-
-    public function destroy(DicteeRegistration $dicteeRegistration)
-    {
-        $dicteeRegistration->delete();
-
-        return redirect()->route('admin.dictee-registrations.index')->with('success', 'Inscription supprimée.');
-    }
 }

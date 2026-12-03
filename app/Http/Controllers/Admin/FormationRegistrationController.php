@@ -18,11 +18,4 @@ class FormationRegistrationController extends Controller
     {
         return view('admin.formation-registrations.show', ['registration' => $formationRegistration]);
     }
-
-    public function destroy(FormationRegistration $formationRegistration)
-    {
-        $formationRegistration->delete();
-
-        return redirect()->route('admin.formation-registrations.index')->with('success', 'Inscription supprimée.');
-    }
 }
