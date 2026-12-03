@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Media;
+use App\Models\Post;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -100,7 +101,7 @@ class MediaLibraryTest extends TestCase
             ])
             ->assertRedirect(route('admin.posts.index'));
 
-        $post = \App\Models\Post::where('title', 'Article avec image téléversée')->firstOrFail();
+        $post = Post::where('title', 'Article avec image téléversée')->firstOrFail();
 
         $this->assertNotNull($post->cover);
         $this->assertStringStartsWith('posts/', $post->cover);

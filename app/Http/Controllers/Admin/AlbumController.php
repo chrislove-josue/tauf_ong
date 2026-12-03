@@ -20,7 +20,7 @@ class AlbumController extends Controller
 
     public function create()
     {
-        return view('admin.albums.form', ['album' => new Album()]);
+        return view('admin.albums.form', ['album' => new Album]);
     }
 
     public function store(Request $request)

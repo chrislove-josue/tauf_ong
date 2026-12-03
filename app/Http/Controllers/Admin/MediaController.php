@@ -57,7 +57,7 @@ class MediaController extends Controller
     public function create()
     {
         return view('admin.media.form', [
-            'medium' => new Media(),
+            'medium' => new Media,
             'albums' => Album::orderBy('name')->get(),
         ]);
     }

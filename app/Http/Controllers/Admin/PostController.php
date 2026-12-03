@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,7 +29,7 @@ class PostController extends Controller
     {
         return view('admin.posts.form', [
             'post' => new Post(['status' => 'brouillon']),
-            'categories' => \App\Models\Category::orderBy('name')->get(),
+            'categories' => Category::orderBy('name')->get(),
         ]);
     }
 
@@ -47,7 +48,7 @@ class PostController extends Controller
     {
         return view('admin.posts.form', [
             'post' => $post,
-            'categories' => \App\Models\Category::orderBy('name')->get(),
+            'categories' => Category::orderBy('name')->get(),
         ]);
     }
 
