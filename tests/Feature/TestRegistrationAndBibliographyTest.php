@@ -81,7 +81,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->post(route('test.store'), [
             'level' => 'Inconnu',
-        ])->assertSessionHasErrors(['name', 'email', 'level']);
+        ])->assertSessionHasErrors(['name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level']);
     }
 
     public function test_admin_can_see_registrations(): void
@@ -90,10 +90,13 @@ class TestRegistrationAndBibliographyTest extends TestCase
 
         $registration = TestRegistration::create([
             'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
             'email' => 'jean@example.com',
             'phone' => '0123456789',
-            'school' => 'École Claire',
-            'level' => 'Lycée',
+            'level' => '3e',
         ]);
 
         $this->actingAs($admin)
