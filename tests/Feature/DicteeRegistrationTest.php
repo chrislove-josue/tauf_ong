@@ -103,12 +103,39 @@ class DicteeRegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('Kofi Ami')
             ->assertSee('Inscriptions à la Dictée P.G.L.')
+            ->assertSee('Exporter en PDF')
             ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.dictee-registrations.show', $registration))
             ->assertOk()
             ->assertSee('Contact du parent')
             ->assertSee('CM2')
-            ->assertDontSee('Supprimer cette inscription');
+            ->assertDontSee('Supprimer cette inscription')
+            ->assertDontSee('Statut')
+            ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_export_dictee_registrations_to_pdf(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        DicteeRegistration::create([
+            'name' => 'Kofi Doe',
+            'prenoms' => 'Kofi Ami',
+            'departement' => 'Atacora',
+            'commune' => 'Natitingou',
+            'school' => 'École Sainte-Anne',
+            'email' => 'parent@example.com',
+            'phone' => '97876543',
+            'level' => 'CM2',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.dictee-registrations.export'));
+
+        $response->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf');
+
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+        $this->assertStringContainsString('inscriptions-dictee-pgl-', $response->headers->get('Content-Disposition'));
     }
 }

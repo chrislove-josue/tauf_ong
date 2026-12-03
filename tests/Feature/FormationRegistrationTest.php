@@ -97,12 +97,37 @@ class FormationRegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('Aminata Alice')
             ->assertSee('Inscriptions aux formations')
+            ->assertSee('Exporter en PDF')
             ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.formation-registrations.show', $registration))
             ->assertOk()
             ->assertSee('Contact')
             ->assertSee($formation->title)
-            ->assertDontSee('Supprimer cette inscription');
+            ->assertDontSee('Supprimer cette inscription')
+            ->assertDontSee('Statut')
+            ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_export_formation_registrations_to_pdf(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+        $formation = Formation::published()->firstOrFail();
+
+        FormationRegistration::create([
+            'formation_id' => $formation->id,
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.formation-registrations.export'));
+
+        $response->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf');
+
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+        $this->assertStringContainsString('inscriptions-formations-', $response->headers->get('Content-Disposition'));
     }
 }

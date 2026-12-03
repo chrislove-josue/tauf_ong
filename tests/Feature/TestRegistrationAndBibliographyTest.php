@@ -139,6 +139,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertOk()
             ->assertSee('Jean Test')
             ->assertSee('Inscriptions au Test TAUF')
+            ->assertSee('Exporter en PDF')
             ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.test-registrations.show', $registration))
@@ -146,7 +147,36 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Jean Claude')
             ->assertSee('Donga')
             ->assertSee('Contact du parent')
-            ->assertDontSee('Supprimer cette inscription');
+            ->assertDontSee('Supprimer cette inscription')
+            ->assertDontSee('Statut')
+            ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_export_test_registrations_to_pdf(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        TestRegistration::create([
+            'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
+            'email' => 'jean@example.com',
+            'phone' => '0123456789',
+            'level' => '3e',
+        ]);
+
+        $this->get(route('admin.test-registrations.export'))
+            ->assertRedirect(route('admin.login'));
+
+        $response = $this->actingAs($admin)->get(route('admin.test-registrations.export'));
+
+        $response->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf');
+
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+        $this->assertStringContainsString('inscriptions-test-tauf-', $response->headers->get('Content-Disposition'));
     }
 
     public function test_dictee_program_uses_dedicated_page(): void

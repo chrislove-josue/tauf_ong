@@ -5,6 +5,9 @@
 @section('subheading', 'Consultez les personnes inscrites au Test TAUF')
 
 @section('content')
+    <div class="mb-4 flex justify-end">
+        <a href="{{ route('admin.test-registrations.export') }}" class="btn-outline-dark !py-2.5 text-xs">Exporter en PDF</a>
+    </div>
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         @forelse ($registrations as $registration)
             <div class="flex flex-wrap items-center gap-4 border-b border-gray-100 p-4 last:border-0">
