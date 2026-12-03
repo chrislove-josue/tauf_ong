@@ -9,6 +9,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Route;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -130,11 +131,15 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'level' => '3e',
         ]);
 
+        $this->assertFalse(Route::has('admin.test-registrations.destroy'));
+        $this->assertFalse(Route::has('admin.test-registrations.edit'));
+
         $this->actingAs($admin)
             ->get(route('admin.test-registrations.index'))
             ->assertOk()
             ->assertSee('Jean Test')
-            ->assertSee('Inscriptions au Test TAUF');
+            ->assertSee('Inscriptions au Test TAUF')
+            ->assertDontSee('Supprimer cette inscription');
 
         $this->get(route('admin.test-registrations.show', $registration))
             ->assertOk()

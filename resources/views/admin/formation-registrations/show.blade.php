@@ -26,10 +26,5 @@
                 @if ($registration->ip_address)<div><dt class="text-tauf-gray">Adresse IP</dt><dd class="text-tauf-ink">{{ $registration->ip_address }}</dd></div>@endif
             </dl>
         </div>
-
-        <form action="{{ route('admin.formation-registrations.destroy', $registration) }}" method="POST" data-confirm="Supprimer cette inscription ?" class="mt-4">
-            @csrf @method('DELETE')
-            <button class="rounded-lg bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-600">Supprimer cette inscription</button>
-        </form>
     </div>
 @endsection
