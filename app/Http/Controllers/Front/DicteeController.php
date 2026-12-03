@@ -9,17 +9,6 @@ use Illuminate\Validation\Rule;
 
 class DicteeController extends Controller
 {
-    public function show(Request $request)
-    {
-        if ($request->has('new')) {
-            $request->session()->forget('dictee_registration');
-        }
-
-        return view('front.dictee.registration', [
-            'registration' => session('dictee_registration'),
-        ]);
-    }
-
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -47,7 +36,7 @@ class DicteeController extends Controller
 
         $registration = DicteeRegistration::create($validated + ['ip_address' => $request->ip()]);
 
-        return redirect()->route('dictee.registration.show')->with('dictee_registration', [
+        return redirect()->route('dictee')->with('dictee_registration', [
             'name' => $registration->name,
             'prenoms' => $registration->prenoms,
             'departement' => $registration->departement,
