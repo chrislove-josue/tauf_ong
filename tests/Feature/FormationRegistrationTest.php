@@ -62,6 +62,7 @@ class FormationRegistrationTest extends TestCase
         $this->get(route('formations.show', $formation))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Un e-mail de confirmation a été envoyé à aminata@example.com')
             ->assertSee('Aminata Alice')
             ->assertSee($formation->title);
     }
