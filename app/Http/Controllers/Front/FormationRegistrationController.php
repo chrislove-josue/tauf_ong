@@ -9,20 +9,6 @@ use Illuminate\Http\Request;
 
 class FormationRegistrationController extends Controller
 {
-    public function show(Request $request, Formation $formation)
-    {
-        abort_unless($formation->status === 'publie', 404);
-
-        if ($request->has('new')) {
-            $request->session()->forget('formation_registration');
-        }
-
-        return view('front.formations.registration', [
-            'formation' => $formation,
-            'registration' => session('formation_registration'),
-        ]);
-    }
-
     public function store(Request $request, Formation $formation)
     {
         abort_unless($formation->status === 'publie', 404);
@@ -45,7 +31,7 @@ class FormationRegistrationController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return redirect()->route('formations.registration.show', $formation)->with('formation_registration', [
+        return redirect()->route('formations.show', $formation)->with('formation_registration', [
             'name' => $registration->name,
             'prenoms' => $registration->prenoms,
             'email' => $registration->email,
