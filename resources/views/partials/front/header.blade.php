@@ -8,7 +8,7 @@
             <div class="flex items-center gap-5">
                 <span class="hidden items-center gap-1.5 sm:inline-flex">
                     <svg class="h-3.5 w-3.5 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    {{ tauf_setting('contact_address', 'Cotonou, Bénin') }}
+                    {{ tauf_setting('contact_address', 'Parakou, Bénin') }}
                 </span>
                 <span class="inline-flex items-center gap-1.5">
                     <svg class="h-3.5 w-3.5 text-tauf-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
@@ -37,8 +37,8 @@
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3">
             <img src="{{ asset('logo.jpg') }}" alt="{{ $siteName ?? 'ONG TAUF' }}" class="h-14 w-14 rounded-full object-cover ring-2 ring-tauf-gold">
             <span class="hidden leading-tight sm:block">
-                <span class="block font-display text-lg font-extrabold text-tauf-green">{{ $siteName ?? 'ONG TAUF' }}</span>
-                <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-gold-dark">Dictée PGL Bénin</span>
+                <span class="block font-display text-lg font-extrabold text-tauf-blue">{{ $siteName ?? 'ONG TAUF' }}</span>
+                <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-green">Tout arbre une forêt</span>
             </span>
         </a>
 
