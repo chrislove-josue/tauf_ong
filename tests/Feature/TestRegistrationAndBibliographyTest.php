@@ -107,8 +107,9 @@ class TestRegistrationAndBibliographyTest extends TestCase
 
         $this->get(route('admin.test-registrations.show', $registration))
             ->assertOk()
-            ->assertSee('Jean Test')
-            ->assertSee('Lycée');
+            ->assertSee('Jean Claude')
+            ->assertSee('Donga')
+            ->assertSee('Contact du parent');
     }
 
     public function test_dictee_program_uses_dedicated_page(): void
