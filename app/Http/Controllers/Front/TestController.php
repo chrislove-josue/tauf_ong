@@ -24,24 +24,37 @@ class TestController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
+            'prenoms' => ['required', 'string', 'max:150'],
+            'departement' => ['required', 'string', Rule::in(config('registration.departments'))],
+            'commune' => ['required', 'string', 'max:150'],
+            'school' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'school' => ['nullable', 'string', 'max:150'],
-            'level' => ['nullable', 'string', 'max:50', Rule::in(config('test_tauf.levels'))],
+            'phone' => ['required', 'string', 'max:30'],
+            'level' => ['required', 'string', 'max:50', Rule::in(config('test_tauf.levels'))],
         ], [
             'name.required' => 'Veuillez indiquer votre nom.',
+            'prenoms.required' => 'Veuillez indiquer vos prénoms.',
+            'departement.required' => 'Veuillez choisir un département.',
+            'departement.in' => 'Veuillez choisir un département valide.',
+            'commune.required' => 'Veuillez indiquer votre commune.',
+            'school.required' => 'Veuillez indiquer votre établissement.',
             'email.required' => 'Veuillez indiquer votre adresse e-mail.',
             'email.email' => 'Veuillez saisir une adresse e-mail valide.',
-            'level.in' => 'Veuillez choisir un niveau valide.',
+            'phone.required' => 'Veuillez indiquer le contact du parent.',
+            'level.required' => 'Veuillez choisir une classe.',
+            'level.in' => 'Veuillez choisir une classe valide.',
         ]);
 
         $registration = TestRegistration::create($validated + ['ip_address' => $request->ip()]);
 
         return redirect()->route('test.show')->with('test_registration', [
             'name' => $registration->name,
+            'prenoms' => $registration->prenoms,
+            'departement' => $registration->departement,
+            'commune' => $registration->commune,
+            'school' => $registration->school,
             'email' => $registration->email,
             'phone' => $registration->phone,
-            'school' => $registration->school,
             'level' => $registration->level,
             'date' => $registration->created_at->format('d/m/Y à H:i'),
         ]);

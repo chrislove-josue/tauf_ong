@@ -29,8 +29,8 @@
             <aside class="space-y-4">
                 <div class="rounded-2xl bg-tauf-green p-6 text-white">
                     <h3 class="font-display text-lg font-bold">S’inscrire</h3>
-                    <p class="mt-2 text-sm text-white/85">Intéressé(e) par cette formation ? Contactez-nous pour connaître les prochaines sessions.</p>
-                    <a href="{{ route('contact') }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">Nous contacter</a>
+                    <p class="mt-2 text-sm text-white/85">Intéressé(e) par cette formation ? Inscrivez-vous en quelques instants.</p>
+                    <a href="{{ route('formations.registration.show', $formation) }}" class="btn-gold mt-4 w-full !py-2.5 text-xs">S’inscrire à cette formation</a>
                 </div>
                 @if ($others->isNotEmpty())
                     <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">

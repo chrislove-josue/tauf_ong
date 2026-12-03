@@ -62,7 +62,7 @@
                 Les participants progressent par niveaux, des premiers tours scolaires jusqu’à la grande finale. Chaque édition récompense les meilleurs avec des prix et des bourses scolaires, mais au-delà des récompenses, c’est la confiance en soi, l’effort et la persévérance qui sont valorisés.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ route('contact') }}" class="btn-primary">Participer avec mon école</a>
+                <a href="{{ route('dictee.registration.show') }}" class="btn-primary">Inscrire un élève</a>
                 <a href="{{ route('programs.index') }}" class="btn-outline-dark">Voir nos programmes</a>
             </div>
         </div>

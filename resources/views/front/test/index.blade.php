@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('title', 'Inscription au Test TAUF · ONG TAUF')
-@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du primaire au collège.')
+@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du CM1 à la 3e. Frais : 1 300 F.')
 
 @section('content')
     <x-front.banner
@@ -15,7 +15,7 @@
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Présentation</span>
                 <h2 class="section-title">Qu’est-ce que le Test TAUF ?</h2>
                 <p class="mt-5 text-tauf-gray">
-                    Le Test TAUF est une évaluation en présentiel organisée par l’ONG TAUF, dans le cadre de sa mission de promotion des sciences et des mathématiques. Il s’adresse aux élèves et aux jeunes, du primaire au collège, et permet de mesurer leur niveau, de valoriser leurs acquis et de les orienter dans leur parcours.
+                    Le Test TAUF est une évaluation en présentiel organisée par l’ONG TAUF, dans le cadre de sa mission de promotion des sciences et des mathématiques. Il s’adresse aux élèves du CM1 à la 3e et permet de mesurer leur niveau, de valoriser leurs acquis et de les orienter dans leur parcours.
                 </p>
                 <p class="mt-4 text-tauf-gray">
                     Conçu comme un outil d’accompagnement et de valorisation, il met l’accent sur le raisonnement, la logique et la maîtrise des savoirs scientifiques et mathématiques, dans un esprit exigeant mais bienveillant. Les résultats aident chaque participant à mieux se situer, et aident les enseignants et les familles à accompagner la progression.
@@ -52,7 +52,7 @@
                 </div>
 
                 <p class="mt-6 text-sm text-tauf-gray">
-                    Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel. L’inscription est gratuite et ouverte à tous ; l’équipe vous contacte pour la suite du processus.
+                    Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel. Les frais d’inscription sont de {{ config('registration.fee_label') }} ; l’équipe vous contacte pour la suite du processus.
                 </p>
             </div>
         </div>
@@ -70,36 +70,16 @@
                     </p>
 
                     <dl class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-                        <div class="rounded-xl bg-white/70 px-4 py-3">
-                            <dt class="text-xs text-tauf-gray">Nom</dt>
-                            <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['name'] }}</dd>
-                        </div>
-                        <div class="rounded-xl bg-white/70 px-4 py-3">
-                            <dt class="text-xs text-tauf-gray">E-mail</dt>
-                            <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['email'] }}</dd>
-                        </div>
-                        @if ($registration['phone'])
-                            <div class="rounded-xl bg-white/70 px-4 py-3">
-                                <dt class="text-xs text-tauf-gray">Téléphone</dt>
-                                <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['phone'] }}</dd>
-                            </div>
-                        @endif
-                        @if ($registration['school'])
-                            <div class="rounded-xl bg-white/70 px-4 py-3">
-                                <dt class="text-xs text-tauf-gray">Établissement</dt>
-                                <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['school'] }}</dd>
-                            </div>
-                        @endif
-                        @if ($registration['level'])
-                            <div class="rounded-xl bg-white/70 px-4 py-3">
-                                <dt class="text-xs text-tauf-gray">Niveau</dt>
-                                <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['level'] }}</dd>
-                            </div>
-                        @endif
-                        <div class="rounded-xl bg-white/70 px-4 py-3">
-                            <dt class="text-xs text-tauf-gray">Date d’inscription</dt>
-                            <dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd>
-                        </div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Nom</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['name'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Prénoms</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['prenoms'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Département</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['departement'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Commune</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['commune'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Établissement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['school'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Classe</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['level'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">E-mail</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['email'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Contact du parent</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['phone'] }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Frais d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ config('registration.fee_label') }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
                     </dl>
 
                     <p class="mt-5 text-sm text-tauf-gray">Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel.</p>
@@ -119,43 +99,59 @@
                 <div class="grid gap-5 sm:grid-cols-2">
                     <div>
                         <label for="test-name" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Nom <span class="text-tauf-red">*</span></label>
-                        <input id="test-name" name="name" type="text" value="{{ old('name') }}" required maxlength="100" autocomplete="name"
-                               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        <input id="test-name" name="name" type="text" value="{{ old('name') }}" required maxlength="100" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
                         @error('name')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="test-email" class="mb-1.5 block text-sm font-semibold text-tauf-ink">E-mail <span class="text-tauf-red">*</span></label>
-                        <input id="test-email" name="email" type="email" value="{{ old('email') }}" required maxlength="150" autocomplete="email"
-                               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
-                        @error('email')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                        <label for="test-prenoms" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Prénoms <span class="text-tauf-red">*</span></label>
+                        <input id="test-prenoms" name="prenoms" type="text" value="{{ old('prenoms') }}" required maxlength="150" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        @error('prenoms')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="test-phone" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Téléphone</label>
-                        <input id="test-phone" name="phone" type="tel" value="{{ old('phone') }}" maxlength="30" autocomplete="tel"
-                               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
-                        @error('phone')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                        <label for="test-departement" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Département <span class="text-tauf-red">*</span></label>
+                        <select id="test-departement" name="departement" required class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                            <option value="">Choisir un département</option>
+                            @foreach (config('registration.departments') as $department)
+                                <option value="{{ $department }}" @selected(old('departement') === $department)>{{ $department }}</option>
+                            @endforeach
+                        </select>
+                        @error('departement')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="test-level" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Niveau</label>
-                        <select id="test-level" name="level"
-                                class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
-                            <option value="">Choisir un niveau</option>
+                        <label for="test-commune" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Commune <span class="text-tauf-red">*</span></label>
+                        <input id="test-commune" name="commune" type="text" value="{{ old('commune') }}" required maxlength="150" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        @error('commune')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="test-school" class="mb-1.5 block text-sm font-semibold text-tauf-ink">École <span class="text-tauf-red">*</span></label>
+                        <input id="test-school" name="school" type="text" value="{{ old('school') }}" required maxlength="150" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        @error('school')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="test-level" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Classe <span class="text-tauf-red">*</span></label>
+                        <select id="test-level" name="level" required class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                            <option value="">Choisir une classe</option>
                             @foreach (config('test_tauf.levels') as $level)
                                 <option value="{{ $level }}" @selected(old('level') === $level)>{{ $level }}</option>
                             @endforeach
                         </select>
                         @error('level')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
-                    <div class="sm:col-span-2">
-                        <label for="test-school" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Établissement</label>
-                        <input id="test-school" name="school" type="text" value="{{ old('school') }}" maxlength="150" autocomplete="organization"
-                               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
-                        @error('school')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                    <div>
+                        <label for="test-email" class="mb-1.5 block text-sm font-semibold text-tauf-ink">E-mail <span class="text-tauf-red">*</span></label>
+                        <input id="test-email" name="email" type="email" value="{{ old('email') }}" required maxlength="150" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        @error('email')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="test-phone" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Contact du parent <span class="text-tauf-red">*</span></label>
+                        <input id="test-phone" name="phone" type="tel" value="{{ old('phone') }}" required maxlength="30" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                        @error('phone')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-4 border-t border-gray-100 pt-6">
                     <button type="submit" class="btn-primary">Confirmer mon inscription</button>
+                    <span class="text-sm font-semibold text-tauf-green">Frais : {{ config('registration.fee_label') }}</span>
                     <span class="text-xs text-tauf-gray">Vos informations sont utilisées uniquement pour l’organisation du Test TAUF.</span>
                 </div>
             </form>

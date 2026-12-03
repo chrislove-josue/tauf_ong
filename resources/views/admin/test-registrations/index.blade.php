@@ -12,12 +12,13 @@
                     {{ strtoupper(mb_substr($registration->name, 0, 1)) }}
                 </span>
                 <div class="min-w-0 flex-1">
-                    <p class="text-sm font-semibold text-tauf-ink">{{ $registration->name }}</p>
+                    <p class="text-sm font-semibold text-tauf-ink">{{ $registration->prenoms }} {{ $registration->name }}</p>
                     <p class="text-xs text-tauf-gray">{{ $registration->email }}</p>
                 </div>
                 <div class="hidden min-w-0 text-xs text-tauf-gray md:block">
-                    <p>{{ $registration->phone ?: '—' }}</p>
-                    <p>{{ $registration->school ?: '—' }}</p>
+                    <p>{{ $registration->departement }} · {{ $registration->commune }}</p>
+                    <p>{{ $registration->school }}</p>
+                    <p>Parent : {{ $registration->phone }}</p>
                 </div>
                 @if ($registration->level)
                     <span class="rounded-full bg-tauf-cream px-3 py-1 text-xs font-semibold text-tauf-green">{{ $registration->level }}</span>

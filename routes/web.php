@@ -17,12 +17,16 @@ Route::redirect('/a-propos/mission-vision-valeurs', '/pages/a-propos#mission', 3
 Route::redirect('/a-propos/organisation', '/pages/a-propos#organisation', 301)->name('about.organisation');
 
 Route::get('/formations', [Front\FormationController::class, 'index'])->name('formations.index');
+Route::get('/formations/{formation}/inscription', [Front\FormationRegistrationController::class, 'show'])->name('formations.registration.show');
+Route::post('/formations/{formation}/inscription', [Front\FormationRegistrationController::class, 'store'])->name('formations.registration.store')->middleware('throttle:10,1');
 Route::get('/formations/{formation}', [Front\FormationController::class, 'show'])->name('formations.show');
 
 Route::get('/programmes', [Front\ProgramController::class, 'index'])->name('programs.index');
 Route::redirect('/programmes/concours-deloquence', '/programmes/concours-idees-entrepreneuriales', 301);
 Route::redirect('/programmes/dictee-pgl-benin', '/dictee-pgl', 301);
 Route::get('/programmes/{program}', [Front\ProgramController::class, 'show'])->name('programs.show');
+Route::get('/dictee-pgl/inscription', [Front\DicteeController::class, 'show'])->name('dictee.registration.show');
+Route::post('/dictee-pgl/inscription', [Front\DicteeController::class, 'store'])->name('dictee.registration.store')->middleware('throttle:10,1');
 Route::get('/dictee-pgl', [Front\ProgramController::class, 'dictee'])->name('dictee');
 
 Route::get('/realisations', [Front\ProjectController::class, 'index'])->name('projects.index');
@@ -105,6 +109,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('test-registrations', [Admin\TestRegistrationController::class, 'index'])->name('test-registrations.index');
         Route::get('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'show'])->name('test-registrations.show');
         Route::delete('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'destroy'])->name('test-registrations.destroy');
+
+        Route::get('dictee-registrations', [Admin\DicteeRegistrationController::class, 'index'])->name('dictee-registrations.index');
+        Route::get('dictee-registrations/{dicteeRegistration}', [Admin\DicteeRegistrationController::class, 'show'])->name('dictee-registrations.show');
+        Route::delete('dictee-registrations/{dicteeRegistration}', [Admin\DicteeRegistrationController::class, 'destroy'])->name('dictee-registrations.destroy');
+
+        Route::get('formation-registrations', [Admin\FormationRegistrationController::class, 'index'])->name('formation-registrations.index');
+        Route::get('formation-registrations/{formationRegistration}', [Admin\FormationRegistrationController::class, 'show'])->name('formation-registrations.show');
+        Route::delete('formation-registrations/{formationRegistration}', [Admin\FormationRegistrationController::class, 'destroy'])->name('formation-registrations.destroy');
 
         Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

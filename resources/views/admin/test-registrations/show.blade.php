@@ -18,10 +18,13 @@
 
             <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                 <div><dt class="text-tauf-gray">Nom</dt><dd class="font-semibold text-tauf-ink">{{ $registration->name }}</dd></div>
+                <div><dt class="text-tauf-gray">Prénoms</dt><dd class="font-semibold text-tauf-ink">{{ $registration->prenoms }}</dd></div>
+                <div><dt class="text-tauf-gray">Département</dt><dd class="font-semibold text-tauf-ink">{{ $registration->departement }}</dd></div>
+                <div><dt class="text-tauf-gray">Commune</dt><dd class="font-semibold text-tauf-ink">{{ $registration->commune }}</dd></div>
+                <div><dt class="text-tauf-gray">Établissement</dt><dd class="font-semibold text-tauf-ink">{{ $registration->school }}</dd></div>
+                <div><dt class="text-tauf-gray">Classe</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level }}</dd></div>
                 <div><dt class="text-tauf-gray">E-mail</dt><dd class="font-semibold text-tauf-ink">{{ $registration->email }}</dd></div>
-                <div><dt class="text-tauf-gray">Téléphone</dt><dd class="font-semibold text-tauf-ink">{{ $registration->phone ?: '—' }}</dd></div>
-                <div><dt class="text-tauf-gray">Établissement</dt><dd class="font-semibold text-tauf-ink">{{ $registration->school ?: '—' }}</dd></div>
-                <div><dt class="text-tauf-gray">Niveau</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level ?: '—' }}</dd></div>
+                <div><dt class="text-tauf-gray">Contact du parent</dt><dd class="font-semibold text-tauf-ink">{{ $registration->phone }}</dd></div>
                 <div><dt class="text-tauf-gray">Statut</dt><dd class="font-semibold text-tauf-green">{{ $registration->status }}</dd></div>
                 @if ($registration->ip_address)<div><dt class="text-tauf-gray">Adresse IP</dt><dd class="text-tauf-ink">{{ $registration->ip_address }}</dd></div>@endif
             </dl>
