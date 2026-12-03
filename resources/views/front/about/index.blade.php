@@ -202,18 +202,9 @@
                         <span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-tauf-green">{{ $volunteers->count() + $coordinators->count() }} bénévole(s)</span>
                     </div>
 
-                    @if ($volunteersWithPhoto->isNotEmpty())
-                        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                            @foreach ($volunteersWithPhoto as $member)
-                                <x-front.person-card :member="$member" />
-                            @endforeach
-                        </div>
-                    @endif
-
-                    @if ($volunteersWithoutPhoto->isNotEmpty())
-                        <p class="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-tauf-green">Nos bénévoles</p>
-                        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            @foreach ($volunteersWithoutPhoto as $member)
+                    @if ($volunteers->isNotEmpty())
+                        <ul class="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($volunteers as $member)
                                 <li class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-4 py-3">
                                     <span class="min-w-0">
                                         <span class="block truncate text-sm font-semibold text-tauf-ink">{{ $member->name }}</span>

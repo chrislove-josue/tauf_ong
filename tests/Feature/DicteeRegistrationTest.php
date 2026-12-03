@@ -21,9 +21,10 @@ class DicteeRegistrationTest extends TestCase
 
     public function test_dictee_registration_page_shows_fee_and_cm1_cm2_levels(): void
     {
-        $this->get(route('dictee.registration.show'))
+        $this->get(route('dictee'))
             ->assertOk()
             ->assertSee('Inscription à la Dictée P.G.L.')
+            ->assertSee('action="'.route('dictee.registration.store').'"', false)
             ->assertSee('1 300 F')
             ->assertSee('CM1')
             ->assertSee('CM2');
@@ -40,7 +41,7 @@ class DicteeRegistrationTest extends TestCase
             'email' => 'parent@example.com',
             'phone' => '97876543',
             'level' => 'CM2',
-        ])->assertRedirect(route('dictee.registration.show'));
+        ])->assertRedirect(route('dictee'));
 
         $this->assertDatabaseHas('dictee_registrations', [
             'name' => 'Kofi Doe',

@@ -340,6 +340,10 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Directeur Technique à l’environnement', 'role' => 'Directeur Technique à l’environnement'],
         ];
 
+        TeamMember::where('group', 'conseil')
+            ->whereIn('name', ['Conseiller pédagogique TAUF', 'Conseillère jeunesse TAUF'])
+            ->delete();
+
         foreach ($council as $index => $member) {
             TeamMember::updateOrCreate(
                 ['name' => $member['name']],
