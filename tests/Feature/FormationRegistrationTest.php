@@ -1,0 +1,93 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Formation;
+use App\Models\FormationRegistration;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class FormationRegistrationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_formation_registration_page_shows_required_fields(): void
+    {
+        $formation = Formation::published()->firstOrFail();
+
+        $this->get(route('formations.registration.show', $formation))
+            ->assertOk()
+            ->assertSee('Inscription à une formation')
+            ->assertSee('Prénoms')
+            ->assertSee('Contact');
+    }
+
+    public function test_formation_registration_is_saved_and_confirmed(): void
+    {
+        $formation = Formation::published()->firstOrFail();
+
+        $this->post(route('formations.registration.store', $formation), [
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+        ])->assertRedirect(route('formations.registration.show', $formation));
+
+        $this->assertDatabaseHas('formation_registrations', [
+            'formation_id' => $formation->id,
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+            'status' => 'inscrit',
+        ]);
+
+        $this->get(route('formations.registration.show', $formation))
+            ->assertOk()
+            ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Aminata Alice')
+            ->assertSee($formation->title);
+    }
+
+    public function test_formation_registration_requires_name_prenoms_email_and_phone(): void
+    {
+        $formation = Formation::published()->firstOrFail();
+
+        $this->post(route('formations.registration.store', $formation), [])
+            ->assertSessionHasErrors(['name', 'prenoms', 'email', 'phone']);
+    }
+
+    public function test_admin_can_see_formation_registrations(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+        $formation = Formation::published()->firstOrFail();
+
+        $registration = FormationRegistration::create([
+            'formation_id' => $formation->id,
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.formation-registrations.index'))
+            ->assertOk()
+            ->assertSee('Aminata Alice')
+            ->assertSee('Inscriptions aux formations');
+
+        $this->get(route('admin.formation-registrations.show', $registration))
+            ->assertOk()
+            ->assertSee('Contact')
+            ->assertSee($formation->title);
+    }
+}
