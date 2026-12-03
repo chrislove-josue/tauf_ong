@@ -31,7 +31,6 @@ class FormationRegistrationController extends Controller
 
         $registration = FormationRegistration::create($validated + [
             'formation_id' => $formation->id,
-            'ip_address' => $request->ip(),
         ]);
 
         $emailSent = $this->sendRegistrationConfirmation(

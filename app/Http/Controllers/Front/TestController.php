@@ -48,7 +48,7 @@ class TestController extends Controller
             'level.in' => 'Veuillez choisir une classe valide.',
         ]);
 
-        $registration = TestRegistration::create($validated + ['ip_address' => $request->ip()]);
+        $registration = TestRegistration::create($validated);
 
         $emailSent = $this->sendRegistrationConfirmation(
             $registration->email,

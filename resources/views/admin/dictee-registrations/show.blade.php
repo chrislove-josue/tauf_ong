@@ -25,8 +25,6 @@
                 <div><dt class="text-tauf-gray">Classe</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level }}</dd></div>
                 <div><dt class="text-tauf-gray">E-mail</dt><dd class="font-semibold text-tauf-ink">{{ $registration->email }}</dd></div>
                 <div><dt class="text-tauf-gray">Contact du parent</dt><dd class="font-semibold text-tauf-ink">{{ $registration->phone }}</dd></div>
-                <div><dt class="text-tauf-gray">Statut</dt><dd class="font-semibold text-tauf-green">{{ $registration->status }}</dd></div>
-                @if ($registration->ip_address)<div><dt class="text-tauf-gray">Adresse IP</dt><dd class="text-tauf-ink">{{ $registration->ip_address }}</dd></div>@endif
             </dl>
         </div>
     </div>

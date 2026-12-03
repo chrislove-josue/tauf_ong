@@ -37,7 +37,7 @@ class DicteeController extends Controller
             'level.in' => 'La Dictée P.G.L. est réservée aux classes de CM1 et CM2.',
         ]);
 
-        $registration = DicteeRegistration::create($validated + ['ip_address' => $request->ip()]);
+        $registration = DicteeRegistration::create($validated);
 
         $emailSent = $this->sendRegistrationConfirmation(
             $registration->email,

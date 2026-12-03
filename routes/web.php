@@ -105,12 +105,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('subscribers/export', [Admin\SubscriberController::class, 'export'])->name('subscribers.export');
 
         Route::get('test-registrations', [Admin\TestRegistrationController::class, 'index'])->name('test-registrations.index');
+        Route::get('test-registrations/export', [Admin\TestRegistrationController::class, 'export'])->name('test-registrations.export');
         Route::get('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'show'])->name('test-registrations.show');
 
         Route::get('dictee-registrations', [Admin\DicteeRegistrationController::class, 'index'])->name('dictee-registrations.index');
+        Route::get('dictee-registrations/export', [Admin\DicteeRegistrationController::class, 'export'])->name('dictee-registrations.export');
         Route::get('dictee-registrations/{dicteeRegistration}', [Admin\DicteeRegistrationController::class, 'show'])->name('dictee-registrations.show');
 
         Route::get('formation-registrations', [Admin\FormationRegistrationController::class, 'index'])->name('formation-registrations.index');
+        Route::get('formation-registrations/export', [Admin\FormationRegistrationController::class, 'export'])->name('formation-registrations.export');
         Route::get('formation-registrations/{formationRegistration}', [Admin\FormationRegistrationController::class, 'show'])->name('formation-registrations.show');
 
         Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
