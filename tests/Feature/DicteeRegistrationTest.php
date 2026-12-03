@@ -55,7 +55,7 @@ class DicteeRegistrationTest extends TestCase
             'status' => 'inscrit',
         ]);
 
-        $this->get(route('dictee.registration.show'))
+        $this->get(route('dictee'))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
             ->assertSee('Kofi Ami')

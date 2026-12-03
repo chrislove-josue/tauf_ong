@@ -24,9 +24,10 @@ class FormationRegistrationTest extends TestCase
     {
         $formation = Formation::published()->firstOrFail();
 
-        $this->get(route('formations.registration.show', $formation))
+        $this->get(route('formations.show', $formation))
             ->assertOk()
             ->assertSee('Inscription à une formation')
+            ->assertSee('action="'.route('formations.registration.store', $formation).'"', false)
             ->assertSee('Prénoms')
             ->assertSee('Contact');
     }
@@ -40,7 +41,7 @@ class FormationRegistrationTest extends TestCase
             'prenoms' => 'Aminata Alice',
             'email' => 'aminata@example.com',
             'phone' => '97112233',
-        ])->assertRedirect(route('formations.registration.show', $formation));
+        ])->assertRedirect(route('formations.show', $formation));
 
         $this->assertDatabaseHas('formation_registrations', [
             'formation_id' => $formation->id,
@@ -51,7 +52,7 @@ class FormationRegistrationTest extends TestCase
             'status' => 'inscrit',
         ]);
 
-        $this->get(route('formations.registration.show', $formation))
+        $this->get(route('formations.show', $formation))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
             ->assertSee('Aminata Alice')

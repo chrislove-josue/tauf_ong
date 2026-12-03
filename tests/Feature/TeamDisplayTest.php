@@ -35,6 +35,9 @@ class TeamDisplayTest extends TestCase
             ->assertDontSee('Conseiller pédagogique TAUF')
             ->assertDontSee('Conseillère jeunesse TAUF')
             ->assertDontSee('Prénom Nom');
+
+        $this->assertDatabaseMissing('team_members', ['name' => 'Conseiller pédagogique TAUF'])
+            ->assertDatabaseMissing('team_members', ['name' => 'Conseillère jeunesse TAUF']);
     }
 
     public function test_seeded_volunteers_are_visible(): void
@@ -47,6 +50,10 @@ class TeamDisplayTest extends TestCase
             ->assertSee('Coordinateur départemental Atacora')
             ->assertSee('Coordinateur départemental Borgou')
             ->assertSee('Coordinateur départemental Alibori')
+            ->assertSee('Photo de Coordinateur départemental Donga')
+            ->assertSee('Photo de Coordinateur départemental Atacora')
+            ->assertSee('Photo de Coordinateur départemental Borgou')
+            ->assertSee('Photo de Coordinateur départemental Alibori')
             ->assertSee('Bénévole animation')
             ->assertSee('Bénévole lecture')
             ->assertSee('Bénévole événements')
@@ -91,7 +98,7 @@ class TeamDisplayTest extends TestCase
             ->assertSee('Dr. Kofi Mensah')
             ->assertSee('Aminata Sossou')
             ->assertSee('Bénévole TAUF')
-            ->assertSee('Photo de Bénévole TAUF')
+            ->assertDontSee('Photo de Bénévole TAUF')
             ->assertDontSee('Prénom Nom');
     }
 
