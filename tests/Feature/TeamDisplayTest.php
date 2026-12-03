@@ -29,15 +29,21 @@ class TeamDisplayTest extends TestCase
             ->assertSee('Secrétaire générale TAUF')
             ->assertSee('Trésorier TAUF')
             ->assertSee('Directeur Général TAUF')
-            ->assertSee('Directeur Technique à la Formation')
-            ->assertSee('Directeur Technique à la Dictée')
-            ->assertSee('Directeur Technique à l’environnement')
+            ->assertSee('Directeur Technique Chargé à la Formation')
+            ->assertSee('Directeur Technique Chargé à la Dictée')
+            ->assertSee('Directeur Technique Chargé à l’environnement')
             ->assertDontSee('Conseiller pédagogique TAUF')
             ->assertDontSee('Conseillère jeunesse TAUF')
+            ->assertDontSee('Directeur Technique à la Formation')
+            ->assertDontSee('Directeur Technique à la Dictée')
+            ->assertDontSee('Directeur Technique à l’environnement')
             ->assertDontSee('Prénom Nom');
 
         $this->assertDatabaseMissing('team_members', ['name' => 'Conseiller pédagogique TAUF'])
-            ->assertDatabaseMissing('team_members', ['name' => 'Conseillère jeunesse TAUF']);
+            ->assertDatabaseMissing('team_members', ['name' => 'Conseillère jeunesse TAUF'])
+            ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à la Formation'])
+            ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à la Dictée'])
+            ->assertDatabaseMissing('team_members', ['name' => 'Directeur Technique à l’environnement']);
     }
 
     public function test_seeded_volunteers_are_visible(): void

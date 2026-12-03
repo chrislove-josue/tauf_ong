@@ -335,13 +335,19 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Secrétaire générale TAUF', 'role' => 'Secrétaire générale'],
             ['name' => 'Trésorier TAUF', 'role' => 'Trésorier'],
             ['name' => 'Directeur Général TAUF', 'role' => 'Directeur Général'],
-            ['name' => 'Directeur Technique à la Formation', 'role' => 'Directeur Technique à la Formation'],
-            ['name' => 'Directeur Technique à la Dictée', 'role' => 'Directeur Technique à la Dictée'],
-            ['name' => 'Directeur Technique à l’environnement', 'role' => 'Directeur Technique à l’environnement'],
+            ['name' => 'Directeur Technique Chargé à la Formation', 'role' => 'Directeur Technique Chargé à la Formation'],
+            ['name' => 'Directeur Technique Chargé à la Dictée', 'role' => 'Directeur Technique Chargé à la Dictée'],
+            ['name' => 'Directeur Technique Chargé à l’environnement', 'role' => 'Directeur Technique Chargé à l’environnement'],
         ];
 
         TeamMember::where('group', 'conseil')
-            ->whereIn('name', ['Conseiller pédagogique TAUF', 'Conseillère jeunesse TAUF'])
+            ->whereIn('name', [
+                'Conseiller pédagogique TAUF',
+                'Conseillère jeunesse TAUF',
+                'Directeur Technique à la Formation',
+                'Directeur Technique à la Dictée',
+                'Directeur Technique à l’environnement',
+            ])
             ->delete();
 
         foreach ($council as $index => $member) {
