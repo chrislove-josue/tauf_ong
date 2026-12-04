@@ -293,16 +293,65 @@ class DatabaseSeeder extends Seeder
     protected function media(): void
     {
         $albums = [
-            ['name' => 'Dictée PGL Bénin 2025', 'description' => "Les meilleurs moments de l'édition 2025.", 'cover' => 'images/dictee/dictee-pgl.jpg'],
-            ['name' => 'Ateliers de lecture', 'description' => 'Nos ateliers dans les écoles.', 'cover' => 'images/dictee/francophonie.jpg'],
-            ['name' => 'Remise de prix', 'description' => 'Les lauréats à l\'honneur.', 'cover' => 'images/dictee/municipalites.jpeg'],
-        ];
-
-        // Photos réelles disponibles dans le dépôt pour illustrer la médiathèque.
-        $photos = [
-            ['file' => 'images/dictee/dictee-pgl.jpg', 'title' => 'Dictée PGL Bénin 2025', 'mime' => 'image/jpeg'],
-            ['file' => 'images/dictee/francophonie.jpg', 'title' => 'Semaine de la francophonie', 'mime' => 'image/jpeg'],
-            ['file' => 'images/dictee/municipalites.jpeg', 'title' => 'Rencontre avec les municipalités', 'mime' => 'image/jpeg'],
+            [
+                'name' => 'Dictée PGL Bénin 2025',
+                'description' => "Les meilleurs moments de l'édition 2025.",
+                'cover' => 'data/dictee_finale_benin_2025.png',
+                'photos' => [
+                    ['file' => 'data/dictee_finale_benin_2025.png', 'title' => 'Grande finale de la Dictée PGL Bénin 2025'],
+                    ['file' => 'data/dictee_35_edition.png', 'title' => '35e édition de la Dictée PGL Bénin'],
+                    ['file' => 'data/remise_prix_tauf_2025.png', 'title' => 'Remise des prix 2025'],
+                ],
+            ],
+            [
+                'name' => 'Remise de prix',
+                'description' => 'Les lauréats à l’honneur.',
+                'cover' => 'data/remise_prix_tauf.png',
+                'photos' => [
+                    ['file' => 'data/remise_prix_tauf.png', 'title' => 'Cérémonie de remise des prix'],
+                    ['file' => 'data/remise_prix.png', 'title' => 'Lauréats de la Dictée PGL'],
+                    ['file' => 'data/remise_tauf.png', 'title' => 'Remise des prix ONG TAUF'],
+                    ['file' => 'data/remise_prix_tauf_2025.png', 'title' => 'Remise des prix 2025'],
+                ],
+            ],
+            [
+                'name' => 'Ateliers de lecture',
+                'description' => 'Nos ateliers dans les écoles.',
+                'cover' => 'images/dictee/francophonie.jpg',
+                'photos' => [
+                    ['file' => 'images/dictee/francophonie.jpg', 'title' => 'Semaine de la francophonie', 'mime' => 'image/jpeg'],
+                    ['file' => 'images/dictee/municipalites.jpeg', 'title' => 'Rencontre avec les municipalités', 'mime' => 'image/jpeg'],
+                    ['file' => 'images/dictee/dictee-pgl.jpg', 'title' => 'Dictée PGL Bénin 2025', 'mime' => 'image/jpeg'],
+                ],
+            ],
+            [
+                'name' => 'Dictée internationale 2026',
+                'description' => 'La Dictée PGL Bénin à l’international.',
+                'cover' => 'data/dictee_internationale_2026.png',
+                'photos' => [
+                    ['file' => 'data/dictee_internationale_2026.png', 'title' => 'Dictée internationale 2026'],
+                    ['file' => 'data/dictee_35_edition.png', 'title' => '35e édition de la Dictée PGL Bénin'],
+                ],
+            ],
+            [
+                'name' => 'Rencontres & partenariats',
+                'description' => 'Rencontres avec les partenaires et les acteurs éducatifs.',
+                'cover' => 'data/meeting.png',
+                'photos' => [
+                    ['file' => 'data/meeting.png', 'title' => 'Rencontre avec les partenaires'],
+                ],
+            ],
+            [
+                'name' => 'Cadre de vie & environnement',
+                'description' => 'Nos actions pour un cadre de vie sain et durable.',
+                'cover' => 'data/plantation.png',
+                'photos' => [
+                    ['file' => 'data/plantation.png', 'title' => 'Plantation d’arbres'],
+                    ['file' => 'data/cadre_de_vie.png', 'title' => 'Cadre de vie'],
+                    ['file' => 'data/cadre_vie.png', 'title' => 'Environnement et cadre de vie'],
+                    ['file' => 'data/arbre_cadre_de_vie.png', 'title' => 'Arbre et cadre de vie'],
+                ],
+            ],
         ];
 
         foreach ($albums as $i => $album) {
@@ -311,13 +360,30 @@ class DatabaseSeeder extends Seeder
                 ['name' => $album['name'], 'description' => $album['description'], 'cover' => $album['cover'], 'order' => $i]
             );
 
-            foreach ($photos as $j => $photo) {
-                Media::updateOrCreate(
-                    ['file_path' => $photo['file'], 'album_id' => $created->id, 'title' => $photo['title']],
-                    ['type' => 'image', 'alt' => $photo['title'], 'order' => $j, 'mime' => $photo['mime']],
-                );
+            Media::where('album_id', $created->id)->where('type', 'image')->delete();
+
+            foreach ($album['photos'] as $j => $photo) {
+                Media::create([
+                    'album_id' => $created->id,
+                    'title' => $photo['title'],
+                    'alt' => $photo['title'],
+                    'file_path' => $photo['file'],
+                    'type' => 'image',
+                    'mime' => $photo['mime'] ?? 'image/png',
+                    'order' => $j,
+                ]);
             }
         }
+
+        Media::updateOrCreate(
+            ['file_path' => 'data/president_tauf.png'],
+            ['title' => 'Portrait du président', 'alt' => 'Narcisse SAMBIENI', 'type' => 'image', 'mime' => 'image/png', 'album_id' => null, 'order' => 0],
+        );
+
+        Media::updateOrCreate(
+            ['file_path' => 'data/presentation.mp4'],
+            ['title' => 'Présentation de l’ONG TAUF', 'alt' => 'Vidéo de présentation de l’ONG TAUF', 'type' => 'video', 'mime' => 'video/mp4', 'album_id' => Album::where('slug', 'dictee-pgl-benin-2025')->value('id'), 'order' => 0],
+        );
     }
 
     protected function partners(): void

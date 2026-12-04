@@ -98,6 +98,31 @@
         </div>
     </section>
 
+    {{-- Vidéo de présentation --}}
+    @if ($presentation)
+        <section class="bg-tauf-cream py-16 sm:py-20">
+            <div class="container-tauf grid items-center gap-12 lg:grid-cols-2">
+                <div class="reveal">
+                    <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Découvrir l'ONG</span>
+                    <h2 class="section-title">L'ONG TAUF en vidéo</h2>
+                    <p class="mt-5 text-tauf-gray">Découvrez en images nos programmes, nos actions de terrain et l'engagement de l'ONG TAUF auprès des jeunes et des communautés.</p>
+                    <button type="button" data-video-modal="{{ $presentation->url ?: upload_url($presentation->file_path) }}" data-video-title="{{ $presentation->title }}" class="btn-primary mt-8">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        Lire la vidéo
+                    </button>
+                </div>
+                <button type="button" data-video-modal="{{ $presentation->url ?: upload_url($presentation->file_path) }}" data-video-title="{{ $presentation->title }}" class="reveal group relative aspect-video overflow-hidden rounded-3xl shadow-xl">
+                    <img src="{{ upload_url($presentation->cover ?? $presentation->album?->cover ?? 'data/meeting.png') }}" alt="{{ $presentation->title }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    <span class="absolute inset-0 flex items-center justify-center bg-tauf-ink/35 transition group-hover:bg-tauf-ink/20">
+                        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-tauf-red text-white shadow-lg transition group-hover:scale-110">
+                            <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </section>
+    @endif
+
     {{-- Chiffres clés --}}
     @if ($stats->isNotEmpty())
         <section class="relative overflow-hidden bg-tauf-green py-16 text-white">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Media;
 use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
@@ -25,6 +26,7 @@ class HomeController extends Controller
             'events' => Event::published()->upcoming()->take(3)->get(),
             'testimonials' => Testimonial::active()->get(),
             'partners' => Partner::active()->orderBy('order')->get(),
+            'presentation' => Media::where('type', 'video')->where('file_path', 'data/presentation.mp4')->first(),
         ]);
     }
 }

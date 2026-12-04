@@ -71,5 +71,15 @@
             </div>
         </div>
     </div>
+
+    <div data-video-modal-overlay class="fixed inset-0 z-[80] hidden items-center justify-center bg-tauf-ink/90 p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl">
+            <button type="button" data-video-modal-close class="absolute -top-10 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20" aria-label="Fermer la vidéo">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div data-video-frame class="overflow-hidden rounded-2xl bg-black shadow-2xl"></div>
+            <p data-video-title class="mt-3 text-center font-display text-sm font-bold text-white/90"></p>
+        </div>
+    </div>
 </body>
 </html>
