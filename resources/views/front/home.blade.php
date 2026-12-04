@@ -8,7 +8,7 @@
         @php
             $defaultSlides = collect([
                 [
-                    'title' => 'Ensemble pour les sciences et les mathématiques au Bénin',
+                    'title' => 'Ensemble pour une éducation de base de qualité au Bénin',
                     'subtitle' => 'ONG TAUF',
                     'text' => 'Nous œuvrons pour l\'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.',
                 ],

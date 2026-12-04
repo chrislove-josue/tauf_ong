@@ -413,7 +413,7 @@ class DatabaseSeeder extends Seeder
     protected function slides(): void
     {
         $slides = [
-            ['title' => 'Ensemble pour les sciences et les mathématiques au Bénin', 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.", 'image' => 'data/dictee_finale_benin_2025.png', 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
+            ['title' => 'Ensemble pour une éducation de base de qualité au Bénin', 'subtitle' => 'ONG TAUF', 'text' => "Nous œuvrons pour l'épanouissement des jeunes à travers la promotion des sciences et des mathématiques et des programmes éducatifs, culturels et sociaux.", 'image' => 'data/dictee_finale_benin_2025.png', 'button_text' => 'Découvrir nos programmes', 'button_url' => '/programmes'],
         ];
 
         foreach ($slides as $i => $slide) {
