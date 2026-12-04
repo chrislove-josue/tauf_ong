@@ -6,7 +6,7 @@
 @section('content')
     <x-front.banner
         title="{{ 'Bibliographie de ' . tauf_setting('president_name', 'Narcisse SAMBIENI') }}"
-        subtitle="{{ 'Parcours, publications, ouvrages et contributions de ' . tauf_setting('president_name', 'Narcisse SAMBIENI') . ', président de l\'ONG TAUF.' }}"
+        subtitle="{{ 'Parcours, publications, ouvrages et contributions de ' . tauf_setting('president_name', 'Narcisse SAMBIENI') . ', président de l’ONG TAUF.' }}"
         :crumbs="['À propos' => route('pages.show', ['page' => 'a-propos']), 'Bibliographie' => null]" />
 
     {{-- Présentation : photo + parcours --}}
