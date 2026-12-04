@@ -99,7 +99,7 @@
                 </div>
             </div>
             <div class="reveal relative min-h-72 overflow-hidden rounded-3xl bg-tauf-green-light shadow-soft">
-                <img src="{{ $heroImage }}" alt="Programmes de l'ONG TAUF" class="absolute inset-0 h-full w-full object-cover">
+                <img src="images/placeholder.svg" alt="Programmes de l'ONG TAUF" class="absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-tauf-green-dark/40 to-transparent"></div>
             </div>
         </div>
