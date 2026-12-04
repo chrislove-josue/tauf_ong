@@ -38,7 +38,7 @@
             <img src="{{ asset('logo.jpg') }}" alt="{{ $siteName ?? 'ONG TAUF' }}" class="h-14 w-14 rounded-full object-cover ring-2 ring-tauf-gold">
             <span class="hidden leading-tight sm:block">
                 <span class="block font-display text-lg font-extrabold text-tauf-blue">{{ $siteName ?? 'ONG TAUF' }}</span>
-                <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-green">Tout arbre une forêt</span>
+                <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-green">Tout arbre, une forêt</span>
             </span>
         </a>
 
