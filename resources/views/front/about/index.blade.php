@@ -1,12 +1,12 @@
 @extends('layouts.front')
 
-@section('title', "À propos de l'ONG TAUF")
-@section('meta_description', "ONG TAUF : mission, vision, mot du président Narcisse SAMBIENI, organisation et bibliographie. Promotion des sciences et des mathématiques au Bénin.")
+@section('title', "À propos de l'ONG TAUF — " . tauf_setting('president_name', 'Narcisse SAMBIENI'))
+@section('meta_description', "ONG TAUF : mission, vision, mot du président " . tauf_setting('president_name', 'Narcisse SAMBIENI') . ", organisation et bibliographie. Promotion des sciences et des mathématiques au Bénin.")
 
 @section('content')
     <x-front.banner
         title="À propos de l'ONG TAUF"
-        subtitle="Une organisation béninoise au service des sciences, des mathématiques et de l'éducation."
+        subtitle="{{ 'Une organisation béninoise au service des sciences, des mathématiques et de l\'éducation, présidée par ' . tauf_setting('president_name', 'Narcisse SAMBIENI') . '.' }}"
         :crumbs="['À propos' => null]" />
 
     <nav class="border-b border-gray-100 bg-white">
@@ -116,8 +116,9 @@
                 </div>
                 <p class="mt-5 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                 <p class="text-sm text-tauf-gray">Fondateur, Président du conseil d’administration</p>
-                @if ($council->first()?->email)
-                    <a href="mailto:{{ $council->first()->email }}" class="mt-1 break-all text-xs font-medium text-tauf-green transition hover:underline">{{ $council->first()->email }}</a>
+                @php($presidentEmail = tauf_setting('president_email') ?: ($council->first()?->email))
+                @if ($presidentEmail)
+                    <a href="mailto:{{ $presidentEmail }}" class="mt-1 break-all text-xs font-medium text-tauf-green transition hover:underline">{{ $presidentEmail }}</a>
                 @endif
             </div>
             <div>

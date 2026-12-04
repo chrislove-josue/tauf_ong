@@ -28,7 +28,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->get(route('bibliography'))
             ->assertOk()
-            ->assertSee('Bibliographie du président')
+            ->assertSee('Bibliographie de Narcisse SAMBIENI')
+            ->assertSee('mailto:narcissesambieni@gmail.com', false)
             ->assertSee('Mot d’encouragement');
 
         $this->get('/bibliographie-du-president')

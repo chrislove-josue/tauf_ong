@@ -1,13 +1,13 @@
 @extends('layouts.front')
 
-@section('title', 'Bibliographie du président · ONG TAUF')
-@section('meta_description', 'Narcisse SAMBIENI — parcours, publications, ouvrages et contributions du président de l’ONG TAUF.')
+@section('title', 'Bibliographie de ' . tauf_setting('president_name', 'Narcisse SAMBIENI'))
+@section('meta_description', tauf_setting('president_name', 'Narcisse SAMBIENI') . ' — parcours, publications, ouvrages et contributions du président de l’ONG TAUF.')
 
 @section('content')
     <x-front.banner
-        title="Bibliographie du président"
-        subtitle="Parcours, publications, ouvrages et contributions du président de l’ONG TAUF."
-        :crumbs="['À propos' => route('pages.show', ['page' => 'a-propos']), 'Bibliographie du président' => null]" />
+        title="{{ 'Bibliographie de ' . tauf_setting('president_name', 'Narcisse SAMBIENI') }}"
+        subtitle="{{ 'Parcours, publications, ouvrages et contributions de ' . tauf_setting('president_name', 'Narcisse SAMBIENI') . ', président de l\'ONG TAUF.' }}"
+        :crumbs="['À propos' => route('pages.show', ['page' => 'a-propos']), 'Bibliographie' => null]" />
 
     {{-- Présentation : photo + parcours --}}
     <section class="container-tauf py-16 sm:py-20">
@@ -24,6 +24,9 @@
                 <div class="mt-6 text-center lg:text-left">
                     <p class="font-display text-2xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                     <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-tauf-green">Fondateur, Président du conseil d’administration</p>
+                    @if (tauf_setting('president_email'))
+                        <a href="mailto:{{ tauf_setting('president_email') }}" class="mt-2 inline-block break-all text-sm font-medium text-tauf-ink transition hover:text-tauf-green">{{ tauf_setting('president_email') }}</a>
+                    @endif
                     <div class="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
                         <a href="{{ route('pages.show', ['page' => 'a-propos']) }}#mot-du-president" class="inline-flex items-center gap-1.5 rounded-full border border-tauf-green/30 bg-tauf-green-light px-4 py-2 text-xs font-semibold text-tauf-green transition hover:bg-tauf-green hover:text-white">
                             Mot d’encouragement

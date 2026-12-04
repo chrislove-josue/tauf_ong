@@ -39,6 +39,7 @@ class TeamDisplayTest extends TestCase
             ->assertSee('YOA Mathieu')
             ->assertSee('Conseiller technique à l’engagement civique')
             ->assertSee('mailto:narcissesambieni@gmail.com', false)
+            ->assertSee('Narcisse SAMBIENI')
             ->assertDontSee('Président TAUF')
             ->assertDontSee('Vice-président TAUF')
             ->assertDontSee('Directeur Général TAUF')
