@@ -432,13 +432,13 @@ class DatabaseSeeder extends Seeder
         );
 
         $council = [
-            ['name' => 'SAMBIENI Narcisse', 'role' => 'Fondateur, Président du conseil d’administration', 'email' => 'narcissesambieni@gmail.com', 'photo' => 'data/president_tauf.png'],
-            ['name' => 'GNAGO Dopo François', 'role' => 'Secrétaire général'],
-            ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général'],
-            ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller technique à la dictée'],
-            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation'],
-            ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller technique à l’environnement'],
-            ['name' => 'YOA Mathieu', 'role' => 'Conseiller technique à l’engagement civique'],
+            ['name' => 'SAMBIENI Narcisse', 'role' => "Fondateur, Président du conseil d'administration", 'email' => 'narcissesambieni@gmail.com', 'photo' => 'data/president_tauf.png'],
+            ['name' => 'GNAGO Dopo François', 'role' => 'Secrétaire général', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller technique à la dictée', 'photo' => 'data/aboudou_isifou.jpeg'],
+            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'SABI NANTA Djibril', 'role' => "Conseiller technique à l'environnement", 'photo' => 'images/placeholder.svg'],
+            ['name' => 'YOA Mathieu', 'role' => "Conseiller technique à l'engagement civique", 'photo' => 'data/YOA_Mathieu.png'],
         ];
 
         TeamMember::where('group', 'conseil')
@@ -450,13 +450,13 @@ class DatabaseSeeder extends Seeder
                 'Directeur Général TAUF',
                 'Directeur Technique Chargé à la Formation',
                 'Directeur Technique Chargé à la Dictée',
-                'Directeur Technique Chargé à l’environnement',
+                "Directeur Technique Chargé à l'Environnement",
                 'Conseiller pédagogique TAUF',
                 'Conseillère jeunesse TAUF',
                 'Directeur Général',
                 'Directeur Technique à la Formation',
                 'Directeur Technique à la Dictée',
-                'Directeur Technique à l’environnement',
+                "Directeur Technique à l'Environnement",
             ])
             ->delete();
 
@@ -465,7 +465,6 @@ class DatabaseSeeder extends Seeder
                 ['name' => $member['name']],
                 $member + [
                     'group' => 'conseil',
-                    'photo' => 'images/placeholder.svg',
                     'is_active' => true,
                     'order' => $index,
                 ],
@@ -494,10 +493,10 @@ class DatabaseSeeder extends Seeder
         }
 
         $coordinators = [
-            ['name' => 'ABOUDOU Issifou', 'role' => 'Coordinateur départemental — Atacora'],
-            ['name' => 'THE-DJENI Aziz', 'role' => 'Coordinateur départemental — Donga'],
-            ['name' => 'MOUCOURE Hadi', 'role' => 'Coordinateur départemental — Borgou'],
-            ['name' => 'ANAGO Corneille', 'role' => 'Coordinateur départemental — Alibori'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Coordinateur départemental - Atacora', 'photo' => 'data/aboudou_isifou.jpeg'],
+            ['name' => 'THE-DJENI Aziz', 'role' => 'Coordinateur départemental - Donga', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'MOUCOURE Hadi', 'role' => 'Coordinateur départemental - Borgou', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'ANAGO Corneille', 'role' => 'Coordinateur départemental - Alibori', 'photo' => 'images/placeholder.svg'],
         ];
 
         TeamMember::where('group', 'volontaires')
@@ -514,7 +513,6 @@ class DatabaseSeeder extends Seeder
                 ['name' => $member['name'], 'group' => 'volontaires'],
                 $member + [
                     'group' => 'volontaires',
-                    'photo' => 'images/placeholder.svg',
                     'is_active' => true,
                     'order' => $index,
                 ],
