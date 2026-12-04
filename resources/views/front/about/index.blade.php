@@ -1,6 +1,7 @@
 @extends('layouts.front')
 
 @section('title', "À propos de l'ONG TAUF")
+@section('meta_description', "ONG TAUF : mission, vision, mot du président Narcisse SAMBIENI, organisation et bibliographie. Promotion des sciences et des mathématiques au Bénin.")
 
 @section('content')
     <x-front.banner

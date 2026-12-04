@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('title', 'Bibliographie du président · ONG TAUF')
-@section('meta_description', 'Parcours, publications, ouvrages et contributions du président de l’ONG TAUF.')
+@section('meta_description', 'Narcisse SAMBIENI — parcours, publications, ouvrages et contributions du président de l’ONG TAUF.')
 
 @section('content')
     <x-front.banner
