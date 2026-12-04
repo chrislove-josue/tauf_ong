@@ -76,7 +76,7 @@ class DatabaseSeeder extends Seeder
             'donation_info' => 'Vos dons financent nos programmes éducatifs et scientifiques : promotion des sciences et des mathématiques, Dictée PGL Bénin, Test TAUF, dotation en fournitures scolaires, accompagnement des écoles et des jeunes.',
             'donation_url' => '',
             'join_info' => "Rejoignez l'ONG TAUF en tant que bénévole, adhérent, stagiaire ou collaborateur. Votre énergie et vos compétences sont précieuses pour faire vivre nos programmes.",
-            'join_email' => 'recrutement@ongtauf.org',
+            'join_email' => 'ongtauf2022@gmail.com',
             'seo_keywords' => 'ONG TAUF, Narcisse SAMBIENI, président Narcisse SAMBIENI, sciences, mathématiques, éducation, Dictée PGL Bénin, Test TAUF, Bénin, ONG béninoise',
             'google_analytics' => '',
             'cookie_notice' => 'Ce site utilise des cookies pour améliorer votre expérience de navigation. En continuant, vous acceptez notre politique de confidentialité.',
