@@ -393,15 +393,24 @@ class DatabaseSeeder extends Seeder
         }
 
         $coordinators = [
-            ['name' => 'Coordinateur départemental Donga', 'role' => 'Coordinateur départemental — Donga'],
-            ['name' => 'Coordinateur départemental Atacora', 'role' => 'Coordinateur départemental — Atacora'],
-            ['name' => 'Coordinateur départemental Borgou', 'role' => 'Coordinateur départemental — Borgou'],
-            ['name' => 'Coordinateur départemental Alibori', 'role' => 'Coordinateur départemental — Alibori'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Coordinateur départemental — Atacora'],
+            ['name' => 'THE-DJENI Aziz', 'role' => 'Coordinateur départemental — Donga'],
+            ['name' => 'MOUCOURE Hadi', 'role' => 'Coordinateur départemental — Borgou'],
+            ['name' => 'ANAGO Corneille', 'role' => 'Coordinateur départemental — Alibori'],
         ];
+
+        TeamMember::where('group', 'volontaires')
+            ->whereIn('name', [
+                'Coordinateur départemental Donga',
+                'Coordinateur départemental Atacora',
+                'Coordinateur départemental Borgou',
+                'Coordinateur départemental Alibori',
+            ])
+            ->delete();
 
         foreach ($coordinators as $index => $member) {
             TeamMember::updateOrCreate(
-                ['name' => $member['name']],
+                ['name' => $member['name'], 'group' => 'volontaires'],
                 $member + [
                     'group' => 'volontaires',
                     'photo' => 'images/placeholder.svg',
