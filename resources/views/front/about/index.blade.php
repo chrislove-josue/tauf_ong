@@ -111,7 +111,7 @@
                 <div class="relative">
                     <div class="absolute -inset-2 rounded-full bg-gradient-to-br from-tauf-gold/40 to-tauf-green/20 blur-xl"></div>
                     <div class="relative overflow-hidden rounded-full bg-tauf-green-light shadow-xl ring-4 ring-tauf-gold/60">
-                        <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-48 w-48 object-cover">
+                        <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}" alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}" class="h-60 w-48 object-cover">
                     </div>
                 </div>
                 <p class="mt-5 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>

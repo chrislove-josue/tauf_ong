@@ -8,7 +8,7 @@
         <img src="{{ upload_url($member->photo, 'images/placeholder.svg') }}"
              alt="Photo de {{ $member->name }}"
              loading="lazy"
-             class="h-full w-full object-cover">
+             class="w-full object-cover">
     </div>
     <div class="flex h-28 flex-col justify-center overflow-hidden p-4">
         <h3 class="line-clamp-2 font-display font-bold text-tauf-ink">{{ $member->name }}</h3>
