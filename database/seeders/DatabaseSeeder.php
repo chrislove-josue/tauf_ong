@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
             'about_mission' => "L'ONG TAUF œuvre pour la promotion des sciences et des mathématiques et pour l'épanouissement des jeunes au Bénin, à travers des programmes éducatifs, culturels et sociaux : Dictée PGL Bénin, Test TAUF, formations et accompagnement des écoles.",
             'about_vision' => 'Un Bénin où chaque jeune maîtrise les sciences et les mathématiques, s\'exprime avec aisance et dispose des compétences pour bâtir son avenir.',
             'about_values' => "Éducation\nSciences\nMathématiques\nExcellence\nFrancophonie\nIntégrité\nEngagement\nSolidarité",
-            'president_name' => 'Président de l’ONG TAUF',
+            'president_name' => 'Narcisse SAMBIENI',
             'president_photo' => 'images/placeholder.svg',
             'president_bio' => "Le président de l’ONG TAUF accompagne depuis plusieurs années les jeunes, les enseignants et les acteurs de l’éducation au Bénin. Son parcours mêle engagement associatif, promotion des sciences et des mathématiques, et accompagnement de la jeunesse.\n\nPassionné par l’éducation et la transmission, il a contribué à la création et au développement de la Dictée PGL Bénin, du Test TAUF et des formations proposées par l’ONG. Il intervient régulièrement lors de conférences, panels et rencontres éducatives au Bénin et dans la francophonie.\n\nSon engagement vise à rendre les sciences et les mathématiques accessibles à tous les jeunes, à valoriser l’excellence et à encourager l’esprit d’initiative et l’entrepreneuriat.",
             'president_message' => "Chers jeunes, chers partenaires,\n\nL'ONG TAUF croit en votre potentiel. Les sciences et les mathématiques ne sont pas réservées à une élite : elles sont un langage universel, une clé pour comprendre le monde et pour agir sur lui. C'est cette conviction qui guide notre action au quotidien.\n\nQue vous soyez élève, étudiant, enseignant ou porteur de projet, je vous encourage à cultiver la curiosité, l'effort et le goût d'apprendre. Chaque pas compte. Chaque question posée est un progrès. Avec nos programmes — la Dictée PGL Bénin, le Test TAUF, nos formations — nous sommes à vos côtés pour vous accompagner, vous valoriser et vous ouvrir de nouvelles perspectives.\n\nEnsemble, faisons des sciences et des mathématiques une force accessible à tous, au service du Bénin et de son avenir.\n\nBien à vous,\nLe Président de l'ONG TAUF",
@@ -76,7 +76,7 @@ class DatabaseSeeder extends Seeder
             'donation_url' => '',
             'join_info' => "Rejoignez l'ONG TAUF en tant que bénévole, adhérent, stagiaire ou collaborateur. Votre énergie et vos compétences sont précieuses pour faire vivre nos programmes.",
             'join_email' => 'recrutement@ongtauf.org',
-            'seo_keywords' => 'ONG TAUF, sciences, mathématiques, éducation, Dictée PGL Bénin, Test TAUF, Bénin, ONG béninoise',
+            'seo_keywords' => 'ONG TAUF, Narcisse SAMBIENI, président Narcisse SAMBIENI, sciences, mathématiques, éducation, Dictée PGL Bénin, Test TAUF, Bénin, ONG béninoise',
             'google_analytics' => '',
             'cookie_notice' => 'Ce site utilise des cookies pour améliorer votre expérience de navigation. En continuant, vous acceptez notre politique de confidentialité.',
         ];
