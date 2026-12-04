@@ -37,7 +37,7 @@
         </div>
     </section>
 
-    <div id="programmes">
+    <div id="programmes" class="bg-white pt-8 sm:pt-12">
         @forelse ($programs as $program)
             @php
                 $hasCover = filled($program->cover) && ! str_starts_with($program->cover, 'images/placeholder');
