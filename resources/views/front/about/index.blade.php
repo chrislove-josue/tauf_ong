@@ -116,6 +116,9 @@
                 </div>
                 <p class="mt-5 font-display text-lg font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
                 <p class="text-sm text-tauf-gray">Président de l’ONG TAUF</p>
+                @if ($council->first()?->email)
+                    <a href="mailto:{{ $council->first()->email }}" class="mt-1 break-all text-xs font-medium text-tauf-green transition hover:underline">{{ $council->first()->email }}</a>
+                @endif
             </div>
             <div>
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>

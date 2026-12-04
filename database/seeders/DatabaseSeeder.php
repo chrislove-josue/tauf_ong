@@ -330,18 +330,25 @@ class DatabaseSeeder extends Seeder
         );
 
         $council = [
-            ['name' => 'Président TAUF', 'role' => 'Président'],
-            ['name' => 'Vice-président TAUF', 'role' => 'Vice-président'],
-            ['name' => 'Secrétaire générale TAUF', 'role' => 'Secrétaire générale'],
-            ['name' => 'Trésorier TAUF', 'role' => 'Trésorier'],
-            ['name' => 'Directeur Général TAUF', 'role' => 'Directeur Général'],
-            ['name' => 'Directeur Technique Chargé à la Formation', 'role' => 'Directeur Technique Chargé à la Formation'],
-            ['name' => 'Directeur Technique Chargé à la Dictée', 'role' => 'Directeur Technique Chargé à la Dictée'],
-            ['name' => 'Directeur Technique Chargé à l’environnement', 'role' => 'Directeur Technique Chargé à l’environnement'],
+            ['name' => 'SAMBIENI Narcisse', 'role' => 'Président du conseil d’administration', 'email' => 'narcissesambieni@gmail.com'],
+            ['name' => 'GNAGO Dopo François', 'role' => 'Secrétaire général'],
+            ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller à la dictée'],
+            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller à la formation'],
+            ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller à l’environnement'],
+            ['name' => 'YOA Mathieu', 'role' => 'Conseiller à l’engagement civique'],
         ];
 
         TeamMember::where('group', 'conseil')
             ->whereIn('name', [
+                'Président TAUF',
+                'Vice-président TAUF',
+                'Secrétaire générale TAUF',
+                'Trésorier TAUF',
+                'Directeur Général TAUF',
+                'Directeur Technique Chargé à la Formation',
+                'Directeur Technique Chargé à la Dictée',
+                'Directeur Technique Chargé à l’environnement',
                 'Conseiller pédagogique TAUF',
                 'Conseillère jeunesse TAUF',
                 'Directeur Général',
