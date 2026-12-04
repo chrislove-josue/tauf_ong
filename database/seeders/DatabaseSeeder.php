@@ -330,13 +330,13 @@ class DatabaseSeeder extends Seeder
         );
 
         $council = [
-            ['name' => 'SAMBIENI Narcisse', 'role' => 'Président du conseil d’administration', 'email' => 'narcissesambieni@gmail.com'],
+            ['name' => 'SAMBIENI Narcisse', 'role' => 'Fondateur, Président du conseil d’administration', 'email' => 'narcissesambieni@gmail.com'],
             ['name' => 'GNAGO Dopo François', 'role' => 'Secrétaire général'],
             ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général'],
-            ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller à la dictée'],
-            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller à la formation'],
-            ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller à l’environnement'],
-            ['name' => 'YOA Mathieu', 'role' => 'Conseiller à l’engagement civique'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller technique à la dictée'],
+            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation'],
+            ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller technique à l’environnement'],
+            ['name' => 'YOA Mathieu', 'role' => 'Conseiller technique à l’engagement civique'],
         ];
 
         TeamMember::where('group', 'conseil')

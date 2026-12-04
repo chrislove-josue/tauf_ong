@@ -23,7 +23,7 @@
                 </div>
                 <div class="mt-6 text-center lg:text-left">
                     <p class="font-display text-2xl font-bold text-tauf-ink">{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}</p>
-                    <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-tauf-green">Président de l’ONG TAUF</p>
+                    <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-tauf-green">Fondateur, Président du conseil d’administration</p>
                     <div class="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
                         <a href="{{ route('pages.show', ['page' => 'a-propos']) }}#mot-du-president" class="inline-flex items-center gap-1.5 rounded-full border border-tauf-green/30 bg-tauf-green-light px-4 py-2 text-xs font-semibold text-tauf-green transition hover:bg-tauf-green hover:text-white">
                             Mot d’encouragement
