@@ -18,7 +18,7 @@
                     <div class="relative overflow-hidden rounded-[2rem] bg-tauf-green-light shadow-xl ring-4 ring-tauf-gold/60">
                         <img src="{{ upload_url(tauf_setting('president_photo', 'images/placeholder.svg')) }}"
                              alt="{{ tauf_setting('president_name', 'Président de l’ONG TAUF') }}"
-                             class="h-72 w-72 object-cover">
+                             class="h-72 object-cover">
                     </div>
                 </div>
                 <div class="mt-6 text-center lg:text-left">
