@@ -17,7 +17,7 @@ trait HasPayment
     public function paymentStatusLabel(): string
     {
         return match ($this->payment_status) {
-            'paye' => 'Payé',
+            'paye' => 'Confirmé',
             'rejete' => 'Rejeté',
             default => 'En attente',
         };

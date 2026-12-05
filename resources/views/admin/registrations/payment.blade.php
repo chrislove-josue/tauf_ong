@@ -40,7 +40,7 @@
             <label for="payment-status" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Confirmé inscription</label>
             <select id="payment-status" name="payment_status" class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-tauf-green focus:outline-none">
                 <option value="en_attente" @selected($registration->payment_status === 'en_attente')>En attente</option>
-                <option value="paye" @selected($registration->payment_status === 'paye')>Payé</option>
+                <option value="paye" @selected($registration->payment_status === 'paye')>Confirmé</option>
                 <option value="rejete" @selected($registration->payment_status === 'rejete')>Rejeté</option>
             </select>
             @error('payment_status')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
