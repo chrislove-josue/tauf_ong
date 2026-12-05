@@ -84,11 +84,14 @@
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Classe</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['level'] }}</dd></div>
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">E-mail</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['email'] }}</dd></div>
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Contact du parent</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['phone'] }}</dd></div>
-                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Frais d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ config('registration.fee_label') }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Frais d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['amount'] ?? config('registration.fee_label') }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Moyen de paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_method'] ?? '—' }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Référence de paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_reference'] ?? '—' }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_status'] ?? 'En attente' }}</dd></div>
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
                     </dl>
 
-                    <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-5" />
+                    <p class="mt-5 text-sm text-tauf-gray">Votre paiement est en attente de vérification par l’équipe TAUF. Vous serez contacté(e) dès validation de l’inscription.</p>
 
                     <p class="mt-5 text-sm text-tauf-gray">Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel.</p>
                     <a href="{{ route('test.show', ['new' => 1]) }}" class="btn-outline mt-6">Inscrire une autre personne</a>
@@ -157,16 +160,14 @@
                     </div>
                 </div>
 
+                <x-front.payment-fields :amount="config('registration.fee_label')" />
+
                 <div class="flex flex-wrap items-center gap-4 border-t border-gray-100 pt-6">
                     <button type="submit" class="btn-primary">Confirmer mon inscription</button>
                     <span class="text-sm font-semibold text-tauf-green">Frais : {{ config('registration.fee_label') }}</span>
                     <span class="text-xs text-tauf-gray">Vos informations sont utilisées uniquement pour l’organisation du Test TAUF.</span>
                 </div>
             </form>
-
-            @unless ($registration)
-                <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
-            @endunless
         </div>
     </section>
 @endsection

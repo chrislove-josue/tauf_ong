@@ -24,5 +24,10 @@
                 <div class="sm:col-span-2"><dt class="text-tauf-gray">Formation</dt><dd class="font-semibold text-tauf-ink">{{ $registration->formation?->title ?: '—' }}</dd></div>
             </dl>
         </div>
+
+        @include('admin.registrations.payment', [
+            'registration' => $registration,
+            'action' => route('admin.formation-registrations.payment', $registration),
+        ])
     </div>
 @endsection

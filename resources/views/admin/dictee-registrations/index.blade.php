@@ -23,6 +23,7 @@
                     <p>{{ $registration->school }}</p>
                 </div>
                 <span class="rounded-full bg-tauf-cream px-3 py-1 text-xs font-semibold text-tauf-green">{{ $registration->level }}</span>
+                @include('admin.registrations.status-badge', ['registration' => $registration])
                 <span class="hidden text-xs text-tauf-gray sm:block">{{ $registration->created_at->format('d/m/Y H:i') }}</span>
                 <div class="flex shrink-0 items-center gap-2">
                     <a href="{{ route('admin.dictee-registrations.show', $registration) }}" class="rounded-lg bg-tauf-green-light px-3 py-1.5 text-xs font-semibold text-tauf-green">Voir</a>

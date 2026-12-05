@@ -27,5 +27,10 @@
                 <div><dt class="text-tauf-gray">Contact du parent</dt><dd class="font-semibold text-tauf-ink">{{ $registration->phone }}</dd></div>
             </dl>
         </div>
+
+        @include('admin.registrations.payment', [
+            'registration' => $registration,
+            'action' => route('admin.test-registrations.payment', $registration),
+        ])
     </div>
 @endsection

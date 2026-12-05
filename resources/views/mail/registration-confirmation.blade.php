@@ -21,7 +21,11 @@ L’équipe de l’ONG TAUF vous contactera au {{ $details['E-mail'] }} pour la 
 ---
 **Paiement des frais d’inscription : {{ $details['Frais d’inscription'] ?? config('registration.fee_label') }}**
 
-Réglez par Mobile Money au nom de **{{ tauf_setting('donation_account_name', 'ONG TAUF') }}** :
+@if (filled($details['Référence de paiement'] ?? null))
+Votre paiement déclaré ({{ $details['Moyen de paiement'] ?? 'Mobile Money' }}, référence **{{ $details['Référence de paiement'] }}**) est en attente de vérification par l’équipe TAUF.
+@endif
+
+Pour rappel, les paiements Mobile Money se font au nom de **{{ tauf_setting('donation_account_name', 'ONG TAUF') }}** :
 
 @foreach ($payments as $payment)
 - **{{ $payment['label'] }} :** {{ $payment['number'] }}
