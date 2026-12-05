@@ -46,6 +46,8 @@ Route::get('/bibliographie', [Front\PageController::class, 'bibliography'])->nam
 Route::redirect('/bibliographie-du-president', '/bibliographie', 301);
 Route::get('/test', [Front\TestController::class, 'show'])->name('test.show');
 Route::post('/test', [Front\TestController::class, 'store'])->name('test.store')->middleware('throttle:10,1');
+Route::get('/anciens-laureats-test-tauf', [Front\TestController::class, 'alumni'])->name('test.alumni');
+Route::post('/anciens-laureats-test-tauf', [Front\TestController::class, 'storeAlumni'])->name('test.alumni.store')->middleware('throttle:10,1');
 
 Route::get('/contact', [Front\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Front\ContactController::class, 'store'])->name('contact.store')->middleware('throttle:10,1');

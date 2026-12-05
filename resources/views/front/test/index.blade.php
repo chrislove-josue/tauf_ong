@@ -54,6 +54,7 @@
                 <p class="mt-6 text-sm text-tauf-gray">
                     Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel. Les frais d’inscription sont de {{ config('registration.fee_label') }} ; l’équipe vous contacte pour la suite du processus.
                 </p>
+                <a href="{{ route('test.alumni') }}" class="btn-outline mt-6">Je suis déjà lauréat(e) du Test TAUF</a>
             </div>
         </div>
     </section>

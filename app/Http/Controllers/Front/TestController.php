@@ -13,6 +13,85 @@ class TestController extends Controller
 {
     use HandlesUploads, SendsRegistrationConfirmations;
 
+    public function alumni(Request $request)
+    {
+        if ($request->has('new')) {
+            $request->session()->forget('test_alumni_registration');
+        }
+
+        return view('front.test.alumni', [
+            'registration' => session('test_alumni_registration'),
+        ]);
+    }
+
+    public function storeAlumni(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'prenoms' => ['required', 'string', 'max:150'],
+            'departement' => ['required', 'string', Rule::in(config('registration.departments'))],
+            'commune' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'max:30'],
+            'school' => ['nullable', 'string', 'max:150'],
+            'test_year' => ['required', 'integer', 'min:2000', 'max:'.now()->year],
+            'achievement' => ['nullable', 'string', 'max:150'],
+            'current_activity' => ['nullable', 'string', 'max:150'],
+        ], [
+            'name.required' => 'Veuillez indiquer votre nom.',
+            'prenoms.required' => 'Veuillez indiquer vos prénoms.',
+            'departement.required' => 'Veuillez choisir un département.',
+            'commune.required' => 'Veuillez indiquer votre commune.',
+            'email.required' => 'Veuillez indiquer votre adresse e-mail.',
+            'email.email' => 'Veuillez saisir une adresse e-mail valide.',
+            'phone.required' => 'Veuillez indiquer votre numéro de téléphone.',
+            'test_year.required' => 'Veuillez indiquer l’année de participation au Test TAUF.',
+        ]);
+
+        $registration = TestRegistration::create($validated + [
+            'registration_type' => 'laureat',
+            'level' => null,
+            'status' => 'inscrit',
+            'payment_status' => null,
+            'amount' => null,
+            'ip_address' => $request->ip(),
+        ]);
+
+        $emailSent = $this->sendRegistrationConfirmation(
+            $registration->email,
+            $registration->prenoms.' '.$registration->name,
+            'Réseau des anciens lauréats du Test TAUF',
+            [
+                'Nom' => $registration->name,
+                'Prénoms' => $registration->prenoms,
+                'Département' => $registration->departement,
+                'Commune' => $registration->commune,
+                'Établissement' => $registration->school,
+                'Année du Test TAUF' => (string) $registration->test_year,
+                'Distinction obtenue' => $registration->achievement,
+                'Activité actuelle' => $registration->current_activity,
+                'E-mail' => $registration->email,
+                'Téléphone' => $registration->phone,
+                'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
+            ],
+        );
+
+        return redirect()->route('test.alumni')->with('test_alumni_registration', [
+            'name' => $registration->name,
+            'prenoms' => $registration->prenoms,
+            'departement' => $registration->departement,
+            'commune' => $registration->commune,
+            'email' => $registration->email,
+            'phone' => $registration->phone,
+            'school' => $registration->school,
+            'test_year' => $registration->test_year,
+            'achievement' => $registration->achievement,
+            'current_activity' => $registration->current_activity,
+            'date' => $registration->created_at->format('d/m/Y à H:i'),
+            'email_sent' => $emailSent,
+        ]);
+    }
+
     public function show(Request $request)
     {
         if ($request->has('new')) {

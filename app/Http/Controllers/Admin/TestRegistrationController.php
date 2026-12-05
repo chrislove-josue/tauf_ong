@@ -49,13 +49,14 @@ class TestRegistrationController extends Controller
         $rows = TestRegistration::latest()->get()->map(fn (TestRegistration $registration) => [
             $registration->name,
             $registration->prenoms,
+            $registration->registration_type === 'laureat' ? 'Ancien lauréat' : 'Participant',
             $registration->departement,
             $registration->commune,
             $registration->school,
-            $registration->level,
+            $registration->registration_type === 'laureat' ? $registration->test_year : $registration->level,
             $registration->email,
             $registration->phone,
-            $registration->paymentMethodLabel().' — '.$registration->paymentStatusLabel(),
+            $registration->registration_type === 'laureat' ? 'Sans paiement' : $registration->paymentMethodLabel().' — '.$registration->paymentStatusLabel(),
             $registration->payment_reference,
             $registration->created_at->format('d/m/Y H:i'),
         ])->all();
