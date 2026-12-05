@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('title', 'Inscription au Test TAUF · ONG TAUF')
-@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du CM1 à la 3e. Frais : 1 300 F.')
+@section('meta_description', 'Inscrivez-vous au Test TAUF de l’ONG TAUF au Bénin : évaluation en présentiel des connaissances en sciences et mathématiques, du CM1 à la 3e. Frais : 1 200 F.')
 
 @section('content')
     <x-front.banner

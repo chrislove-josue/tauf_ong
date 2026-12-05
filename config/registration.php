@@ -2,7 +2,7 @@
 
 return [
     'fee' => 1300,
-    'fee_label' => '1 300 F',
+    'fee_label' => '1 200 F',
     'departments' => [
         'Donga',
         'Atacora',
