@@ -9,7 +9,7 @@ use Throwable;
 trait SendsRegistrationConfirmations
 {
     /**
-     * @param  array<string, string>  $details
+     * @param  array<string, string|null>  $details
      */
     protected function sendRegistrationConfirmation(
         string $email,
@@ -17,6 +17,8 @@ trait SendsRegistrationConfirmations
         string $program,
         array $details,
     ): bool {
+        $details = array_filter($details, fn ($value) => filled($value));
+
         try {
             Mail::to($email)->send(new RegistrationConfirmation($recipientName, $program, $details));
 

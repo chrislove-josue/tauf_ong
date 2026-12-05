@@ -8,8 +8,10 @@ use App\Models\TestRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -73,7 +75,6 @@ class TestRegistrationAndBibliographyTest extends TestCase
 
         Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('jean@example.com')
             && str_contains($mail->envelope()->subject, 'Test TAUF'));
-
         $this->assertDatabaseHas('test_registrations', [
             'name' => 'Jean Test',
             'prenoms' => 'Jean Claude',
@@ -104,6 +105,35 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('TS-45678');
     }
 
+    public function test_registration_accepts_a_payment_proof_without_reference(): void
+    {
+        Mail::fake();
+        Storage::fake('public');
+
+        $this->post(route('test.store'), [
+            'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
+            'email' => 'jean@example.com',
+            'phone' => '0123456789',
+            'level' => '3e',
+            'payment_method' => 'celtiis',
+            'payment_proof' => UploadedFile::fake()->image('recu.jpg'),
+        ])->assertRedirect(route('test.show'));
+
+        $registration = TestRegistration::firstOrFail();
+
+        $this->assertNull($registration->payment_reference);
+        $this->assertNotNull($registration->payment_proof);
+        Storage::disk('public')->assertExists($registration->payment_proof);
+
+        $this->get(route('test.show'))
+            ->assertOk()
+            ->assertSee('Capture ou reçu joint');
+    }
+
     public function test_registration_is_saved_when_confirmation_email_fails(): void
     {
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('SMTP indisponible'));
@@ -132,7 +162,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->post(route('test.store'), [
             'level' => 'Inconnu',
-        ])->assertSessionHasErrors(['name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level', 'payment_method', 'payment_reference']);
+        ])->assertSessionHasErrors(['name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level', 'payment_method', 'payment_reference', 'payment_proof']);
     }
 
     public function test_admin_can_see_registrations(): void

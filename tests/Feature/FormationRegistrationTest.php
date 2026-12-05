@@ -8,8 +8,10 @@ use App\Models\FormationRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class FormationRegistrationTest extends TestCase
@@ -37,7 +39,8 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
             ->assertSee('01 48 90 97 43')
-            ->assertSee('Référence de transaction');
+            ->assertSee('Référence de transaction')
+            ->assertSee('Capture ou reçu du paiement');
     }
 
     public function test_formation_registration_is_saved_and_confirmed(): void
@@ -85,12 +88,39 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('MP-12345');
     }
 
+    public function test_formation_registration_accepts_a_payment_proof_without_reference(): void
+    {
+        Mail::fake();
+        Storage::fake('public');
+
+        $formation = Formation::published()->firstOrFail();
+
+        $this->post(route('formations.registration.store', $formation), [
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+            'payment_method' => 'moov',
+            'payment_proof' => UploadedFile::fake()->image('recu.jpg'),
+        ])->assertRedirect(route('formations.show', $formation));
+
+        $registration = FormationRegistration::firstOrFail();
+
+        $this->assertNull($registration->payment_reference);
+        $this->assertNotNull($registration->payment_proof);
+        Storage::disk('public')->assertExists($registration->payment_proof);
+
+        $this->get(route('formations.show', $formation))
+            ->assertOk()
+            ->assertSee('Capture ou reçu joint');
+    }
+
     public function test_formation_registration_requires_name_prenoms_email_and_phone(): void
     {
         $formation = Formation::published()->firstOrFail();
 
         $this->post(route('formations.registration.store', $formation), [])
-            ->assertSessionHasErrors(['name', 'prenoms', 'email', 'phone', 'payment_method', 'payment_reference']);
+            ->assertSessionHasErrors(['name', 'prenoms', 'email', 'phone', 'payment_method', 'payment_reference', 'payment_proof']);
     }
 
     public function test_admin_can_see_formation_registrations(): void

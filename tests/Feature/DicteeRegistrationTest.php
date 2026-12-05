@@ -7,8 +7,10 @@ use App\Models\DicteeRegistration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class DicteeRegistrationTest extends TestCase
@@ -35,7 +37,8 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
             ->assertSee('01 48 90 97 43')
-            ->assertSee('Référence de transaction');
+            ->assertSee('Référence de transaction')
+            ->assertSee('Capture ou reçu du paiement');
     }
 
     public function test_dictee_registration_is_saved_and_confirmed(): void
@@ -86,6 +89,35 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('01 67 90 39 86')
             ->assertSee('01 48 90 97 43')
             ->assertSee('DT-98765');
+    }
+
+    public function test_dictee_registration_accepts_a_payment_proof_without_reference(): void
+    {
+        Mail::fake();
+        Storage::fake('public');
+
+        $this->post(route('dictee.registration.store'), [
+            'name' => 'Kofi Doe',
+            'prenoms' => 'Kofi Ami',
+            'departement' => 'Atacora',
+            'commune' => 'Natitingou',
+            'school' => 'École Sainte-Anne',
+            'email' => 'parent@example.com',
+            'phone' => '97876543',
+            'level' => 'CM2',
+            'payment_method' => 'mtn',
+            'payment_proof' => UploadedFile::fake()->image('recu.jpg'),
+        ])->assertRedirect(route('dictee'));
+
+        $registration = DicteeRegistration::firstOrFail();
+
+        $this->assertNull($registration->payment_reference);
+        $this->assertNotNull($registration->payment_proof);
+        Storage::disk('public')->assertExists($registration->payment_proof);
+
+        $this->get(route('dictee'))
+            ->assertOk()
+            ->assertSee('Capture ou reçu joint');
     }
 
     public function test_dictee_registration_rejects_other_departments_and_levels(): void
