@@ -21,7 +21,7 @@
                 <div class="hidden min-w-0 text-xs text-tauf-gray md:block">
                     <p>{{ $registration->departement }} · {{ $registration->commune }}</p>
                     <p>{{ $registration->school }}</p>
-                    <p>Parent : {{ $registration->phone }}</p>
+                    <p>{{ $registration->registration_type === 'laureat' ? 'Téléphone' : 'Parent' }} : {{ $registration->phone }}</p>
                 </div>
                 @if ($registration->level)
                     <span class="rounded-full bg-tauf-cream px-3 py-1 text-xs font-semibold text-tauf-green">{{ $registration->level }}</span>

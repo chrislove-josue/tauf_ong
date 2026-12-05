@@ -29,7 +29,9 @@
                 <div><dt class="text-tauf-gray">Département</dt><dd class="font-semibold text-tauf-ink">{{ $registration->departement }}</dd></div>
                 <div><dt class="text-tauf-gray">Commune</dt><dd class="font-semibold text-tauf-ink">{{ $registration->commune }}</dd></div>
                 <div><dt class="text-tauf-gray">Établissement</dt><dd class="font-semibold text-tauf-ink">{{ $registration->school }}</dd></div>
-                <div><dt class="text-tauf-gray">Classe</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level }}</dd></div>
+                @if ($registration->registration_type !== 'laureat')
+                    <div><dt class="text-tauf-gray">Classe</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level }}</dd></div>
+                @endif
                 <div><dt class="text-tauf-gray">E-mail</dt><dd class="font-semibold text-tauf-ink">{{ $registration->email }}</dd></div>
                 <div><dt class="text-tauf-gray">Contact du parent</dt><dd class="font-semibold text-tauf-ink">{{ $registration->phone }}</dd></div>
             </dl>
