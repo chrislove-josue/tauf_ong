@@ -19,6 +19,12 @@
             <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                 <div><dt class="text-tauf-gray">Nom</dt><dd class="font-semibold text-tauf-ink">{{ $registration->name }}</dd></div>
                 <div><dt class="text-tauf-gray">Prénoms</dt><dd class="font-semibold text-tauf-ink">{{ $registration->prenoms }}</dd></div>
+                @if ($registration->registration_type === 'laureat')
+                    <div><dt class="text-tauf-gray">Profil</dt><dd class="font-semibold text-tauf-ink">Ancien lauréat du Test TAUF</dd></div>
+                    <div><dt class="text-tauf-gray">Année du Test TAUF</dt><dd class="font-semibold text-tauf-ink">{{ $registration->test_year }}</dd></div>
+                    <div><dt class="text-tauf-gray">Distinction obtenue</dt><dd class="font-semibold text-tauf-ink">{{ $registration->achievement ?: '—' }}</dd></div>
+                    <div><dt class="text-tauf-gray">Activité actuelle</dt><dd class="font-semibold text-tauf-ink">{{ $registration->current_activity ?: '—' }}</dd></div>
+                @endif
                 <div><dt class="text-tauf-gray">Département</dt><dd class="font-semibold text-tauf-ink">{{ $registration->departement }}</dd></div>
                 <div><dt class="text-tauf-gray">Commune</dt><dd class="font-semibold text-tauf-ink">{{ $registration->commune }}</dd></div>
                 <div><dt class="text-tauf-gray">Établissement</dt><dd class="font-semibold text-tauf-ink">{{ $registration->school }}</dd></div>
@@ -28,9 +34,11 @@
             </dl>
         </div>
 
-        @include('admin.registrations.payment', [
-            'registration' => $registration,
-            'action' => route('admin.test-registrations.payment', $registration),
-        ])
+        @if ($registration->registration_type !== 'laureat')
+            @include('admin.registrations.payment', [
+                'registration' => $registration,
+                'action' => route('admin.test-registrations.payment', $registration),
+            ])
+        @endif
     </div>
 @endsection

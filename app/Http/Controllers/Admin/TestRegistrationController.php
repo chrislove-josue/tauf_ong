@@ -63,7 +63,7 @@ class TestRegistrationController extends Controller
 
         return $this->downloadRegistrationsPdf(
             'Inscriptions au Test TAUF',
-            ['Nom', 'Prénoms', 'Département', 'Commune', 'Établissement', 'Classe', 'E-mail', 'Contact du parent', 'Paiement', 'Référence', 'Date d’inscription'],
+            ['Nom', 'Prénoms', 'Type', 'Département', 'Commune', 'Établissement', 'Classe / Année', 'E-mail', 'Téléphone', 'Paiement', 'Référence', 'Date d’inscription'],
             $rows,
             'inscriptions-test-tauf-'.now()->format('Y-m-d').'.pdf',
         );

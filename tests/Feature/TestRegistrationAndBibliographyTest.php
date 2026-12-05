@@ -158,6 +158,45 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('L’e-mail de confirmation n’a pas pu être envoyé');
     }
 
+    public function test_alumni_page_can_register_without_payment(): void
+    {
+        Mail::fake();
+
+        $this->get(route('test.alumni'))
+            ->assertOk()
+            ->assertSee('Anciens lauréats du Test TAUF')
+            ->assertSee('Renseignez votre parcours');
+
+        $this->post(route('test.alumni.store'), [
+            'name' => 'Sossou',
+            'prenoms' => 'Aline',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'Collège Moderne',
+            'test_year' => 2023,
+            'achievement' => 'Lauréate départementale',
+            'current_activity' => 'Étudiante en sciences',
+            'email' => 'aline@example.com',
+            'phone' => '0198765432',
+        ])->assertRedirect(route('test.alumni'));
+
+        $this->assertDatabaseHas('test_registrations', [
+            'name' => 'Sossou',
+            'prenoms' => 'Aline',
+            'registration_type' => 'laureat',
+            'test_year' => 2023,
+            'achievement' => 'Lauréate départementale',
+            'email' => 'aline@example.com',
+            'payment_status' => null,
+        ]);
+
+        $this->get(route('test.alumni'))
+            ->assertOk()
+            ->assertSee('Votre inscription est enregistrée')
+            ->assertSee('Aline Sossou')
+            ->assertSee('Lauréate départementale');
+    }
+
     public function test_registration_requires_name_email_and_valid_level(): void
     {
         $this->post(route('test.store'), [

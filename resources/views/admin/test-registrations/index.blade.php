@@ -26,6 +26,9 @@
                 @if ($registration->level)
                     <span class="rounded-full bg-tauf-cream px-3 py-1 text-xs font-semibold text-tauf-green">{{ $registration->level }}</span>
                 @endif
+                @if ($registration->registration_type === 'laureat')
+                    <span class="rounded-full bg-tauf-gold/15 px-3 py-1 text-xs font-semibold text-tauf-green">Ancien lauréat · {{ $registration->test_year }}</span>
+                @endif
                 @if ($registration->payment_proof)
                     @include('admin.registrations.proof', ['registration' => $registration])
                 @endif
