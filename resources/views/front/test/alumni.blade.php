@@ -32,7 +32,7 @@
                     @if ($registration['achievement'] ?? false)<div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Distinction obtenue</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['achievement'] }}</dd></div>@endif
                     @if ($registration['current_activity'] ?? false)<div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Activité actuelle</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['current_activity'] }}</dd></div>@endif
                 </dl>
-                <a href="{{ route('test.alumni', ['new' => 1]) }}" class="btn-outline mt-6">Inscrire une autre personne</a>
+                <a href="{{ route('test.alumni', ['new' => 1]) }}" class="btn-outline mt-6 bg-tauf-green">Inscrire une autre personne</a>
             </div>
         @endif
 

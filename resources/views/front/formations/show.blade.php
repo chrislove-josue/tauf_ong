@@ -87,7 +87,7 @@
 
                         <p class="mt-5 text-sm text-tauf-gray">Votre paiement est en attente de vérification par l’équipe TAUF. Vous serez contacté(e) dès validation de l’inscription.</p>
 
-                        <a href="{{ route('formations.show', $formation) }}?new=1#inscription" class="btn-outline mt-6">Inscrire une autre personne</a>
+                        <a href="{{ route('formations.show', $formation) }}?new=1#inscription" class="btn-outline mt-6 bg-tauf-green">Inscrire une autre personne</a>
                     </div>
                 </div>
             @endif

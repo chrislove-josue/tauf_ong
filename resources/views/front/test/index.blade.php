@@ -98,7 +98,7 @@
                     <p class="mt-5 text-sm text-tauf-gray">Votre paiement est en attente de vérification par l’équipe TAUF. Vous serez contacté(e) dès validation de l’inscription.</p>
 
                     <p class="mt-5 text-sm text-tauf-gray">Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel.</p>
-                    <a href="{{ route('test.show', ['new' => 1]) }}" class="btn-outline mt-6">Inscrire une autre personne</a>
+                    <a href="{{ route('test.show', ['new' => 1]) }}" class="btn-outline mt-6 bg-tauf-green">Inscrire une autre personne</a>
                 </div>
             </div>
         @endif
