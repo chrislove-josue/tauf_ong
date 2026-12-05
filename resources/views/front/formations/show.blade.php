@@ -79,6 +79,9 @@
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Frais d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['amount'] ?? config('registration.fee_label') }}</dd></div>
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Moyen de paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_method'] ?? '—' }}</dd></div>
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Référence de paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_reference'] ?? '—' }}</dd></div>
+                            @if ($registration['payment_proof'] ?? false)
+                                <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Justificatif</dt><dd class="mt-0.5 font-semibold text-tauf-ink">Capture ou reçu joint</dd></div>
+                            @endif
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_status'] ?? 'En attente' }}</dd></div>
                         </dl>
 

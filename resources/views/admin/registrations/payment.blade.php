@@ -20,6 +20,16 @@
         <div><dt class="text-tauf-gray">Référence</dt><dd class="font-semibold text-tauf-ink">{{ $registration->payment_reference ?: '—' }}</dd></div>
         <div><dt class="text-tauf-gray">Montant</dt><dd class="font-semibold text-tauf-ink">{{ $registration->amount ? number_format($registration->amount, 0, ',', ' ').' F' : config('registration.fee_label') }}</dd></div>
         <div><dt class="text-tauf-gray">Confirmé le</dt><dd class="font-semibold text-tauf-ink">{{ $registration->paid_at?->format('d/m/Y à H:i') ?: '—' }}</dd></div>
+        <div class="sm:col-span-2">
+            <dt class="text-tauf-gray">Justificatif</dt>
+            <dd class="font-semibold text-tauf-ink">
+                @if ($registration->payment_proof)
+                    <a href="{{ upload_url($registration->payment_proof) }}" target="_blank" rel="noopener" class="text-tauf-green underline">Voir la capture ou le reçu joint</a>
+                @else
+                    —
+                @endif
+            </dd>
+        </div>
     </dl>
 
     <form method="POST" action="{{ $action }}" class="mt-5 flex flex-wrap items-end gap-3 border-t border-gray-100 pt-5">
