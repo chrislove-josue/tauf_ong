@@ -76,7 +76,10 @@
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Contact</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['phone'] }}</dd></div>
                             <div class="rounded-xl bg-tauf-cream px-4 py-3 sm:col-span-2"><dt class="text-xs text-tauf-gray">Formation</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['formation'] }}</dd></div>
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
+                            <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Frais d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ config('registration.fee_label') }}</dd></div>
                         </dl>
+
+                        <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
 
                         <a href="{{ route('formations.show', $formation) }}?new=1#inscription" class="btn-outline mt-6">Inscrire une autre personne</a>
                     </div>
@@ -118,6 +121,10 @@
                         <button type="submit" class="btn-primary">Confirmer mon inscription</button>
                     </div>
                 </form>
+
+                @unless ($registration)
+                    <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
+                @endunless
             </div>
         </div>
     </section>

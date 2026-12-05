@@ -99,6 +99,8 @@
                             <div class="rounded-xl bg-tauf-cream px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
                         </dl>
 
+                        <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
+
                         <a href="{{ route('dictee', ['new' => 1]) }}#inscription" class="btn-outline mt-6">Inscrire un autre élève</a>
                     </div>
                 </div>
@@ -170,6 +172,10 @@
                         <span class="text-sm font-semibold text-tauf-green">Frais : {{ config('registration.fee_label') }}</span>
                     </div>
                 </form>
+
+                @unless ($registration)
+                    <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
+                @endunless
             </div>
         </div>
     </section>

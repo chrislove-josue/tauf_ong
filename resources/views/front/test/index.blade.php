@@ -88,6 +88,8 @@
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
                     </dl>
 
+                    <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-5" />
+
                     <p class="mt-5 text-sm text-tauf-gray">Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel.</p>
                     <a href="{{ route('test.show', ['new' => 1]) }}" class="btn-outline mt-6">Inscrire une autre personne</a>
                 </div>
@@ -161,6 +163,10 @@
                     <span class="text-xs text-tauf-gray">Vos informations sont utilisées uniquement pour l’organisation du Test TAUF.</span>
                 </div>
             </form>
+
+            @unless ($registration)
+                <x-front.payment-methods :amount="config('registration.fee_label')" class="mt-6" />
+            @endunless
         </div>
     </section>
 @endsection

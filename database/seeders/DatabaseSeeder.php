@@ -392,10 +392,38 @@ class DatabaseSeeder extends Seeder
 
     protected function partners(): void
     {
-        Partner::updateOrCreate(
-            ['name' => 'Partenaire à confirmer'],
-            ['logo' => 'images/placeholder.svg', 'category' => 'Institutionnel', 'is_active' => true, 'order' => 0],
-        );
+        Partner::whereIn('name', [
+            'Partenaire à confirmer',
+            "Ministère de l'Éducation",
+            'Ambassade de France',
+            'Francophonie',
+            'Fondation partenaire',
+            'Entreprise mécène',
+            'Université partenaire',
+        ])->delete();
+
+        $partners = [
+            ['name' => 'Fondation PGL', 'category' => 'Éducatif'],
+            ['name' => 'NSIA Fondation', 'category' => 'Financier'],
+            ['name' => 'Librairie Le Logos', 'category' => 'Librairie'],
+            ['name' => 'Restaurant Le Moment', 'category' => 'Restauration'],
+            ['name' => 'Tata Média TV', 'category' => 'Média'],
+            ['name' => 'Radio Deema', 'category' => 'Média'],
+            ['name' => 'Mairie de Parakou', 'category' => 'Institutionnel'],
+            ['name' => 'Université de Parakou', 'category' => 'Académique'],
+            ['name' => 'CEG Nima', 'category' => 'Établissement scolaire'],
+            ['name' => 'FEDAPE', 'category' => "Fédération des parents d'élèves du Borgou"],
+        ];
+
+        foreach ($partners as $index => $partner) {
+            Partner::updateOrCreate(
+                ['name' => $partner['name']],
+                $partner + [
+                    'is_active' => true,
+                    'order' => $index,
+                ],
+            );
+        }
     }
 
     protected function testimonials(): void

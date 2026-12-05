@@ -43,6 +43,7 @@ class FormationRegistrationController extends Controller
                 'E-mail' => $registration->email,
                 'Contact' => $registration->phone,
                 'Formation' => $formation->title,
+                'Frais d’inscription' => config('registration.fee_label'),
                 'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
             ],
         );
