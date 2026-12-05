@@ -50,7 +50,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('Référence de transaction');
     }
 
     public function test_registration_is_saved_and_confirmed(): void
@@ -66,6 +67,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'email' => 'jean@example.com',
             'phone' => '0123456789',
             'level' => '3e',
+            'payment_method' => 'celtiis',
+            'payment_reference' => 'TS-45678',
         ])->assertRedirect(route('test.show'));
 
         Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('jean@example.com')
@@ -81,6 +84,10 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'phone' => '0123456789',
             'level' => '3e',
             'status' => 'inscrit',
+            'payment_method' => 'celtiis',
+            'payment_reference' => 'TS-45678',
+            'payment_status' => 'en_attente',
+            'amount' => config('registration.fee'),
         ]);
 
         $this->get(route('test.show'))
@@ -93,7 +100,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('TS-45678');
     }
 
     public function test_registration_is_saved_when_confirmation_email_fails(): void
@@ -109,6 +117,8 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'email' => 'jean@example.com',
             'phone' => '0123456789',
             'level' => '3e',
+            'payment_method' => 'celtiis',
+            'payment_reference' => 'TS-45678',
         ])->assertRedirect(route('test.show'));
 
         $this->assertDatabaseHas('test_registrations', ['email' => 'jean@example.com']);
@@ -122,7 +132,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
     {
         $this->post(route('test.store'), [
             'level' => 'Inconnu',
-        ])->assertSessionHasErrors(['name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level']);
+        ])->assertSessionHasErrors(['name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level', 'payment_method', 'payment_reference']);
     }
 
     public function test_admin_can_see_registrations(): void
@@ -156,9 +166,38 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Jean Claude')
             ->assertSee('Donga')
             ->assertSee('Contact du parent')
+            ->assertSee('Paiement')
+            ->assertSee('En attente')
             ->assertDontSee('Supprimer cette inscription')
             ->assertDontSee('Statut')
             ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_validate_a_test_payment(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        $registration = TestRegistration::create([
+            'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
+            'email' => 'jean@example.com',
+            'phone' => '0123456789',
+            'level' => '3e',
+            'payment_method' => 'celtiis',
+            'payment_reference' => 'TS-45678',
+        ]);
+
+        $this->actingAs($admin)
+            ->patch(route('admin.test-registrations.payment', $registration), ['payment_status' => 'paye'])
+            ->assertRedirect(route('admin.test-registrations.show', $registration));
+
+        $registration->refresh();
+
+        $this->assertSame('paye', $registration->payment_status);
+        $this->assertNotNull($registration->paid_at);
     }
 
     public function test_admin_can_export_test_registrations_to_pdf(): void

@@ -34,7 +34,8 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('Référence de transaction');
     }
 
     public function test_dictee_registration_is_saved_and_confirmed(): void
@@ -83,7 +84,8 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('DT-98765');
     }
 
     public function test_dictee_registration_rejects_other_departments_and_levels(): void
