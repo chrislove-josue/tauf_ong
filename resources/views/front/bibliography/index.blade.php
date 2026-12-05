@@ -44,7 +44,7 @@
                 <h2 class="section-title">Le parcours du président</h2>
                 <div class="prose-tauf mt-6 max-w-3xl">
                     @foreach (array_filter(explode("\n\n", tauf_setting('president_bio', ''))) as $paragraph)
-                        <p>{{ $paragraph }}</p>
+                        <p @class(['text-lg font-semibold text-tauf-ink' => $loop->first, 'mt-3' => ! $loop->first])>{{ $paragraph }}</p>
                     @endforeach
                 </div>
             </div>

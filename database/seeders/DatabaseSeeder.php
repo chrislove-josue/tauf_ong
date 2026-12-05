@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
             'president_name' => 'Narcisse SAMBIENI',
             'president_email' => 'narcissesambieni@gmail.com',
             'president_photo' => 'data/president_tauf.png',
-            'president_bio' => "Le président de l’ONG TAUF accompagne depuis plusieurs années les jeunes, les enseignants et les acteurs de l’éducation au Bénin. Son parcours mêle engagement associatif, promotion des sciences et des mathématiques, et accompagnement de la jeunesse.\n\nPassionné par l’éducation et la transmission, il a contribué à la création et au développement de la Dictée PGL Bénin, du Test TAUF et des formations proposées par l’ONG. Il intervient régulièrement lors de conférences, panels et rencontres éducatives au Bénin et dans la francophonie.\n\nSon engagement vise à rendre les sciences et les mathématiques accessibles à tous les jeunes, à valoriser l’excellence et à encourager l’esprit d’initiative et l’entrepreneuriat.",
+            'president_bio' => "Narcisse SAMBIENI : un jeune leader engagé pour le développement durable\n\nDe l’engagement associatif à la coopération internationale, Narcisse SAMBIENI incarne une jeunesse béninoise ambitieuse, déterminée à transformer les idées en actions concrètes.\n\nTitulaire d’une licence en économie, option Analyse des politiques économiques, obtenue à la Faculté des Sciences Économiques et de Gestion de l’Université de Parakou (FASEG-UP) en 2018, Narcisse SAMBIENI s’engage très tôt dans le monde associatif.\n\nLe 11 novembre 2021, il fonde l’ONG TAUF (Tout Arbre, Une Forêt), portée par une vision ambitieuse : « Passer du désert à la forêt ». À travers cette organisation, il œuvre pour la protection de l’environnement, la promotion de l’éducation et l’entrepreneuriat des jeunes.\n\nSous son leadership, TAUF développe plusieurs initiatives, notamment le reboisement dans les établissements scolaires et le Test TAUF dans le nord du Bénin. Il privilégie une gouvernance axée sur les résultats, le travail en équipe et la valorisation des compétences. Son engagement contribue également à la construction de partenariats avec le ministère des Enseignements maternel et primaire, le ministère chargé des enseignements secondaires et la mairie de Parakou.\n\nEn décembre 2024, une audience avec le président de la Fondation PGL à Cotonou marque un tournant dans son parcours. Cette rencontre ouvre la voie au déploiement du projet Dictée PGL au Bénin et le conduit au Canada en mai 2026, dans le cadre de cette dynamique de coopération éducative.\n\nSoucieux de renforcer ses compétences en gestion des organisations et des projets de développement, il obtient en juin 2026 un Master en Management des projets à l’École Supérieure de Gestion et de Technologie (ESGT) de Cotonou, avec la mention Très Bien.\n\nFort de 05 années d’expérience dans le secteur associatif et l’entrepreneuriat des jeunes, ainsi que de 05 années à la présidence du Conseil d’administration d’une ONG, Narcisse SAMBIENI poursuit son engagement en faveur d’un développement inclusif et durable.\n\nAu-delà des diplômes et des responsabilités, son parcours traduit une conviction profonde : le changement durable commence par une vision, se construit par l’engagement et se concrétise par l’action.\n\n« Passer du désert à la forêt » : bien plus qu’une devise, une vision pour l’avenir.",
             'president_message' => "Chers jeunes, chers partenaires,\n\nL'ONG TAUF croit en votre potentiel. Les sciences et les mathématiques ne sont pas réservées à une élite : elles sont un langage universel, une clé pour comprendre le monde et pour agir sur lui. C'est cette conviction qui guide notre action au quotidien.\n\nQue vous soyez élève, étudiant, enseignant ou porteur de projet, je vous encourage à cultiver la curiosité, l'effort et le goût d'apprendre. Chaque pas compte. Chaque question posée est un progrès. Avec nos programmes — la Dictée PGL Bénin, le Test TAUF, nos formations — nous sommes à vos côtés pour vous accompagner, vous valoriser et vous ouvrir de nouvelles perspectives.\n\nEnsemble, faisons des sciences et des mathématiques une force accessible à tous, au service du Bénin et de son avenir.\n\nBien à vous,\nLe Président de l'ONG TAUF",
             'footer_text' => 'ONG TAUF — Sciences, mathématiques et éducation. Dictée PGL Bénin, Test TAUF et formations.',
             'registration_number' => 'ONG-365786',
@@ -441,8 +441,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général', 'photo' => 'data/GUEDEGUE_Awesso.png'],
             ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller technique à la dictée', 'photo' => 'data/aboudou_isifou.jpeg'],
             ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation', 'photo' => 'images/placeholder.svg'],
-            ['name' => 'SABI NANTA Djibril', 'role' => "Conseiller technique à l'environnement", 'photo' => 'images/placeholder.svg'],
-            ['name' => 'YOA Mathieu', 'role' => "Conseiller technique à l'engagement civique", 'photo' => 'data/YOA_Mathieu.png'],
+            ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller technique à l’environnement', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'YOA Mathieu', 'role' => 'Conseiller technique à l’engagement civique', 'photo' => 'data/YOA_Mathieu.png'],
         ];
 
         TeamMember::where('group', 'conseil')
@@ -497,10 +497,10 @@ class DatabaseSeeder extends Seeder
         }
 
         $coordinators = [
-            ['name' => 'ABOUDOU Issifou', 'role' => 'Coordinateur départemental - Atacora', 'photo' => 'data/aboudou_isifou.jpeg'],
-            ['name' => 'THE-DJENI Aziz', 'role' => 'Coordinateur départemental - Donga', 'photo' => 'images/placeholder.svg'],
-            ['name' => 'MOUCOURE Hadi', 'role' => 'Coordinateur départemental - Borgou', 'photo' => 'images/placeholder.svg'],
-            ['name' => 'ANAGO Corneille', 'role' => 'Coordinateur départemental - Alibori', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'ABOUDOU Issifou', 'role' => 'Coordinateur départemental — Atacora', 'photo' => 'data/aboudou_isifou.jpeg'],
+            ['name' => 'THE-DJENI Aziz', 'role' => 'Coordinateur départemental — Donga', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'MOUCOURE Hadi', 'role' => 'Coordinateur départemental — Borgou', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'ANAGO Corneille', 'role' => 'Coordinateur départemental — Alibori', 'photo' => 'images/placeholder.svg'],
         ];
 
         TeamMember::where('group', 'volontaires')
