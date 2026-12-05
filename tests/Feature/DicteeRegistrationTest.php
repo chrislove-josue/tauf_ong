@@ -30,7 +30,11 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('action="'.route('dictee.registration.store').'"', false)
             ->assertSee('1 300 F')
             ->assertSee('CM1')
-            ->assertSee('CM2');
+            ->assertSee('CM2')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_dictee_registration_is_saved_and_confirmed(): void
@@ -69,7 +73,11 @@ class DicteeRegistrationTest extends TestCase
             ->assertSee('Un e-mail de confirmation a été envoyé à parent@example.com')
             ->assertSee('Kofi Ami')
             ->assertSee('Contact du parent')
-            ->assertSee('1 300 F');
+            ->assertSee('1 300 F')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_dictee_registration_rejects_other_departments_and_levels(): void

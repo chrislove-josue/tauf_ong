@@ -46,7 +46,11 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Inscription au Test TAUF')
             ->assertSee('Renseignez vos informations')
             ->assertDontSee('Question 1')
-            ->assertDontSee('Voir mon résultat');
+            ->assertDontSee('Voir mon résultat')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_registration_is_saved_and_confirmed(): void
@@ -85,7 +89,11 @@ class TestRegistrationAndBibliographyTest extends TestCase
             ->assertSee('Un e-mail de confirmation a été envoyé à jean@example.com')
             ->assertSee('Jean Claude')
             ->assertSee('Donga')
-            ->assertSee('Contact du parent');
+            ->assertSee('Contact du parent')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_registration_is_saved_when_confirmation_email_fails(): void

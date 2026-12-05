@@ -32,7 +32,11 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('Inscription à une formation')
             ->assertSee('action="'.route('formations.registration.store', $formation).'"', false)
             ->assertSee('Prénoms')
-            ->assertSee('Contact');
+            ->assertSee('Contact')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_formation_registration_is_saved_and_confirmed(): void
@@ -65,7 +69,12 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('Votre inscription est enregistrée')
             ->assertSee('Un e-mail de confirmation a été envoyé à aminata@example.com')
             ->assertSee('Aminata Alice')
-            ->assertSee($formation->title);
+            ->assertSee($formation->title)
+            ->assertSee('1 300 F')
+            ->assertSee('Paiement des frais d’inscription')
+            ->assertSee('01 95 06 78 43')
+            ->assertSee('01 67 90 39 86')
+            ->assertSee('01 48 90 97 43');
     }
 
     public function test_formation_registration_requires_name_prenoms_email_and_phone(): void
