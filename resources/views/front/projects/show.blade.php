@@ -45,9 +45,9 @@
                         <h2 class="section-title mb-4 !text-2xl">Galerie</h2>
                         <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                             @foreach ($project->gallery as $image)
-                                <a href="{{ upload_url($image) }}" target="_blank" class="overflow-hidden rounded-2xl">
-                                    <img src="{{ upload_url($image) }}" alt="" class="h-40 w-full object-cover transition hover:scale-105">
-                                </a>
+                                <button type="button" data-image-modal="{{ upload_url($image) }}" data-image-title="{{ $project->title }}" class="block w-full overflow-hidden rounded-2xl">
+                                    <img src="{{ upload_url($image) }}" alt="{{ $project->title }}" class="h-40 w-full object-cover transition hover:scale-105">
+                                </button>
                             @endforeach
                         </div>
                     </div>

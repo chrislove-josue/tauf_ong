@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initAdminSidebar();
     initTestimonialSlider();
     initVideoModals();
+    initImageModals();
 });
 
 function initTestimonialSlider() {
@@ -459,6 +460,57 @@ function initVideoModals() {
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+    });
+}
+
+function initImageModals() {
+    const overlay = document.querySelector('[data-image-modal-overlay]');
+    if (!overlay) return;
+
+    const image = overlay.querySelector('[data-image-modal-target]');
+    const titleEl = overlay.querySelector('[data-image-modal-title]');
+    const closeBtn = overlay.querySelector('[data-image-modal-close]');
+    let lastFocus = null;
+
+    const open = (src, title) => {
+        if (!src) return;
+
+        lastFocus = document.activeElement;
+        image.src = src;
+        image.alt = title || 'Aperçu de l’image';
+
+        if (titleEl) {
+            titleEl.textContent = title || '';
+            titleEl.classList.toggle('hidden', !title);
+        }
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        closeBtn.focus();
+    };
+
+    const close = () => {
+        image.src = '';
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        lastFocus?.focus();
+    };
+
+    document.querySelectorAll('[data-image-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            open(trigger.dataset.imageModal, trigger.dataset.imageTitle);
+        });
+    });
+
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) close();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !overlay.classList.contains('hidden')) close();
     });
 }
 

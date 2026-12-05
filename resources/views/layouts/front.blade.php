@@ -81,5 +81,7 @@
             <p data-video-title class="mt-3 text-center font-display text-sm font-bold text-white/90"></p>
         </div>
     </div>
+
+    @include('partials.media-lightbox')
 </body>
 </html>

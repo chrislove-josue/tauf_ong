@@ -19,9 +19,9 @@
         @else
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 @foreach ($album->images as $image)
-                    <a href="{{ upload_url($image->file_path) }}" target="_blank" class="group overflow-hidden rounded-2xl">
+                    <button type="button" data-image-modal="{{ upload_url($image->file_path) }}" data-image-title="{{ $image->alt ?: $image->title }}" class="group block w-full overflow-hidden rounded-2xl">
                         <img src="{{ upload_url($image->file_path) }}" alt="{{ $image->alt ?: $image->title }}" class="h-44 w-full object-cover transition duration-500 group-hover:scale-105">
-                    </a>
+                    </button>
                 @endforeach
             </div>
         @endif

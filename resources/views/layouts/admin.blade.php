@@ -75,5 +75,7 @@
             @yield('content')
         </main>
     </div>
+
+    @include('partials.media-lightbox')
 </body>
 </html>
