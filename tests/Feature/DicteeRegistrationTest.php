@@ -50,6 +50,8 @@ class DicteeRegistrationTest extends TestCase
             'email' => 'parent@example.com',
             'phone' => '97876543',
             'level' => 'CM2',
+            'payment_method' => 'mtn',
+            'payment_reference' => 'DT-98765',
         ])->assertRedirect(route('dictee'));
 
         Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('parent@example.com')
@@ -65,6 +67,10 @@ class DicteeRegistrationTest extends TestCase
             'phone' => '97876543',
             'level' => 'CM2',
             'status' => 'inscrit',
+            'payment_method' => 'mtn',
+            'payment_reference' => 'DT-98765',
+            'payment_status' => 'en_attente',
+            'amount' => config('registration.fee'),
         ]);
 
         $this->get(route('dictee'))
@@ -118,9 +124,38 @@ class DicteeRegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('Contact du parent')
             ->assertSee('CM2')
+            ->assertSee('Paiement')
+            ->assertSee('En attente')
             ->assertDontSee('Supprimer cette inscription')
             ->assertDontSee('Statut')
             ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_validate_a_dictee_payment(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        $registration = DicteeRegistration::create([
+            'name' => 'Kofi Doe',
+            'prenoms' => 'Kofi Ami',
+            'departement' => 'Atacora',
+            'commune' => 'Natitingou',
+            'school' => 'École Sainte-Anne',
+            'email' => 'parent@example.com',
+            'phone' => '97876543',
+            'level' => 'CM2',
+            'payment_method' => 'mtn',
+            'payment_reference' => 'DT-98765',
+        ]);
+
+        $this->actingAs($admin)
+            ->patch(route('admin.dictee-registrations.payment', $registration), ['payment_status' => 'paye'])
+            ->assertRedirect(route('admin.dictee-registrations.show', $registration));
+
+        $registration->refresh();
+
+        $this->assertSame('paye', $registration->payment_status);
+        $this->assertNotNull($registration->paid_at);
     }
 
     public function test_admin_can_export_dictee_registrations_to_pdf(): void

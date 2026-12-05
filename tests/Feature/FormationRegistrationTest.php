@@ -36,7 +36,8 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('Référence de transaction');
     }
 
     public function test_formation_registration_is_saved_and_confirmed(): void
@@ -50,6 +51,8 @@ class FormationRegistrationTest extends TestCase
             'prenoms' => 'Aminata Alice',
             'email' => 'aminata@example.com',
             'phone' => '97112233',
+            'payment_method' => 'moov',
+            'payment_reference' => 'MP-12345',
         ])->assertRedirect(route('formations.show', $formation));
 
         Mail::assertSent(RegistrationConfirmation::class, fn (RegistrationConfirmation $mail) => $mail->hasTo('aminata@example.com')
@@ -62,6 +65,10 @@ class FormationRegistrationTest extends TestCase
             'email' => 'aminata@example.com',
             'phone' => '97112233',
             'status' => 'inscrit',
+            'payment_method' => 'moov',
+            'payment_reference' => 'MP-12345',
+            'payment_status' => 'en_attente',
+            'amount' => config('registration.fee'),
         ]);
 
         $this->get(route('formations.show', $formation))
@@ -74,7 +81,8 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
-            ->assertSee('01 48 90 97 43');
+            ->assertSee('01 48 90 97 43')
+            ->assertSee('MP-12345');
     }
 
     public function test_formation_registration_requires_name_prenoms_email_and_phone(): void
@@ -82,7 +90,7 @@ class FormationRegistrationTest extends TestCase
         $formation = Formation::published()->firstOrFail();
 
         $this->post(route('formations.registration.store', $formation), [])
-            ->assertSessionHasErrors(['name', 'prenoms', 'email', 'phone']);
+            ->assertSessionHasErrors(['name', 'prenoms', 'email', 'phone', 'payment_method', 'payment_reference']);
     }
 
     public function test_admin_can_see_formation_registrations(): void
@@ -113,9 +121,36 @@ class FormationRegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('Contact')
             ->assertSee($formation->title)
+            ->assertSee('Paiement')
+            ->assertSee('En attente')
             ->assertDontSee('Supprimer cette inscription')
             ->assertDontSee('Statut')
             ->assertDontSee('Adresse IP');
+    }
+
+    public function test_admin_can_validate_a_formation_payment(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+        $formation = Formation::published()->firstOrFail();
+
+        $registration = FormationRegistration::create([
+            'formation_id' => $formation->id,
+            'name' => 'Aminata Doe',
+            'prenoms' => 'Aminata Alice',
+            'email' => 'aminata@example.com',
+            'phone' => '97112233',
+            'payment_method' => 'moov',
+            'payment_reference' => 'MP-12345',
+        ]);
+
+        $this->actingAs($admin)
+            ->patch(route('admin.formation-registrations.payment', $registration), ['payment_status' => 'paye'])
+            ->assertRedirect(route('admin.formation-registrations.show', $registration));
+
+        $registration->refresh();
+
+        $this->assertSame('paye', $registration->payment_status);
+        $this->assertNotNull($registration->paid_at);
     }
 
     public function test_admin_can_export_formation_registrations_to_pdf(): void
