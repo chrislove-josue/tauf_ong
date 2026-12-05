@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="mx-auto max-w-3xl">
-        <a href="{{ route('admin.test-registrations.index') }}" class="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-tauf-green">← Retour aux inscriptions</a>
+        <a href="{{ route('admin.test-registrations.index') }}" class="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-tauf-green">Retour aux inscriptions</a>
 
         <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-4">
