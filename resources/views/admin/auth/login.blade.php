@@ -15,8 +15,8 @@
             <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-tauf-red/20"></div>
             <div class="relative text-center text-white">
                 <img src="{{ asset('logo.jpg') }}" alt="ONG TAUF" class="mx-auto h-32 w-32 rounded-full object-cover ring-4 ring-tauf-gold">
-                <h1 class="mt-6 font-display text-3xl font-extrabold">ONG TAUF</h1>
-                <p class="mt-2 text-sm uppercase tracking-[0.3em] text-tauf-gold">Dictée PGL Bénin</p>
+                <h1 class="mt-6 font-display text-3xl font-extrabold text-tauf-blue">ONG TAUF</h1>
+                <p class="mt-2 text-sm uppercase tracking-[0.3em] text-tauf-gold font-semibold">Un arbre, une forêt</p>
                 <p class="mx-auto mt-6 max-w-sm text-sm text-white/80">Espace de gestion de contenu (CMS) réservé aux administrateurs et contributeurs de l'organisation.</p>
             </div>
         </div>
@@ -55,7 +55,7 @@
                 </form>
 
                 <p class="mt-8 text-center text-xs text-tauf-gray">
-                    <a href="{{ route('home') }}" class="font-semibold text-tauf-green hover:underline">← Retour au site public</a>
+                    <a href="{{ route('home') }}" class="font-semibold text-xl text-tauf-blue hover:underline">Retour au site public</a>
                 </p>
             </div>
         </div>
