@@ -173,6 +173,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'departement' => 'Donga',
             'commune' => 'Djougou',
             'school' => 'Collège Moderne',
+            'level' => '3e',
             'test_year' => 2023,
             'achievement' => 'Lauréate départementale',
             'current_activity' => 'Étudiante en sciences',
@@ -185,15 +186,17 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'prenoms' => 'Aline',
             'registration_type' => 'laureat',
             'test_year' => 2023,
+            'level' => '3e',
             'achievement' => 'Lauréate départementale',
             'email' => 'aline@example.com',
-            'payment_status' => null,
+            'payment_status' => 'sans_paiement',
         ]);
 
         $this->get(route('test.alumni'))
             ->assertOk()
             ->assertSee('Votre inscription est enregistrée')
             ->assertSee('Aline Sossou')
+            ->assertSee('3e')
             ->assertSee('Lauréate départementale');
     }
 

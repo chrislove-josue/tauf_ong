@@ -34,6 +34,7 @@ class TestController extends Controller
             'email' => ['required', 'email', 'max:150'],
             'phone' => ['required', 'string', 'max:30'],
             'school' => ['nullable', 'string', 'max:150'],
+            'level' => ['required', 'string', 'max:50', Rule::in(config('test_tauf.levels'))],
             'test_year' => ['required', 'integer', 'min:2000', 'max:'.now()->year],
             'achievement' => ['nullable', 'string', 'max:150'],
             'current_activity' => ['nullable', 'string', 'max:150'],
@@ -45,14 +46,15 @@ class TestController extends Controller
             'email.required' => 'Veuillez indiquer votre adresse e-mail.',
             'email.email' => 'Veuillez saisir une adresse e-mail valide.',
             'phone.required' => 'Veuillez indiquer votre numéro de téléphone.',
+            'level.required' => 'Veuillez choisir la classe suivie lors du Test TAUF.',
+            'level.in' => 'Veuillez choisir une classe valide.',
             'test_year.required' => 'Veuillez indiquer l’année de participation au Test TAUF.',
         ]);
 
         $registration = TestRegistration::create($validated + [
             'registration_type' => 'laureat',
-            'level' => null,
             'status' => 'inscrit',
-            'payment_status' => null,
+            'payment_status' => 'sans_paiement',
             'amount' => null,
             'ip_address' => $request->ip(),
         ]);
@@ -67,6 +69,7 @@ class TestController extends Controller
                 'Département' => $registration->departement,
                 'Commune' => $registration->commune,
                 'Établissement' => $registration->school,
+                'Classe suivie' => $registration->level,
                 'Année du Test TAUF' => (string) $registration->test_year,
                 'Distinction obtenue' => $registration->achievement,
                 'Activité actuelle' => $registration->current_activity,
@@ -84,6 +87,7 @@ class TestController extends Controller
             'email' => $registration->email,
             'phone' => $registration->phone,
             'school' => $registration->school,
+            'level' => $registration->level,
             'test_year' => $registration->test_year,
             'achievement' => $registration->achievement,
             'current_activity' => $registration->current_activity,

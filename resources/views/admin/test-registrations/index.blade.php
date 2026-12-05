@@ -29,10 +29,12 @@
                 @if ($registration->registration_type === 'laureat')
                     <span class="rounded-full bg-tauf-gold/15 px-3 py-1 text-xs font-semibold text-tauf-green">Ancien lauréat · {{ $registration->test_year }}</span>
                 @endif
-                @if ($registration->payment_proof)
+                @if ($registration->registration_type !== 'laureat' && $registration->payment_proof)
                     @include('admin.registrations.proof', ['registration' => $registration])
                 @endif
-                @include('admin.registrations.status-badge', ['registration' => $registration])
+                @if ($registration->registration_type !== 'laureat')
+                    @include('admin.registrations.status-badge', ['registration' => $registration])
+                @endif
                 <span class="hidden text-xs text-tauf-gray sm:block">{{ $registration->created_at->format('d/m/Y H:i') }}</span>
                 <div class="flex shrink-0 items-center gap-2">
                     <a href="{{ route('admin.test-registrations.show', $registration) }}" class="rounded-lg bg-tauf-green-light px-3 py-1.5 text-xs font-semibold text-tauf-green">Voir</a>

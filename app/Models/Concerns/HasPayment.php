@@ -19,6 +19,7 @@ trait HasPayment
         return match ($this->payment_status) {
             'paye' => 'Confirmé',
             'rejete' => 'Rejeté',
+            'sans_paiement' => 'Sans paiement',
             default => 'En attente',
         };
     }

@@ -28,6 +28,7 @@
                     <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Année du Test TAUF</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['test_year'] }}</dd></div>
                     <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Département</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['departement'] }}</dd></div>
                     <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Commune</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['commune'] }}</dd></div>
+                    <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Classe suivie</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['level'] }}</dd></div>
                     @if ($registration['achievement'] ?? false)<div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Distinction obtenue</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['achievement'] }}</dd></div>@endif
                     @if ($registration['current_activity'] ?? false)<div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Activité actuelle</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['current_activity'] }}</dd></div>@endif
                 </dl>
@@ -69,6 +70,14 @@
                     <div>
                         <label for="alumni-school" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Établissement fréquenté</label>
                         <input id="alumni-school" name="school" type="text" value="{{ old('school') }}" maxlength="150" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="alumni-level" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Classe suivie au Test TAUF <span class="text-tauf-red">*</span></label>
+                        <select id="alumni-level" name="level" required class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+                            <option value="">Choisir une classe</option>
+                            @foreach (config('test_tauf.levels') as $level)<option value="{{ $level }}" @selected(old('level') === $level)>{{ $level }}</option>@endforeach
+                        </select>
+                        @error('level')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="alumni-year" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Année du Test TAUF <span class="text-tauf-red">*</span></label>

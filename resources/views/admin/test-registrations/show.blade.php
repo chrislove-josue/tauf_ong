@@ -22,6 +22,7 @@
                 @if ($registration->registration_type === 'laureat')
                     <div><dt class="text-tauf-gray">Profil</dt><dd class="font-semibold text-tauf-ink">Ancien lauréat du Test TAUF</dd></div>
                     <div><dt class="text-tauf-gray">Année du Test TAUF</dt><dd class="font-semibold text-tauf-ink">{{ $registration->test_year }}</dd></div>
+                    <div><dt class="text-tauf-gray">Classe suivie</dt><dd class="font-semibold text-tauf-ink">{{ $registration->level ?: '—' }}</dd></div>
                     <div><dt class="text-tauf-gray">Distinction obtenue</dt><dd class="font-semibold text-tauf-ink">{{ $registration->achievement ?: '—' }}</dd></div>
                     <div><dt class="text-tauf-gray">Activité actuelle</dt><dd class="font-semibold text-tauf-ink">{{ $registration->current_activity ?: '—' }}</dd></div>
                 @endif
