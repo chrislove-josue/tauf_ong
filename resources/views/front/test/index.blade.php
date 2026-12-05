@@ -104,7 +104,7 @@
             <h2 class="section-title">Renseignez vos informations</h2>
             <p class="mt-4 text-tauf-gray">{{ config('test_tauf.intro') }}</p>
 
-            <form method="POST" action="{{ route('test.store') }}" class="card mt-10 space-y-6 p-6 sm:p-8">
+            <form method="POST" action="{{ route('test.store') }}" enctype="multipart/form-data" class="card mt-10 space-y-6 p-6 sm:p-8">
                 @csrf
 
                 <div class="grid gap-5 sm:grid-cols-2">

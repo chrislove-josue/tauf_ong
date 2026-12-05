@@ -94,7 +94,7 @@
                 <h2 class="section-title">Inscription à une formation</h2>
                 <p class="mt-4 text-tauf-gray">Vous vous inscrivez à la formation « <strong class="text-tauf-ink">{{ $formation->title }}</strong> ». L’équipe vous contactera pour connaître les prochaines sessions.</p>
 
-                <form method="POST" action="{{ route('formations.registration.store', $formation) }}" class="card mt-10 space-y-6 p-6 sm:p-8">
+                <form method="POST" action="{{ route('formations.registration.store', $formation) }}" enctype="multipart/form-data" class="card mt-10 space-y-6 p-6 sm:p-8">
                     @csrf
 
                     <div class="grid gap-5 sm:grid-cols-2">

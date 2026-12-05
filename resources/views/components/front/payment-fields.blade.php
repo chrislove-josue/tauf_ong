@@ -19,13 +19,13 @@
     <p class="mt-2 text-sm text-tauf-gray">
         Payez par Mobile Money au nom de
         <span class="font-semibold text-tauf-ink">{{ tauf_setting('donation_account_name', 'ONG TAUF') }}</span>,
-        puis saisissez ci-dessous la référence reçue par SMS. Votre inscription sera validée après vérification du paiement.
+        puis indiquez la référence reçue par SMS <span class="font-semibold text-tauf-ink">ou</span> joignez une capture du paiement. Votre inscription sera validée après vérification.
     </p>
 
     <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm text-tauf-gray">
         <li>Payez le montant indiqué à l’un des numéros ci-dessous.</li>
-        <li>Conservez la référence de transaction reçue par SMS.</li>
-        <li>Renseignez vos informations, la référence du paiement, puis validez.</li>
+        <li>Conservez la référence de transaction reçue par SMS et/ou faites une capture du paiement.</li>
+        <li>Renseignez vos informations et joignez la référence ou la capture, puis validez.</li>
     </ol>
 
     <div class="mt-4 grid gap-2 sm:grid-cols-3">
@@ -53,9 +53,16 @@
             @error('payment_method')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
         </div>
         <div>
-            <label for="payment-reference" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Référence de transaction <span class="text-tauf-red">*</span></label>
-            <input id="payment-reference" name="payment_reference" type="text" value="{{ old('payment_reference') }}" required maxlength="100" placeholder="Ex. 123456789" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+            <label for="payment-reference" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Référence de transaction</label>
+            <input id="payment-reference" name="payment_reference" type="text" value="{{ old('payment_reference') }}" maxlength="100" placeholder="Ex. 123456789" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-tauf-green focus:outline-none">
+            <p class="mt-1 text-xs text-tauf-gray">Ou joignez une capture du paiement ci-dessous.</p>
             @error('payment_reference')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
+        </div>
+        <div class="sm:col-span-2">
+            <label for="payment-proof" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Capture ou reçu du paiement</label>
+            <input id="payment-proof" name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-tauf-green file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white focus:border-tauf-green focus:outline-none">
+            <p class="mt-1 text-xs text-tauf-gray">Image (JPG, PNG, WEBP) ou PDF, 4 Mo maximum. La référence ou la capture est obligatoire.</p>
+            @error('payment_proof')<p class="mt-1 text-xs text-tauf-red">{{ $message }}</p>@enderror
         </div>
     </div>
 

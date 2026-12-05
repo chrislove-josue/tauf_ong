@@ -114,7 +114,7 @@
                 <h2 class="section-title">Inscription à la Dictée P.G.L.</h2>
                 <p class="mt-4 text-tauf-gray">{{ config('dictee.intro') }}</p>
 
-                <form method="POST" action="{{ route('dictee.registration.store') }}" class="card mt-10 space-y-6 p-6 sm:p-8">
+                <form method="POST" action="{{ route('dictee.registration.store') }}" enctype="multipart/form-data" class="card mt-10 space-y-6 p-6 sm:p-8">
                     @csrf
 
                     <div class="grid gap-5 sm:grid-cols-2">
