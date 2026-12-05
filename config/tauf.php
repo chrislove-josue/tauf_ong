@@ -65,6 +65,10 @@ return [
             'fields' => [
                 'donation_info' => ['label' => 'Informations pour faire un don', 'type' => 'textarea'],
                 'donation_url' => ['label' => 'Lien plateforme de don (optionnel)', 'type' => 'text'],
+                'donation_account_name' => ['label' => 'Nom du bénéficiaire des paiements', 'type' => 'text'],
+                'donation_moov' => ['label' => 'Numéro Moov Money', 'type' => 'text'],
+                'donation_mtn' => ['label' => 'Numéro MTN Mobile Money', 'type' => 'text'],
+                'donation_celtiis' => ['label' => 'Numéro Celtiis', 'type' => 'text'],
                 'join_info' => ['label' => 'Informations pour nous rejoindre', 'type' => 'textarea'],
                 'join_email' => ['label' => 'E-mail candidatures / bénévolat', 'type' => 'text'],
             ],
