@@ -22,6 +22,9 @@
                     <p>{{ $registration->phone }}</p>
                     <p>{{ $registration->formation?->title ?: '—' }}</p>
                 </div>
+                @if ($registration->payment_proof)
+                    @include('admin.registrations.proof', ['registration' => $registration])
+                @endif
                 @include('admin.registrations.status-badge', ['registration' => $registration])
                 <span class="hidden text-xs text-tauf-gray sm:block">{{ $registration->created_at->format('d/m/Y H:i') }}</span>
                 <div class="flex shrink-0 items-center gap-2">

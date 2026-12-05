@@ -22,9 +22,9 @@
         <div><dt class="text-tauf-gray">Confirmé le</dt><dd class="font-semibold text-tauf-ink">{{ $registration->paid_at?->format('d/m/Y à H:i') ?: '—' }}</dd></div>
         <div class="sm:col-span-2">
             <dt class="text-tauf-gray">Justificatif</dt>
-            <dd class="font-semibold text-tauf-ink">
+            <dd class="mt-1 font-semibold text-tauf-ink">
                 @if ($registration->payment_proof)
-                    <a href="{{ upload_url($registration->payment_proof) }}" target="_blank" rel="noopener" class="text-tauf-green underline">Voir la capture ou le reçu joint</a>
+                    @include('admin.registrations.proof', ['registration' => $registration, 'size' => 'lg'])
                 @else
                     —
                 @endif
@@ -37,7 +37,7 @@
         @method('PATCH')
 
         <div class="min-w-52 flex-1">
-            <label for="payment-status" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Mettre à jour le paiement</label>
+            <label for="payment-status" class="mb-1.5 block text-sm font-semibold text-tauf-ink">Confirmé inscription</label>
             <select id="payment-status" name="payment_status" class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-tauf-green focus:outline-none">
                 <option value="en_attente" @selected($registration->payment_status === 'en_attente')>En attente</option>
                 <option value="paye" @selected($registration->payment_status === 'paye')>Payé</option>

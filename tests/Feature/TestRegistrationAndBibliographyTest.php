@@ -230,6 +230,36 @@ class TestRegistrationAndBibliographyTest extends TestCase
         $this->assertNotNull($registration->paid_at);
     }
 
+    public function test_admin_sees_payment_proof_preview(): void
+    {
+        $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
+
+        $registration = TestRegistration::create([
+            'name' => 'Jean Test',
+            'prenoms' => 'Jean Claude',
+            'departement' => 'Donga',
+            'commune' => 'Djougou',
+            'school' => 'École Claire',
+            'email' => 'jean@example.com',
+            'phone' => '0123456789',
+            'level' => '3e',
+            'payment_method' => 'celtiis',
+            'payment_proof' => 'uploads/payments/recu.jpg',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.test-registrations.index'))
+            ->assertOk()
+            ->assertSee('recu.jpg')
+            ->assertSee('Justificatif de Jean Claude');
+
+        $this->get(route('admin.test-registrations.show', $registration))
+            ->assertOk()
+            ->assertSee('recu.jpg')
+            ->assertSee('Ouvrir la capture en grand')
+            ->assertSee('<img', false);
+    }
+
     public function test_admin_can_export_test_registrations_to_pdf(): void
     {
         $admin = User::where('email', 'admin@ongtauf.org')->firstOrFail();
