@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
     'name', 'prenoms', 'departement', 'commune', 'school', 'email', 'phone', 'level', 'status',
-    'ip_address', 'payment_method', 'payment_reference', 'payment_status', 'amount', 'paid_at',
+    'ip_address', 'payment_method', 'payment_reference', 'payment_proof', 'payment_status', 'amount', 'paid_at',
 ])]
 class DicteeRegistration extends Model
 {

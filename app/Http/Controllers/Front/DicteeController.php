@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Http\Controllers\Concerns\SendsRegistrationConfirmations;
 use App\Http\Controllers\Controller;
 use App\Models\DicteeRegistration;
@@ -10,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class DicteeController extends Controller
 {
-    use SendsRegistrationConfirmations;
+    use HandlesUploads, SendsRegistrationConfirmations;
 
     public function store(Request $request)
     {
@@ -24,7 +25,8 @@ class DicteeController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'level' => ['required', 'string', Rule::in(config('dictee.levels'))],
             'payment_method' => ['required', Rule::in(['moov', 'mtn', 'celtiis'])],
-            'payment_reference' => ['required', 'string', 'max:100'],
+            'payment_reference' => ['nullable', 'required_without:payment_proof', 'string', 'max:100'],
+            'payment_proof' => ['nullable', 'required_without:payment_reference', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:4096'],
         ], [
             'name.required' => 'Veuillez indiquer le nom de l’élève.',
             'prenoms.required' => 'Veuillez indiquer ses prénoms.',
@@ -39,10 +41,18 @@ class DicteeController extends Controller
             'level.in' => 'La Dictée P.G.L. est réservée aux classes de CM1 et CM2.',
             'payment_method.required' => 'Veuillez choisir l’opérateur utilisé pour le paiement.',
             'payment_method.in' => 'Veuillez choisir un opérateur valide.',
-            'payment_reference.required' => 'Veuillez indiquer la référence de votre paiement.',
+            'payment_reference.required_without' => 'Veuillez indiquer la référence de votre paiement ou joindre une capture.',
+            'payment_proof.required_without' => 'Veuillez joindre une capture de votre paiement ou indiquer la référence.',
+            'payment_proof.file' => 'Le justificatif doit être un fichier valide.',
+            'payment_proof.mimes' => 'Le justificatif doit être une image (JPG, PNG, WEBP) ou un PDF.',
+            'payment_proof.max' => 'Le justificatif ne doit pas dépasser 4 Mo.',
         ]);
 
+        $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');
+        unset($validated['payment_proof']);
+
         $registration = DicteeRegistration::create($validated + [
+            'payment_proof' => $proofPath,
             'payment_status' => 'en_attente',
             'amount' => config('registration.fee'),
         ]);
@@ -63,6 +73,7 @@ class DicteeController extends Controller
                 'Frais d’inscription' => config('registration.fee_label'),
                 'Moyen de paiement' => $registration->paymentMethodLabel(),
                 'Référence de paiement' => $registration->payment_reference,
+                'Justificatif' => $registration->payment_proof ? 'Capture ou reçu joint' : null,
                 'Paiement' => $registration->paymentStatusLabel(),
                 'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
             ],
@@ -79,6 +90,7 @@ class DicteeController extends Controller
             'level' => $registration->level,
             'payment_method' => $registration->paymentMethodLabel(),
             'payment_reference' => $registration->payment_reference,
+            'payment_proof' => filled($registration->payment_proof),
             'payment_status' => $registration->paymentStatusLabel(),
             'amount' => config('registration.fee_label'),
             'date' => $registration->created_at->format('d/m/Y à H:i'),

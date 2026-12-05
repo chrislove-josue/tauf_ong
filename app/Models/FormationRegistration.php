@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'formation_id', 'name', 'prenoms', 'email', 'phone', 'status', 'ip_address',
-    'payment_method', 'payment_reference', 'payment_status', 'amount', 'paid_at',
+    'payment_method', 'payment_reference', 'payment_proof', 'payment_status', 'amount', 'paid_at',
 ])]
 class FormationRegistration extends Model
 {
