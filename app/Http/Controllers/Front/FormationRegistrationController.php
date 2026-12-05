@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Formation;
 use App\Models\FormationRegistration;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class FormationRegistrationController extends Controller
 {
@@ -21,16 +22,23 @@ class FormationRegistrationController extends Controller
             'prenoms' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150'],
             'phone' => ['required', 'string', 'max:30'],
+            'payment_method' => ['required', Rule::in(['moov', 'mtn', 'celtiis'])],
+            'payment_reference' => ['required', 'string', 'max:100'],
         ], [
             'name.required' => 'Veuillez indiquer votre nom.',
             'prenoms.required' => 'Veuillez indiquer vos prénoms.',
             'email.required' => 'Veuillez indiquer votre adresse e-mail.',
             'email.email' => 'Veuillez saisir une adresse e-mail valide.',
             'phone.required' => 'Veuillez indiquer votre contact.',
+            'payment_method.required' => 'Veuillez choisir l’opérateur utilisé pour le paiement.',
+            'payment_method.in' => 'Veuillez choisir un opérateur valide.',
+            'payment_reference.required' => 'Veuillez indiquer la référence de votre paiement.',
         ]);
 
         $registration = FormationRegistration::create($validated + [
             'formation_id' => $formation->id,
+            'payment_status' => 'en_attente',
+            'amount' => config('registration.fee'),
         ]);
 
         $emailSent = $this->sendRegistrationConfirmation(
@@ -44,6 +52,9 @@ class FormationRegistrationController extends Controller
                 'Contact' => $registration->phone,
                 'Formation' => $formation->title,
                 'Frais d’inscription' => config('registration.fee_label'),
+                'Moyen de paiement' => $registration->paymentMethodLabel(),
+                'Référence de paiement' => $registration->payment_reference,
+                'Paiement' => $registration->paymentStatusLabel(),
                 'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
             ],
         );
@@ -54,6 +65,10 @@ class FormationRegistrationController extends Controller
             'email' => $registration->email,
             'phone' => $registration->phone,
             'formation' => $formation->title,
+            'payment_method' => $registration->paymentMethodLabel(),
+            'payment_reference' => $registration->payment_reference,
+            'payment_status' => $registration->paymentStatusLabel(),
+            'amount' => config('registration.fee_label'),
             'date' => $registration->created_at->format('d/m/Y à H:i'),
             'email_sent' => $emailSent,
         ]);

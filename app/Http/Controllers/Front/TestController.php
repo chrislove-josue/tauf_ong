@@ -34,6 +34,8 @@ class TestController extends Controller
             'email' => ['required', 'email', 'max:150'],
             'phone' => ['required', 'string', 'max:30'],
             'level' => ['required', 'string', 'max:50', Rule::in(config('test_tauf.levels'))],
+            'payment_method' => ['required', Rule::in(['moov', 'mtn', 'celtiis'])],
+            'payment_reference' => ['required', 'string', 'max:100'],
         ], [
             'name.required' => 'Veuillez indiquer votre nom.',
             'prenoms.required' => 'Veuillez indiquer vos prénoms.',
@@ -46,9 +48,15 @@ class TestController extends Controller
             'phone.required' => 'Veuillez indiquer le contact du parent.',
             'level.required' => 'Veuillez choisir une classe.',
             'level.in' => 'Veuillez choisir une classe valide.',
+            'payment_method.required' => 'Veuillez choisir l’opérateur utilisé pour le paiement.',
+            'payment_method.in' => 'Veuillez choisir un opérateur valide.',
+            'payment_reference.required' => 'Veuillez indiquer la référence de votre paiement.',
         ]);
 
-        $registration = TestRegistration::create($validated);
+        $registration = TestRegistration::create($validated + [
+            'payment_status' => 'en_attente',
+            'amount' => config('registration.fee'),
+        ]);
 
         $emailSent = $this->sendRegistrationConfirmation(
             $registration->email,
@@ -64,6 +72,9 @@ class TestController extends Controller
                 'E-mail' => $registration->email,
                 'Contact du parent' => $registration->phone,
                 'Frais d’inscription' => config('registration.fee_label'),
+                'Moyen de paiement' => $registration->paymentMethodLabel(),
+                'Référence de paiement' => $registration->payment_reference,
+                'Paiement' => $registration->paymentStatusLabel(),
                 'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
             ],
         );
@@ -77,6 +88,10 @@ class TestController extends Controller
             'email' => $registration->email,
             'phone' => $registration->phone,
             'level' => $registration->level,
+            'payment_method' => $registration->paymentMethodLabel(),
+            'payment_reference' => $registration->payment_reference,
+            'payment_status' => $registration->paymentStatusLabel(),
+            'amount' => config('registration.fee_label'),
             'date' => $registration->created_at->format('d/m/Y à H:i'),
             'email_sent' => $emailSent,
         ]);
