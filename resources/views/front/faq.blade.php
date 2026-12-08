@@ -17,11 +17,12 @@
             <div class="mt-8 space-y-3">
                 @php
                     $faqs = [
-                        ["Qu'est-ce que l'ONG TAUF ?", "L'ONG TAUF est une organisation non gouvernementale béninoise engagée dans la promotion de l'éducation, de la langue française et de la culture."],
-                        ["Qu'est-ce que la Dictée PGL Bénin ?", "La Dictée PGL Bénin est un programme phare de l'ONG TAUF : une grande dictée qui rassemble les élèves et promeut la maîtrise de la langue française."],
-                        ["Comment participer à un événement ?", "Consultez notre agenda, puis contactez-nous via le formulaire de contact pour vous inscrire à un événement."],
-                        ["Comment soutenir l'ONG ?", "Vous pouvez faire un don, devenir bénévole, adhérer ou nouer un partenariat. Rendez-vous sur la page « Nous soutenir »."],
-                        ["Comment vous contacter ?", "Via le formulaire de contact, par e-mail ou par téléphone. Toutes nos coordonnées sont sur la page Contact."],
+                        ["Qu'est-ce que l'ONG TAUF ?", "L'ONG TAUF est une organisation non gouvernementale béninoise basée à Parakou. Elle œuvre pour la promotion des sciences, des mathématiques et de l'éducation des jeunes, notamment à travers la Dictée PGL Bénin, le Test TAUF, des formations et des actions de terrain."],
+                        ["Quelle est la différence entre la Dictée PGL Bénin et le Test TAUF ?", "La Dictée PGL Bénin est un concours éducatif centré sur la maîtrise de la langue française. Le Test TAUF est une autre activité de l'ONG TAUF : les modalités, objectifs et inscriptions sont présentés sur la page dédiée au Test TAUF."],
+                        ["Comment m'inscrire à la Dictée PGL, au Test TAUF ou à une formation ?", "Rendez-vous sur la page du programme concerné (Dictée PGL, Test TAUF ou Formations), puis remplissez le formulaire d'inscription. Suivez les instructions indiquées sur la page, notamment pour le paiement Mobile Money lorsque cela est demandé."],
+                        ["Comment participer à un événement ou à une activité de l'ONG ?", "Consultez les actualités et les réalisations du site pour suivre les activités en cours. Pour toute participation, contactez l'équipe via le formulaire de contact ou par téléphone."],
+                        ["Comment soutenir l'ONG TAUF ou devenir bénévole ?", "Vous pouvez soutenir l'ONG TAUF par un don, un partenariat ou un engagement bénévole. Les informations utiles sont disponibles sur les pages « Nous soutenir » et « Nous rejoindre »."],
+                        ["Comment contacter l'ONG TAUF ?", "Vous pouvez nous écrire via le formulaire de contact, par e-mail à ongtauf2022@gmail.com ou par téléphone au 01 95 07 55 09. L'ONG TAUF est basée à Parakou, République du Bénin."],
                     ];
                 @endphp
 
