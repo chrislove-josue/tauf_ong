@@ -5,6 +5,36 @@
 @section('subheading', 'Consultez les personnes inscrites au Test TAUF (participants et anciens lauréats)')
 
 @section('content')
+    <div class="mb-5 rounded-2xl border border-tauf-green/15 bg-tauf-green-light/30 p-4">
+        <p class="text-sm font-semibold text-tauf-ink">Lien d'inscription des anciens lauréats (à partager)</p>
+        <p class="mt-1 text-xs text-tauf-gray">Envoyez ce lien aux anciens lauréats du Test TAUF pour qu'ils s'enregistrent eux-mêmes.</p>
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input id="alumni-link" type="text" readonly value="{{ route('test.alumni') }}"
+                class="w-full flex-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-tauf-ink focus:outline-none">
+            <button type="button" id="copy-alumni-link" class="btn-outline-dark !py-2.5 text-xs shrink-0">Copier le lien</button>
+            <a href="{{ route('test.alumni') }}" target="_blank" rel="noopener" class="btn-primary !py-2.5 text-xs shrink-0 text-center">Ouvrir</a>
+        </div>
+        <p id="alumni-copy-feedback" class="mt-2 hidden text-xs font-semibold text-tauf-green">Lien copié.</p>
+    </div>
+    <script>
+        (function () {
+            const btn = document.getElementById('copy-alumni-link');
+            const input = document.getElementById('alumni-link');
+            const feedback = document.getElementById('alumni-copy-feedback');
+            if (!btn || !input) return;
+            btn.addEventListener('click', async function () {
+                const text = input.value;
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (e) {
+                    input.select();
+                    document.execCommand('copy');
+                }
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 2000);
+            });
+        })();
+    </script>
     <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <form method="GET" action="{{ route('admin.test-registrations.index') }}" class="flex flex-1 flex-wrap items-end gap-3">
             <div>
