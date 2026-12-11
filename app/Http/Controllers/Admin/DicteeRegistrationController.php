@@ -13,10 +13,40 @@ class DicteeRegistrationController extends Controller
 {
     use ExportsRegistrationsToPdf;
 
-    public function index()
+    public function index(Request $request)
     {
+        $query = DicteeRegistration::query()->latest();
+
+        if ($request->filled('year')) {
+            $query->whereYear('created_at', (int) $request->integer('year'));
+        }
+
+        if ($request->filled('payment_status')) {
+            $query->where('payment_status', $request->string('payment_status'));
+        }
+
+        if ($request->filled('q')) {
+            $q = trim((string) $request->string('q'));
+            $query->where(function ($sub) use ($q) {
+                $sub->where('name', 'like', "%{$q}%")
+                    ->orWhere('prenoms', 'like', "%{$q}%")
+                    ->orWhere('email', 'like', "%{$q}%")
+                    ->orWhere('phone', 'like', "%{$q}%")
+                    ->orWhere('school', 'like', "%{$q}%");
+            });
+        }
+
+        $years = DicteeRegistration::query()
+            ->selectRaw('YEAR(created_at) as year')
+            ->whereNotNull('created_at')
+            ->distinct()
+            ->orderByDesc('year')
+            ->pluck('year');
+
         return view('admin.dictee-registrations.index', [
-            'registrations' => DicteeRegistration::latest()->paginate(20),
+            'registrations' => $query->paginate(20)->withQueryString(),
+            'years' => $years,
+            'filters' => $request->only(['year', 'payment_status', 'q']),
         ]);
     }
 
@@ -31,7 +61,7 @@ class DicteeRegistrationController extends Controller
             'payment_status' => ['required', Rule::in(['en_attente', 'paye', 'rejete'])],
         ], [
             'payment_status.required' => 'Veuillez choisir un état de paiement.',
-            'payment_status.in' => 'Cet état de paiement n’est pas valide.',
+            'payment_status.in' => "Cet état de paiement n'est pas valide.",
         ]);
 
         $dicteeRegistration->update([
@@ -44,9 +74,27 @@ class DicteeRegistrationController extends Controller
             ->with('success', 'Le paiement a été mis à jour.');
     }
 
-    public function export(): Response
+    public function export(Request $request): Response
     {
-        $rows = DicteeRegistration::latest()->get()->map(fn (DicteeRegistration $registration) => [
+        $query = DicteeRegistration::query()->latest();
+        if ($request->filled('year')) {
+            $query->whereYear('created_at', (int) $request->integer('year'));
+        }
+        if ($request->filled('payment_status')) {
+            $query->where('payment_status', $request->string('payment_status'));
+        }
+        if ($request->filled('q')) {
+            $q = trim((string) $request->string('q'));
+            $query->where(function ($sub) use ($q) {
+                $sub->where('name', 'like', "%{$q}%")
+                    ->orWhere('prenoms', 'like', "%{$q}%")
+                    ->orWhere('email', 'like', "%{$q}%")
+                    ->orWhere('phone', 'like', "%{$q}%")
+                    ->orWhere('school', 'like', "%{$q}%");
+            });
+        }
+
+        $rows = $query->get()->map(fn (DicteeRegistration $registration) => [
             $registration->name,
             $registration->prenoms,
             $registration->departement,
@@ -55,16 +103,18 @@ class DicteeRegistrationController extends Controller
             $registration->level,
             $registration->email,
             $registration->phone,
-            $registration->paymentMethodLabel().' — '.$registration->paymentStatusLabel(),
+            $registration->paymentMethodLabel().' - '.$registration->paymentStatusLabel(),
             $registration->payment_reference,
             $registration->created_at->format('d/m/Y H:i'),
         ])->all();
 
+        $suffix = $request->filled('year') ? '-'.$request->integer('year') : '';
+
         return $this->downloadRegistrationsPdf(
-            'Inscriptions à la Dictée P.G.L.',
-            ['Nom', 'Prénoms', 'Département', 'Commune', 'Établissement', 'Classe', 'E-mail', 'Contact du parent', 'Paiement', 'Référence', 'Date d’inscription'],
+            "Inscriptions à la Dictée P.G.L." . ($request->filled('year') ? ' ('.$request->integer('year').')' : ''),
+            ['Nom', 'Prénoms', 'Département', 'Commune', 'Établissement', 'Classe', 'E-mail', 'Contact du parent', 'Paiement', 'Référence', "Date d'inscription"],
             $rows,
-            'inscriptions-dictee-pgl-'.now()->format('Y-m-d').'.pdf',
+            'inscriptions-dictee-pgl'.$suffix.'-'.now()->format('Y-m-d').'.pdf',
         );
     }
 }
