@@ -92,11 +92,11 @@
                         @if ($registration['payment_proof'] ?? false)
                             <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Justificatif</dt><dd class="mt-0.5 font-semibold text-tauf-ink">Capture ou reçu joint</dd></div>
                         @endif
-                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Paiement</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_status'] ?? 'En attente' }}</dd></div>
+                        <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Statut d'inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['payment_status'] ?? 'En attente' }}</dd></div>
                         <div class="rounded-xl bg-white/70 px-4 py-3"><dt class="text-xs text-tauf-gray">Date d’inscription</dt><dd class="mt-0.5 font-semibold text-tauf-ink">{{ $registration['date'] }}</dd></div>
                     </dl>
 
-                    <p class="mt-5 text-sm text-tauf-gray">Votre paiement est en attente de vérification par l’équipe TAUF. Vous serez contacté(e) dès validation de l’inscription.</p>
+                    <p class="mt-5 text-sm text-tauf-gray">Votre inscription est en attente de vérification par l'équipe TAUF. Vous serez contacté(e) dès validation.</p>
 
                     <p class="mt-5 text-sm text-tauf-gray">Aucune épreuve ne se déroule en ligne : le Test TAUF est organisé en présentiel.</p>
                     <a href="{{ route('test.show', ['new' => 1]) }}" class="btn-outline mt-6 bg-tauf-green">Inscrire une autre personne</a>
