@@ -74,7 +74,7 @@ class DicteeController extends Controller
                 'Moyen de paiement' => $registration->paymentMethodLabel(),
                 'Référence de paiement' => $registration->payment_reference,
                 'Justificatif' => $registration->payment_proof ? 'Capture ou reçu joint' : null,
-                'Statut de l\'inscription' => $registration->paymentStatusLabel(),
+                'Statut d\'inscription' => $registration->paymentStatusLabel(),
                 'Date d’inscription' => $registration->created_at->format('d/m/Y à H:i'),
             ],
         );
