@@ -468,7 +468,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'GNAGO Dopo François', 'role' => 'Secrétaire général', 'photo' => 'data/GNAGO_François.png'],
             ['name' => 'GUEDEGUE Awesso Clément', 'role' => 'Trésorier général', 'photo' => 'data/GUEDEGUE_Awesso.png'],
             ['name' => 'ABOUDOU Issifou', 'role' => 'Secrétaire général adjoint, Conseiller technique à la dictée', 'photo' => 'data/aboudou_isifou.jpeg'],
-            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation', 'photo' => 'images/placeholder.svg'],
+            ['name' => 'SOSSOU BIADJA Childéric', 'role' => 'Conseiller technique à la formation', 'photo' => 'data/SOSSOU.png'],
             ['name' => 'SABI NANTA Djibril', 'role' => 'Conseiller technique à l’environnement', 'photo' => 'images/placeholder.svg'],
             ['name' => 'YOA Mathieu', 'role' => 'Conseiller technique à l’engagement civique', 'photo' => 'data/YOA_Mathieu.png'],
         ];
