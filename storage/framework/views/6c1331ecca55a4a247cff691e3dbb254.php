@@ -39,7 +39,7 @@
     <div class="container-tauf flex h-20 items-center justify-between gap-4">
         <a href="<?php echo e(route('home')); ?>" class="flex shrink-0 items-center gap-3">
             <img src="<?php echo e(asset('logo.jpg')); ?>" alt="<?php echo e($siteName ?? 'ONG TAUF'); ?>" class="h-14 w-14 rounded-full object-cover ring-2 ring-tauf-gold">
-            <span class="hidden leading-tight sm:block">
+            <span class="flex flex-col leading-tight">
                 <span class="block font-display text-lg font-extrabold text-tauf-blue"><?php echo e($siteName ?? 'ONG TAUF'); ?></span>
                 <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-green">Tout arbre, une forêt</span>
             </span>
