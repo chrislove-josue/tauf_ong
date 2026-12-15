@@ -95,11 +95,20 @@ function initHeader() {
 
 function initMobileNav() {
     document.querySelectorAll('[data-mobile-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const target = document.querySelector(btn.dataset.mobileToggle);
             target?.classList.toggle('hidden');
             document.body.classList.toggle('overflow-hidden');
         });
+    });
+
+    document.addEventListener('click', (e) => {
+        const menu = document.querySelector('#mobile-menu');
+        if (!menu || menu.classList.contains('hidden')) return;
+        if (menu.contains(e.target)) return;
+        menu.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
     });
 }
 
