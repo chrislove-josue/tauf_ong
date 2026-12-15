@@ -40,7 +40,7 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => public_path('medias'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/medias',
             'visibility' => 'public',
             'throw' => false,
