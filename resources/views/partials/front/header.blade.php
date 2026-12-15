@@ -80,56 +80,20 @@
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
     <div class="container-tauf max-h-[calc(100vh-4rem)] space-y-1 overflow-y-auto py-4 px-3 sm:px-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('home') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            Accueil
-        </a>
+        <a href="{{ route('home') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('home') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Accueil</a>
         <div class="border-t border-gray-100 my-2"></div>
-        <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('pages.about') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 4l-7 7m0 0l-7-7m7 7L3 13m18 0l-7 7m0 0l7-7"/></svg>
-            À propos
-        </a>
-        <a href="{{ route('bibliography') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('bibliography') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.5v11m0 0l-6-6m6 6l6-6"/></svg>
-            Bibliographie
-        </a>
-        <a href="{{ route('dictee') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('dictee') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Dictée P.G.L.
-        </a>
-        <a href="{{ route('test.show') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('test.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            Test TAUF
-        </a>
-        <a href="{{ route('test.alumni') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('test.alumni') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2c4 0 8 4 8 8 0 3.5-2 6.5-5 8V12c0-1.1.9-2 2-2s2 .9 2 2v3c0 1.1-.9 2-2 2s-2-.9-2-2v-3c0-1.1.9-2 2-2s2 .9 2 2V10c0-2.5-2-5-5-5S7 7.5 7 10v3c0 1.1-.9 2-2 2s-2-.9-2-2v-3c0-2.5-2-5-5-5S2 7.5 2 10v3c0 1.1-.9 2-2 2S0 13.1 0 12c0-4 4-8 8-8z"/></svg>
-            Anciens lauréats du Test TAUF
-        </a>
+        <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('pages.about') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">À propos</a>
+        <a href="{{ route('bibliography') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('bibliography') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Bibliographie</a>
+        <a href="{{ route('dictee') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('dictee') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Dictée P.G.L.</a>
+        <a href="{{ route('test.show') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('test.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Test TAUF</a>
+        <a href="{{ route('test.alumni') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('test.alumni') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Anciens lauréats du Test TAUF</a>
         <div class="border-t border-gray-100 my-2"></div>
-        <a href="{{ route('formations.index') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('formations.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            Formations
-        </a>
-        <a href="{{ route('posts.index') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('posts.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Actualités
-        </a>
-        <a href="{{ route('projects.index') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('projects.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 012 2h2a2 2 0 012-2m0 0V5a2 2 0 002-2h2a2 2 0 002 2v14a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2m0 0v-9a2 2 0 00-2-2H2a2 2 0 00-2 2v14a2 2 0 002 2h2a2 2 0 002-2zm0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            Réalisations
-        </a>
-        <a href="{{ route('join') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('join') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Nous rejoindre
-        </a>
-        <a href="{{ route('contact') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22-2L19.78 5M3 8a2 2 0 012.22-2L13 4.78a2 2 0 012.22 2L13 18.78a2 2 0 01-2.22 2L3 16M3 8a2 2 0 002.22-2L13 4.78a2 2 0 00-2.22 2L3 10M3 8l7.89 5.26a2 2 0 012.22 2L13 10.22M13 10.22L3 16M13 10.22l7.89-5.26a2 2 0 00-2.22-2L13 5.22z"/></svg>
-            Contact
-        </a>
+        <a href="{{ route('formations.index') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('formations.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Formations</a>
+        <a href="{{ route('posts.index') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('posts.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Actualités</a>
+        <a href="{{ route('projects.index') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('projects.*') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Réalisations</a>
+        <a href="{{ route('join') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors {{ $is('join') ? 'text-tauf-green font-bold bg-tauf-green/10' : '' }}">Nous rejoindre</a>
+        <a href="{{ route('contact') }}" class="block rounded-xl px-4 py-3 font-semibold text-tauf-ink hover:bg-tauf-green/50 hover:text-tauf-green transition-colors">Contact</a>
         <div class="border-t border-gray-100 my-3"></div>
-        <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-bold bg-tauf-green text-white hover:bg-tauf-green-dark transition-colors shadow-lg">
-            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
-            Faire un don
-        </a>
+        <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="flex items-center justify-center rounded-xl px-4 py-3 font-bold bg-tauf-green text-white hover:bg-tauf-green-dark transition-colors shadow-lg">Faire un don</a>
     </div>
 </div>
