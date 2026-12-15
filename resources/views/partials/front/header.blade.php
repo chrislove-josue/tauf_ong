@@ -71,24 +71,24 @@
             <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
     </div>
-
-    {{-- Menu mobile --}}
-    <div id="mobile-menu" class="hidden border-t border-gray-100 bg-white xl:hidden">
-        <div class="container-tauf max-h-[80vh] space-y-1 overflow-y-auto py-4">
-            <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
-            <div class="border-t border-gray-100 pt-1"></div>
-            <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('pages.about') ? 'text-tauf-green' : '' }}">À propos</a>
-            <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Bibliographie</a>
-            <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
-            <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
-            <a href="{{ route('test.alumni') }}" class="block rounded-lg px-4 py-3 pl-8 font-semibold hover:bg-tauf-green-light {{ $is('test.alumni') ? 'text-tauf-green' : '' }}">Anciens lauréats du Test TAUF</a>
-            <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>
-            <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('posts.*') ? 'text-tauf-green' : '' }}">Actualités</a>
-            <a href="{{ route('projects.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('projects.*') ? 'text-tauf-green' : '' }}">Réalisations</a>
-            <a href="{{ route('join') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('join') ? 'text-tauf-green' : '' }}">Nous rejoindre</a>
-            <a href="{{ route('contact') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Contact</a>
-            <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold mt-2 w-full">Faire un don</a>
-        </div>
-    </div>
     </header>
+</div>
+
+{{-- Menu mobile (dans le flux de la page, hors du sticky) --}}
+<div id="mobile-menu" class="hidden border-t border-gray-100 bg-white xl:hidden">
+    <div class="container-tauf max-h-[60vh] space-y-1 overflow-y-auto py-4">
+        <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
+        <div class="border-t border-gray-100 pt-1"></div>
+        <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('pages.about') ? 'text-tauf-green' : '' }}">À propos</a>
+        <a href="{{ route('bibliography') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('bibliography') ? 'text-tauf-green' : '' }}">Bibliographie</a>
+        <a href="{{ route('dictee') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('dictee') ? 'text-tauf-green' : '' }}">Dictée P.G.L.</a>
+        <a href="{{ route('test.show') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('test.*') ? 'text-tauf-green' : '' }}">Test TAUF</a>
+        <a href="{{ route('test.alumni') }}" class="block rounded-lg px-4 py-3 pl-8 font-semibold hover:bg-tauf-green-light {{ $is('test.alumni') ? 'text-tauf-green' : '' }}">Anciens lauréats du Test TAUF</a>
+        <a href="{{ route('formations.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('formations.*') ? 'text-tauf-green' : '' }}">Formations</a>
+        <a href="{{ route('posts.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('posts.*') ? 'text-tauf-green' : '' }}">Actualités</a>
+        <a href="{{ route('projects.index') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('projects.*') ? 'text-tauf-green' : '' }}">Réalisations</a>
+        <a href="{{ route('join') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('join') ? 'text-tauf-green' : '' }}">Nous rejoindre</a>
+        <a href="{{ route('contact') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Contact</a>
+        <a href="{{ route('pages.show', ['page' => 'nous-soutenir']) }}" class="btn-gold mt-2 w-full">Faire un don</a>
+    </div>
 </div>
