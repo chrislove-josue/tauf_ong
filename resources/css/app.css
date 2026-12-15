@@ -165,3 +165,17 @@
 }
 
 [x-cloak] { display: none !important; }
+
+/* Menu mobile : s'ouvre dans le flux et pousse le contenu vers le bas */
+#mobile-menu {
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    overflow: hidden;
+}
+#mobile-menu.hidden {
+    display: none !important;
+}
+#mobile-menu:not(.hidden) {
+    display: block;
+    max-height: 60vh;
+    opacity: 1;
+}
