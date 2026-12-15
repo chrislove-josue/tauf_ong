@@ -36,7 +36,7 @@
     <div class="container-tauf flex h-20 items-center justify-between gap-4">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3">
             <img src="{{ asset('logo.jpg') }}" alt="{{ $siteName ?? 'ONG TAUF' }}" class="h-14 w-14 rounded-full object-cover ring-2 ring-tauf-gold">
-            <span class="flex flex-col leading-tight">
+            <span class="hidden leading-tight sm:block">
                 <span class="block font-display text-lg font-extrabold text-tauf-blue">{{ $siteName ?? 'ONG TAUF' }}</span>
                 <span class="block text-[11px] font-semibold uppercase tracking-widest text-tauf-green">Tout arbre, une forêt</span>
             </span>
