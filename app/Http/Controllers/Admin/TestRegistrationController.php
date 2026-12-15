@@ -44,8 +44,12 @@ class TestRegistrationController extends Controller
             });
         }
 
+        $yearExpr = \DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y', created_at)"
+            : "YEAR(created_at)";
+
         $years = TestRegistration::query()
-            ->selectRaw('YEAR(created_at) as year')
+            ->selectRaw($yearExpr.' as year')
             ->whereNotNull('created_at')
             ->distinct()
             ->orderByDesc('year')
