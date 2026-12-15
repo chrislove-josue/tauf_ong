@@ -22,7 +22,7 @@
                         ["Comment m'inscrire à la Dictée PGL, au Test TAUF ou à une formation ?", "Rendez-vous sur la page du programme concerné (Dictée PGL, Test TAUF ou Formations), puis remplissez le formulaire d'inscription. Suivez les instructions indiquées sur la page, notamment pour le paiement Mobile Money lorsque cela est demandé."],
                         ["Comment participer à un événement ou à une activité de l'ONG ?", "Consultez les actualités et les réalisations du site pour suivre les activités en cours. Pour toute participation, contactez l'équipe via le formulaire de contact ou par téléphone."],
                         ["Comment soutenir l'ONG TAUF ou devenir bénévole ?", "Vous pouvez soutenir l'ONG TAUF par un don, un partenariat ou un engagement bénévole. Les informations utiles sont disponibles sur les pages « Nous soutenir » et « Nous rejoindre »."],
-                        ["Comment contacter l'ONG TAUF ?", "Vous pouvez nous écrire via le formulaire de contact, par e-mail à ongtauf2022@gmail.com ou par téléphone au 01 95 07 55 09. L'ONG TAUF est basée à Parakou, République du Bénin."],
+                        ["Comment contacter l'ONG TAUF ?", "Vous pouvez nous écrire via le formulaire de contact, par e-mail à " . tauf_setting('contact_email', 'ongtauf2022@gmail.com') . " ou par téléphone au " . tauf_setting('contact_phone', '01 95 07 55 09') . ". L'ONG TAUF est basée à Parakou, République du Bénin."],
                     ];
                 @endphp
 
