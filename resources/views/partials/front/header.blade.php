@@ -76,7 +76,7 @@
 
 {{-- Menu mobile (dans le flux de la page, hors du sticky) --}}
 <div id="mobile-menu" class="hidden border-t border-gray-100 bg-white xl:hidden">
-    <div class="container-tauf max-h-[60vh] space-y-1 overflow-y-auto py-4">
+    <div class="container-tauf h-full space-y-1 py-4">
         <a href="{{ route('home') }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
         <div class="border-t border-gray-100 pt-1"></div>
         <a href="{{ route('pages.show', ['page' => 'a-propos']) }}" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light {{ $is('pages.about') ? 'text-tauf-green' : '' }}">À propos</a>
