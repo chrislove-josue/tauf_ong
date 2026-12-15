@@ -166,9 +166,9 @@
 
 [x-cloak] { display: none !important; }
 
-/* Menu mobile : s'ouvre en overlay par-dessus le contenu */
+/* Menu mobile : overlay par-dessus le contenu */
 #mobile-menu {
-    transition: opacity 0.25s ease;
+    transition: opacity 0.3s ease;
 }
 #mobile-menu.hidden {
     display: none !important;
@@ -181,4 +181,63 @@
     opacity: 1;
     z-index: 60;
     background: #ffffff;
+}
+
+/* Scrollbar fine du menu mobile */
+#mobile-menu::-webkit-scrollbar {
+    width: 6px;
+}
+#mobile-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+#mobile-menu::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+#mobile-menu::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Bouton de fermeture */
+#mobile-menu [data-mobile-toggle] {
+    background: #f8fafc;
+    border-radius: 9999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+#mobile-menu [data-mobile-toggle]:hover {
+    background: #e2e8f0;
+    color: #0f766e;
+}
+
+/* Liens du menu */
+#mobile-menu a {
+    color: var(--tauf-ink, #0f172a);
+    transition: all 0.2s ease;
+}
+#mobile-menu a:hover {
+    background: rgba(16, 132, 71, 0.10);
+    color: var(--tauf-green, #108447);
+    transform: translateX(4px);
+}
+
+/* Lien actif */
+#mobile-menu a.text-tauf-green {
+    font-weight: 700;
+    background: rgba(16, 132, 71, 0.08);
+}
+
+/* Séparateurs */
+#mobile-menu .border-t {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Bouton Faire un don */
+#mobile-menu .btn-gold {
+    box-shadow: 0 4px 12px rgba(16, 132, 71, 0.25);
+    transition: all 0.2s ease;
+}
+#mobile-menu .btn-gold:hover {
+    box-shadow: 0 6px 16px rgba(16, 132, 71, 0.35);
+    transform: translateY(-1px);
 }
