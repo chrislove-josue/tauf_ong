@@ -20,7 +20,9 @@ trait SendsRegistrationConfirmations
         $details = array_filter($details, fn ($value) => filled($value));
 
         try {
-            Mail::to($email)->send(new RegistrationConfirmation($recipientName, $program, $details));
+            Mail::to($email)
+                ->cc(config('mail.from.address'))
+                ->send(new RegistrationConfirmation($recipientName, $program, $details));
 
             return true;
         } catch (Throwable $exception) {
