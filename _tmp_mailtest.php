@@ -1,7 +1,5 @@
-﻿<?php
-use Illuminate\Http\Request;
+﻿use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 
 config(['mail.default' => 'log']);
 app()->forgetInstance('mail.manager');
@@ -54,7 +52,7 @@ if ($formation) {
     echo "FORMATION_STATUS=" . $resp2->getStatusCode() . " FORMATION=" . $formation->slug . "\n";
     $regLog = tail_since($log, $before);
     preg_match_all('/To:.*|Cc:.*|Subject:.*/i', $regLog, $m2);
-    $lines = array_values(array_filter(array_map('trim',$m2[0]), fn($l)=>$l!=='')); 
+    $lines = array_values(array_filter(array_map('trim',$m2[0]), fn($l)=>$l!==''));
     echo "FORMATION_MAIL_LINES=" . implode(' || ', array_slice($lines,0,10)) . "\n";
 } else {
     echo "NO_FORMATION\n";
