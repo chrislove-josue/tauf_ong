@@ -166,16 +166,18 @@
 
 [x-cloak] { display: none !important; }
 
-/* Menu mobile : s'ouvre dans le flux et pousse le contenu vers le bas */
+/* Menu mobile : s'ouvre en overlay par-dessus le header sticky */
 #mobile-menu {
-    transition: max-height 0.35s ease, opacity 0.25s ease;
-    overflow: hidden;
+    transition: opacity 0.25s ease;
 }
 #mobile-menu.hidden {
     display: none !important;
 }
 #mobile-menu:not(.hidden) {
+    position: fixed;
+    inset: 0;
     display: block;
-    max-height: 60vh;
+    overflow-y: auto;
     opacity: 1;
+    z-index: 60;
 }
