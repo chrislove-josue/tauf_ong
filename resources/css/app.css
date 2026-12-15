@@ -166,7 +166,7 @@
 
 [x-cloak] { display: none !important; }
 
-/* Menu mobile : s'ouvre en overlay par-dessus le header sticky */
+/* Menu mobile : s'ouvre en overlay par-dessus le contenu */
 #mobile-menu {
     transition: opacity 0.25s ease;
 }
@@ -180,4 +180,5 @@
     overflow-y: auto;
     opacity: 1;
     z-index: 60;
+    background: #ffffff;
 }

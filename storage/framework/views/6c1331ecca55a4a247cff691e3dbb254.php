@@ -79,7 +79,10 @@
 
 
 <div id="mobile-menu" class="hidden border-t border-gray-100 bg-white xl:hidden">
-    <div class="container-tauf max-h-[60vh] space-y-1 overflow-y-auto py-4">
+    <button data-mobile-toggle="#mobile-menu" class="absolute top-4 right-4 p-2 text-tauf-ink z-10" aria-label="Fermer le menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="container-tauf max-h-[calc(100vh-4rem)] space-y-1 overflow-y-auto py-4">
         <a href="<?php echo e(route('home')); ?>" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light">Accueil</a>
         <div class="border-t border-gray-100 pt-1"></div>
         <a href="<?php echo e(route('pages.show', ['page' => 'a-propos'])); ?>" class="block rounded-lg px-4 py-3 font-semibold hover:bg-tauf-green-light <?php echo e($is('pages.about') ? 'text-tauf-green' : ''); ?>">À propos</a>
