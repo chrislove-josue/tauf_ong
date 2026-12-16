@@ -35,7 +35,7 @@ class ContactController extends Controller
         $message = ContactMessage::create($data);
 
         try {
-            $recipient = config('mail.from.address');
+            $recipient = tauf_setting('contact_recipient_email', config('mail.from.address'));
             Mail::to($recipient)->send(new ContactMessageReceived($message));
         } catch (\Throwable $e) {
             report($e);
