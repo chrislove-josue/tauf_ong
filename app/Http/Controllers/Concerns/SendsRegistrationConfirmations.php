@@ -21,7 +21,7 @@ trait SendsRegistrationConfirmations
 
         try {
             Mail::to($email)
-                ->cc(config('mail.from.address'))
+                ->cc(tauf_setting('contact_recipient_email', config('mail.from.address')))
                 ->send(new RegistrationConfirmation($recipientName, $program, $details));
 
             return true;
