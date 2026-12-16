@@ -101,9 +101,7 @@
             </p>
         </div>
             <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="{{ route('pages.show', ['page' => 'mentions-legales']) }}" class="transition hover:text-tauf-gold">Mentions légales</a>
-                <a href="{{ route('pages.show', ['page' => 'politique-de-confidentialite']) }}" class="transition hover:text-tauf-gold">Politique de confidentialité</a>
-                <a href="{{ route('pages.show', ['page' => 'faq']) }}" class="transition hover:text-tauf-gold">FAQ</a>
+              <a href="{{ route('pages.show', ['page' => 'faq']) }}" class="transition hover:text-tauf-gold">FAQ</a>
             </div>
         </div>
     </div>
