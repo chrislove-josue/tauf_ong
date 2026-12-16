@@ -61,7 +61,6 @@ class DatabaseSeeder extends Seeder
             'ifu_number' => '6202323950382',
             'intervention_domains' => 'Recherche en environnement/Reboisement ; Éducation (Dictée PGL Bénin et Test TAUF)',
             'contact_email' => 'ongtauf2022@gmail.com',
-            'contact_recipient_email' => 'admin@ong-tauf-benin.bj',
             'contact_phone' => '01 95 07 55 09',
             'contact_phone2' => '01 96 15 75 68',
             'contact_phone3' => '01 67 90 39 86',

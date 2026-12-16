@@ -25,8 +25,7 @@ return [
             'label' => 'Contact',
             'icon' => 'phone',
             'fields' => [
-                'contact_email' => ['label' => 'E-mail de contact (affiché sur le site)', 'type' => 'text'],
-                'contact_recipient_email' => ['label' => 'E-mail de réception des messages (formulaire contact)', 'type' => 'text'],
+                'contact_email' => ['label' => 'E-mail de contact', 'type' => 'text'],
                 'contact_phone' => ['label' => 'Téléphone 1', 'type' => 'text'],
                 'contact_phone2' => ['label' => 'Téléphone 2', 'type' => 'text'],
                 'contact_phone3' => ['label' => 'Téléphone 3', 'type' => 'text'],
