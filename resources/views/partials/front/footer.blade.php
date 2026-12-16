@@ -96,7 +96,7 @@
             <p>
               Conçu et développé par 
         <span class="text-white">
-            <a href="https://wa.me/22998123353" target="_blank" rel="noopener noreferrer" class="underline decoration-tauf-gold underline-offset-2 transition hover:text-tauf-gold">CJN TECH</a>
+            <a href="https://wa.me/22998123353" target="_blank" rel="noopener noreferrer" class="underline decoration-tauf-gold underline-offset-2 transition hover:text-tauf-gold">Nestor ATCHOUGO</a>
         </span>. 
             </p>
         </div>
