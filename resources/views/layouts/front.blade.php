@@ -27,6 +27,13 @@
             gtag('js', new Date());
             gtag('config', '{{ tauf_setting('google_analytics') }}');
         </script>
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMMD2G27"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     @endif
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
