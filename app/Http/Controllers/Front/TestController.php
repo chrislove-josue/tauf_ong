@@ -62,7 +62,7 @@ class TestController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
+                ->with('duplicate_message', 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.');
         }
 
         $registration = TestRegistration::create($validated + [
@@ -168,7 +168,7 @@ class TestController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->withErrors(['name' => 'Cet élève est déjà inscrit au Test TAUF pour cette édition.']);
+                ->with('duplicate_message', 'Cet élève est déjà inscrit au Test TAUF pour cette édition.');
         }
 
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');

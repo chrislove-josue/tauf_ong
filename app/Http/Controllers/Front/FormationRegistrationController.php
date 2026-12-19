@@ -51,7 +51,7 @@ class FormationRegistrationController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->withErrors(['name' => 'Vous êtes déjà inscrit(e) à cette formation.']);
+                ->with('duplicate_message', 'Vous êtes déjà inscrit(e) à cette formation.');
         }
 
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');
