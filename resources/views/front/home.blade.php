@@ -309,17 +309,17 @@
                 <h2 class="section-title">Nos partenaires</h2>
             </div>
             <div class="partner-marquee overflow-hidden py-2">
-                <div class="partner-track flex w-max" style="--marquee-duration: {{ max(20, $partners->count() * 5) }}s">
+                <div class="partner-track flex w-max" style="--marquee-duration: {{ max(24, $partners->count() * 6) }}s">
                     @foreach ([1, 2] as $copy)
-                        <div class="flex shrink-0 gap-6 pr-6" @if ($copy === 2) inert @endif>
+                        <div class="flex shrink-0 gap-8 pr-8" @if ($copy === 2) inert @endif>
                             @foreach ($partners as $partner)
                                 @php $partnerTag = $partner->url ? 'a' : 'div'; @endphp
                                 <{{ $partnerTag }} @if ($partner->url) href="{{ $partner->url }}" target="_blank" rel="noopener" @endif
-                                   class="flex h-28 w-44 shrink-0 items-center justify-center rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-lg">
+                                   class="flex h-32 w-48 shrink-0 items-center justify-center rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-lg sm:h-36 sm:w-56 sm:p-6">
                                     @if (blank($partner->logo) || str_starts_with($partner->logo, 'images/placeholder'))
-                                        <span class="px-2 text-center font-display text-sm font-bold leading-snug text-tauf-green">{{ $partner->name }}</span>
+                                        <span class="px-2 text-center font-display text-base font-bold leading-snug text-tauf-green">{{ $partner->name }}</span>
                                     @else
-                                        <img src="{{ upload_url($partner->logo) }}" alt="{{ $partner->name }}" class="max-h-14 max-w-full object-contain">
+                                        <img src="{{ upload_url($partner->logo) }}" alt="{{ $partner->name }}" class="max-h-20 max-w-full object-contain sm:max-h-24">
                                     @endif
                                 </{{ $partnerTag }}>
                             @endforeach
