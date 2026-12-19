@@ -5,8 +5,11 @@ namespace Tests\Feature;
 use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Models\DicteeRegistration;
 use App\Models\TestRegistration;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -158,5 +161,36 @@ class SecurityHardeningTest extends TestCase
             ->assertRedirect(route('admin.login'));
 
         $this->assertDatabaseHas('test_registrations', ['id' => $registration->id]);
+    }
+
+    public function test_admin_login_is_throttled_after_five_failures(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-19 10:00:00'));
+
+        try {
+            User::factory()->create([
+                'email' => 'bruteforce@example.com',
+                'password' => Hash::make('bon-mot-de-passe'),
+                'role' => 'admin',
+                'is_active' => true,
+            ]);
+
+            $payload = [
+                'email' => 'bruteforce@example.com',
+                'password' => 'mauvais-mot-de-passe',
+            ];
+
+            for ($attempt = 0; $attempt < 5; $attempt++) {
+                $this->post(route('admin.login.post'), $payload)
+                    ->assertSessionHasErrors(['email' => 'Identifiants incorrects.']);
+            }
+
+            $this->post(route('admin.login.post'), $payload)
+                ->assertSessionHasErrors(['email' => 'Trop de tentatives. Réessayez dans 60 secondes.']);
+
+            $this->assertGuest();
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 }
