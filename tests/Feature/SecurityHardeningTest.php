@@ -101,6 +101,32 @@ class SecurityHardeningTest extends TestCase
         $this->assertSame(1, TestRegistration::where('registration_type', 'laureat')->count());
     }
 
+    public function test_formation_registration_cannot_be_duplicated(): void
+    {
+        $formation = Formation::create([
+            'title' => 'Formation sécurité',
+            'slug' => 'formation-securite',
+        ]);
+
+        $payload = [
+            'name' => 'Aminata',
+            'prenoms' => 'Alice',
+            'email' => 'alice@example.com',
+            'phone' => '97112233',
+            'payment_method' => 'mtn',
+            'payment_reference' => 'FM-12345',
+        ];
+
+        $this->post(route('formations.registration.store', $formation), $payload)
+            ->assertRedirect(route('formations.show', $formation));
+
+        $this->post(route('formations.registration.store', $formation), $payload)
+            ->assertRedirect()
+            ->assertSessionHas('duplicate_message', 'Vous êtes déjà inscrit(e) à cette formation : Alice Aminata.');
+
+        $this->assertSame(1, FormationRegistration::count());
+    }
+
     public function test_uploaded_file_extension_comes_from_content_not_client_name(): void
     {
         $uploader = new class
