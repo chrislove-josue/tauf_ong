@@ -69,7 +69,7 @@ class SecurityHardeningTest extends TestCase
 
         $this->post(route('test.store'), $payload)
             ->assertRedirect()
-            ->assertSessionHas('duplicate_message', 'Cet élève est déjà inscrit au Test TAUF pour cette édition.');
+            ->assertSessionHas('duplicate_message', 'Cet élève est déjà inscrit au Test TAUF pour cette édition : Jean Doe.');
 
         $this->assertSame(1, TestRegistration::where('registration_type', 'participant')->count());
     }
