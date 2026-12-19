@@ -81,7 +81,25 @@ trait HandlesUploads
         }
 
         $name = Str::random(20).'-'.Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
-        $extension = $file->getClientOriginalExtension();
+
+        // Ne jamais faire confiance à l'extension envoyée par le client : un fichier
+        // image/PDF valide nommé "evil.php" serait sinon stocké avec cette extension
+        // et exécuté par le serveur depuis le disque public (/medias).
+        $extension = strtolower((string) $file->guessExtension());
+        if ($extension === '') {
+            $extension = strtolower($file->getClientOriginalExtension());
+        }
+
+        $forbidden = [
+            'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar',
+            'exe', 'sh', 'bat', 'cmd', 'com', 'scr', 'cgi', 'pl', 'py', 'rb',
+            'jsp', 'jspx', 'asp', 'aspx', 'htaccess', 'ini',
+        ];
+
+        if (in_array($extension, $forbidden, true)) {
+            $extension = 'bin';
+        }
+
         $filename = $extension ? "{$name}.{$extension}" : $name;
 
         return $file->storeAs($folder, $filename, 'public');
