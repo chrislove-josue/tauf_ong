@@ -55,6 +55,8 @@
             </div>
         @endif
 
+        <x-front.duplicate-alert />
+
         @yield('content')
     </main>
 
