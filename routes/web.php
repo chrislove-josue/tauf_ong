@@ -110,6 +110,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('test-registrations/export', [Admin\TestRegistrationController::class, 'export'])->name('test-registrations.export');
         Route::get('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'show'])->name('test-registrations.show');
         Route::patch('test-registrations/{testRegistration}/payment', [Admin\TestRegistrationController::class, 'updatePayment'])->name('test-registrations.payment');
+        Route::delete('test-registrations/{testRegistration}', [Admin\TestRegistrationController::class, 'destroy'])->name('test-registrations.destroy');
 
         Route::get('dictee-registrations', [Admin\DicteeRegistrationController::class, 'index'])->name('dictee-registrations.index');
         Route::get('dictee-registrations/export', [Admin\DicteeRegistrationController::class, 'export'])->name('dictee-registrations.export');
@@ -120,6 +121,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('formation-registrations/export', [Admin\FormationRegistrationController::class, 'export'])->name('formation-registrations.export');
         Route::get('formation-registrations/{formationRegistration}', [Admin\FormationRegistrationController::class, 'show'])->name('formation-registrations.show');
         Route::patch('formation-registrations/{formationRegistration}/payment', [Admin\FormationRegistrationController::class, 'updatePayment'])->name('formation-registrations.payment');
+        Route::delete('formation-registrations/{formationRegistration}', [Admin\FormationRegistrationController::class, 'destroy'])->name('formation-registrations.destroy');
 
         Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

@@ -51,6 +51,20 @@ class TestController extends Controller
             'test_year.required' => 'Veuillez indiquer l’année de participation au Test TAUF.',
         ]);
 
+        $duplicate = TestRegistration::query()
+            ->where('registration_type', 'laureat')
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->where('test_year', $validated['test_year'])
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
+        }
+
         $registration = TestRegistration::create($validated + [
             'registration_type' => 'laureat',
             'status' => 'inscrit',
@@ -144,6 +158,20 @@ class TestController extends Controller
 
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');
         unset($validated['payment_proof']);
+
+        $duplicate = TestRegistration::query()
+            ->where('registration_type', 'laureat')
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->where('test_year', $validated['test_year'])
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
+        }
 
         $registration = TestRegistration::create($validated + [
             'payment_proof' => $proofPath,

@@ -13,7 +13,14 @@
                     <h2 class="font-display text-2xl font-bold text-tauf-green">{{ $registration->prenoms }} {{ $registration->name }}</h2>
                     <p class="mt-1 text-sm text-tauf-gray">Inscrit(e) le {{ $registration->created_at->format('d/m/Y à H:i') }}</p>
                 </div>
-                <a href="mailto:{{ $registration->email }}" class="btn-primary !py-2.5 text-xs">Contacter par e-mail</a>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="mailto:{{ $registration->email }}" class="btn-primary !py-2.5 text-xs">Contacter par e-mail</a>
+                    <form method="POST" action="{{ route('admin.formation-registrations.destroy', $registration) }}" onsubmit="return confirm('Supprimer définitivement cette inscription ?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="rounded-xl border border-tauf-red/30 px-4 py-2.5 text-xs font-semibold text-tauf-red hover:bg-tauf-red hover:text-white">Supprimer l’inscription</button>
+                    </form>
+                </div>
             </div>
 
             <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">

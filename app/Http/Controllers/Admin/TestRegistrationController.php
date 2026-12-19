@@ -75,6 +75,15 @@ class TestRegistrationController extends Controller
         return view('admin.test-registrations.show', ['registration' => $testRegistration]);
     }
 
+    public function destroy(TestRegistration $testRegistration)
+    {
+        $testRegistration->delete();
+
+        return redirect()
+            ->route('admin.test-registrations.index')
+            ->with('success', 'L’inscription a été supprimée.');
+    }
+
     public function updatePayment(Request $request, TestRegistration $testRegistration)
     {
         $validated = $request->validate([
