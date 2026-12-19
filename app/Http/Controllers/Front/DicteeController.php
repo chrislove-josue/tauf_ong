@@ -59,7 +59,8 @@ class DicteeController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('duplicate_message', 'Cet élève est déjà inscrit à la Dictée P.G.L. pour cette édition.');
+                ->with('duplicate_message', 'Cet élève est déjà inscrit à la Dictée P.G.L. pour cette édition : '
+                    .trim($validated['prenoms'].' '.$validated['name']).'.');
         }
 
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');

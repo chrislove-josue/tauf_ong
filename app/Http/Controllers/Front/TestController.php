@@ -62,7 +62,8 @@ class TestController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('duplicate_message', 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.');
+                ->with('duplicate_message', 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF : '
+                    .trim($validated['prenoms'].' '.$validated['name']).'.');
         }
 
         $registration = TestRegistration::create($validated + [

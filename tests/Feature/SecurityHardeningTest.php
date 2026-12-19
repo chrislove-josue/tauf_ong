@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Models\DicteeRegistration;
+use App\Models\Formation;
+use App\Models\FormationRegistration;
 use App\Models\TestRegistration;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -45,7 +47,7 @@ class SecurityHardeningTest extends TestCase
 
         $this->post(route('dictee.registration.store'), $payload)
             ->assertRedirect()
-            ->assertSessionHas('duplicate_message', 'Cet élève est déjà inscrit à la Dictée P.G.L. pour cette édition.');
+            ->assertSessionHas('duplicate_message', 'Cet élève est déjà inscrit à la Dictée P.G.L. pour cette édition : Kofi Ami Kofi Doe.');
 
         $this->assertSame(1, DicteeRegistration::count());
     }
@@ -94,7 +96,7 @@ class SecurityHardeningTest extends TestCase
 
         $this->post(route('test.alumni.store'), $payload)
             ->assertRedirect()
-            ->assertSessionHas('duplicate_message', 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.');
+            ->assertSessionHas('duplicate_message', 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF : Aline Sossou.');
 
         $this->assertSame(1, TestRegistration::where('registration_type', 'laureat')->count());
     }
