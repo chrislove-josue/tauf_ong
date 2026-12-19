@@ -222,7 +222,7 @@ class TestRegistrationAndBibliographyTest extends TestCase
             'level' => '3e',
         ]);
 
-        $this->assertFalse(Route::has('admin.test-registrations.destroy'));
+        $this->assertTrue(Route::has('admin.test-registrations.destroy'));
         $this->assertFalse(Route::has('admin.test-registrations.edit'));
 
         $this->actingAs($admin)

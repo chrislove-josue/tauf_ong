@@ -143,7 +143,7 @@ class DicteeRegistrationTest extends TestCase
             'level' => 'CM2',
         ]);
 
-        $this->assertFalse(Route::has('admin.dictee-registrations.destroy'));
+        $this->assertTrue(Route::has('admin.dictee-registrations.destroy'));
         $this->assertFalse(Route::has('admin.dictee-registrations.edit'));
 
         $this->actingAs($admin)

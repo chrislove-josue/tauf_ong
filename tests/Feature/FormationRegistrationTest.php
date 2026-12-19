@@ -80,7 +80,7 @@ class FormationRegistrationTest extends TestCase
             ->assertSee('Un e-mail de confirmation a été envoyé à aminata@example.com')
             ->assertSee('Aminata Alice')
             ->assertSee($formation->title)
-            ->assertSee('12300 F')
+            ->assertSee(config('registration.fee_label'))
             ->assertSee('Paiement des frais d’inscription')
             ->assertSee('01 95 06 78 43')
             ->assertSee('01 67 90 39 86')
@@ -136,7 +136,7 @@ class FormationRegistrationTest extends TestCase
             'phone' => '97112233',
         ]);
 
-        $this->assertFalse(Route::has('admin.formation-registrations.destroy'));
+        $this->assertTrue(Route::has('admin.formation-registrations.destroy'));
         $this->assertFalse(Route::has('admin.formation-registrations.edit'));
 
         $this->actingAs($admin)
