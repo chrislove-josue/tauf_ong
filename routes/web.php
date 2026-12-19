@@ -116,6 +116,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('dictee-registrations/export', [Admin\DicteeRegistrationController::class, 'export'])->name('dictee-registrations.export');
         Route::get('dictee-registrations/{dicteeRegistration}', [Admin\DicteeRegistrationController::class, 'show'])->name('dictee-registrations.show');
         Route::patch('dictee-registrations/{dicteeRegistration}/payment', [Admin\DicteeRegistrationController::class, 'updatePayment'])->name('dictee-registrations.payment');
+        Route::delete('dictee-registrations/{dicteeRegistration}', [Admin\DicteeRegistrationController::class, 'destroy'])->name('dictee-registrations.destroy');
 
         Route::get('formation-registrations', [Admin\FormationRegistrationController::class, 'index'])->name('formation-registrations.index');
         Route::get('formation-registrations/export', [Admin\FormationRegistrationController::class, 'export'])->name('formation-registrations.export');

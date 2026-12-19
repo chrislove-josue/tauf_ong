@@ -48,6 +48,20 @@ class DicteeController extends Controller
             'payment_proof.max' => 'Le justificatif ne doit pas dépasser 4 Mo.',
         ]);
 
+        // Un même élève ne peut s'inscrire qu'une fois pour l'édition en cours.
+        $duplicate = DicteeRegistration::query()
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->whereYear('created_at', now()->year)
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['name' => 'Cet élève est déjà inscrit à la Dictée P.G.L. pour cette édition.']);
+        }
+
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');
         unset($validated['payment_proof']);
 

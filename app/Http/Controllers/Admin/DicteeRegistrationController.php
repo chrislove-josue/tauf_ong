@@ -59,6 +59,15 @@ class DicteeRegistrationController extends Controller
         return view('admin.dictee-registrations.show', ['registration' => $dicteeRegistration]);
     }
 
+    public function destroy(DicteeRegistration $dicteeRegistration)
+    {
+        $dicteeRegistration->delete();
+
+        return redirect()
+            ->route('admin.dictee-registrations.index')
+            ->with('success', 'L’inscription a été supprimée.');
+    }
+
     public function updatePayment(Request $request, DicteeRegistration $dicteeRegistration)
     {
         $validated = $request->validate([
