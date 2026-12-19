@@ -3,17 +3,6 @@
 @php
     $panels = [
         [
-            'image' => 'images/dictee/francophonie.jpg',
-            'title' => 'La Dictée P.G.L. de la Francophonie',
-            'body' => '<p>Un projet rassembleur qui s’adresse aux entreprises et aux institutions soucieuses et engagées dans la valorisation de la langue française. Il invite également le grand public à tester ses connaissances tout en soutenant la cause de la francophonie.</p><p>À travers cet événement fédérateur, les partenaires affirment leur attachement à la langue française et à la diversité culturelle. Les fonds et l’engagement mobilisés contribuent à soutenir les programmes éducatifs et les actions de terrain menées par la Fondation P.G.L. et ses relais, dont l’ONG TAUF au Bénin.</p>',
-            'links' => [
-                ['label' => 'Entreprises', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-pgl-de-la-francophonie/'],
-                ['label' => 'Grand public', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-pgl-de-la-francophonie-grand-public/'],
-            ],
-            'dark' => true,
-            'imageLast' => true,
-        ],
-        [
             'image' => 'images/dictee/dictee-pgl.jpg',
             'title' => 'La Dictée P.G.L.',
             'body' => '<p>Un projet éducatif majeur mis en place en 1991, la Dictée P.G.L. s’adresse aux écoles primaires et secondaires. Elle cherche à sensibiliser les jeunes, de manière ludique, aux enjeux du monde qui les entoure et à améliorer l’usage et la maîtrise de la langue française.</p><p>Les enseignants y trouvent un support pédagogique motivant : la dictée favorise la concentration, l’écoute, le raisonnement et le goût de l’effort. Elle encourage aussi la lecture, l’écriture et le débat, et permet aux élèves de se mesurer à d’autres dans un esprit de fair-play et de convivialité.</p><p>Au Bénin, la Dictée PGL Bénin rassemble chaque année des milliers d’élèves et constitue un temps fort de la vie scolaire, autour de la passion des mots et de l’excellence linguistique.</p>',
@@ -23,29 +12,16 @@
             'dark' => false,
             'imageLast' => false,
         ],
-        [
-            'image' => 'images/dictee/municipalites.jpeg',
-            'title' => 'La Dictée P.G.L. des municipalités',
-            'body' => '<p>Une initiative porteuse destinée aux personnes adultes nouvellement arrivées dans différentes municipalités québécoises, visant à contribuer à la valorisation de la langue française et au vivre-ensemble.</p><p>La Dictée P.G.L. des municipalités propose des textes adaptés au public adulte, dans un esprit d’accueil et d’inclusion. Elle permet aux nouveaux arrivants de progresser en français, de mieux connaître la société d’accueil et de tisser des liens avec la communauté, tout en célébrant la richesse de la francophonie.</p>',
-            'links' => [
-                ['label' => 'Montréal', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-p-g-l-des-municipalites/'],
-                ['label' => 'Longueuil', 'url' => 'https://fondationpgl.ca/la-dictee-p-g-l-des-municipalites-longueuil/'],
-                ['label' => 'Saint-Hyacinthe', 'url' => 'https://fondationpgl.ca/la-dictee-p-g-l-des-municipalites-st-hyacinthe/'],
-                ['label' => 'Laval', 'url' => 'https://fondationpgl.ca/dictee-pgl/la-dictee-p-g-l-des-municipalites-laval/'],
-            ],
-            'dark' => true,
-            'imageLast' => true,
-        ],
     ];
 @endphp
 
 @section('title', 'La Dictée P.G.L.')
-@section('meta_description', 'La Dictée P.G.L. de la Francophonie, la Dictée P.G.L. dans les écoles et la Dictée P.G.L. des municipalités.')
+@section('meta_description', 'La Dictée P.G.L. dans les écoles : inscription des élèves de CM1 et CM2 à la Dictée P.G.L. au Bénin.')
 
 @section('content')
     <x-front.banner
         title="La Dictée P.G.L."
-        subtitle="La Dictée P.G.L. de la Francophonie, la Dictée P.G.L. dans les écoles et la Dictée P.G.L. des municipalités."
+        subtitle="La Dictée P.G.L. dans les écoles primaires et secondaires"
         :crumbs="['Programmes' => route('programs.index'), 'La Dictée P.G.L.' => null]" />
 
     <section class="container-tauf py-14">

@@ -65,6 +65,20 @@ class TestController extends Controller
                 ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
         }
 
+        $duplicate = TestRegistration::query()
+            ->where('registration_type', 'laureat')
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->where('test_year', $validated['test_year'])
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
+        }
+
         $registration = TestRegistration::create($validated + [
             'registration_type' => 'laureat',
             'status' => 'inscrit',
@@ -156,8 +170,36 @@ class TestController extends Controller
             'payment_proof.max' => 'Le justificatif ne doit pas dépasser 4 Mo.',
         ]);
 
+        $duplicate = TestRegistration::query()
+            ->where('registration_type', 'participant')
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->whereYear('created_at', now()->year)
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['name' => 'Cet élève est déjà inscrit au Test TAUF pour cette édition.']);
+        }
+
         $proofPath = $this->storeFile($request->file('payment_proof'), 'uploads/payments');
         unset($validated['payment_proof']);
+
+        $duplicate = TestRegistration::query()
+            ->where('registration_type', 'laureat')
+            ->where('name', $validated['name'])
+            ->where('prenoms', $validated['prenoms'])
+            ->where('test_year', $validated['test_year'])
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['test_year' => 'Cet ancien lauréat est déjà inscrit pour cette édition du Test TAUF.']);
+        }
 
         $duplicate = TestRegistration::query()
             ->where('registration_type', 'laureat')
