@@ -23,6 +23,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
+            // Les pages d'erreur doivent rester affichables même si la base
+            // de données est indisponible : c'est souvent la cause de l'erreur.
+            if (str_starts_with($view->name(), 'errors')) {
+                return;
+            }
+
             $view->with('tauf', Setting::all_cached());
         });
 
