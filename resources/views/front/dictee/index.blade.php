@@ -84,7 +84,7 @@
 
                         <p class="mt-5 text-sm text-tauf-gray">Votre inscription est en attente de vérification par l'équipe TAUF. Vous serez contacté(e) dès validation.</p>
 
-                        <a href="{{ route('dictee', ['new' => 1]) }}#inscription" class="btn-outline-dark mt-6 bg-white shadow-sm">Inscrire un autre élève</a>
+                        <a href="{{ route('dictee', ['new' => 1]) }}#inscription" class="btn-outline-card mt-6 shadow-sm">Inscrire un autre élève</a>
                     </div>
                 </div>
             @endif
