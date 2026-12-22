@@ -125,8 +125,8 @@
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Mot d’encouragement</span>
                 <h2 class="section-title">Un mot du président</h2>
                 <div class="prose-tauf mt-6 max-w-3xl">
-                    @foreach (array_filter(explode("\n\n", tauf_setting('president_message', ''))) as $paragraph)
-                        <p>{{ $paragraph }}</p>
+                    @foreach (array_filter(preg_split('/\R{2,}/u', (string) tauf_setting('president_message', ''))) as $paragraph)
+                        <p>{{ trim($paragraph) }}</p>
                     @endforeach
                 </div>
             </div>

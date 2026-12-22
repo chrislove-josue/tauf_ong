@@ -43,8 +43,8 @@
                 <span class="eyebrow"><span class="h-px w-8 bg-tauf-gold"></span>Parcours</span>
                 <h2 class="section-title">Le parcours du président</h2>
                 <div class="prose-tauf mt-6 max-w-3xl">
-                    @foreach (array_filter(explode("\n\n", tauf_setting('president_bio', ''))) as $paragraph)
-                        <p @class(['text-lg font-semibold text-tauf-ink' => $loop->first, 'mt-3' => ! $loop->first])>{{ $paragraph }}</p>
+                    @foreach (array_filter(preg_split('/\R{2,}/u', (string) tauf_setting('president_bio', ''))) as $paragraph)
+                        <p @class(['text-lg font-semibold text-tauf-ink' => $loop->first, 'mt-3' => ! $loop->first])>{{ trim($paragraph) }}</p>
                     @endforeach
                 </div>
             </div>
